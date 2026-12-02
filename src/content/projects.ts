@@ -133,52 +133,169 @@ export const projects: readonly Project[] = [
     slug: "cortex",
     name: "Cortex",
     tagline:
-      "A knowledge assistant that answers questions from a team's own documents, with sources.",
+      "An AI knowledge workspace that answers questions from a document library and cites the exact passages it used.",
     kind: "demonstration",
-    status: "planned",
-    publication: "draft",
+    status: "completed",
+    publication: "verified",
     categories: ["ai", "saas"],
     objectives: ["make-it-intelligent"],
     order: 1,
-    year: null,
+    year: 2026,
     client: null,
     problem:
-      "Teams keep answers in scattered documents, so the same questions are asked and answered again and again.",
-    users: ["Operations and support teams", "New employees during onboarding"],
+      "Teams keep answers in scattered documents, and generic chatbots answer confidently without showing where an answer came from. A useful knowledge assistant has to be traceable: every claim should point to a passage someone can check.",
+    users: [
+      "Operations and support teams answering policy questions",
+      "New employees finding their way around internal documents",
+    ],
     contribution: {
-      role: "Sole designer and engineer",
-      team: "Solo",
-      responsibilities: ["Retrieval pipeline", "Evaluation set", "Chat interface"],
+      role: "Design and engineering",
+      team: "Solo, with AI-assisted implementation",
+      responsibilities: [
+        "Retrieval engine and answer composition",
+        "Live AI endpoint with validation, rate limiting and cost caps",
+        "Workspace interface, accessibility and responsive layout",
+        "Unit, integration and end-to-end tests, including a retrieval evaluation",
+      ],
     },
     solution:
-      "Upload documents, ask questions in plain language, and get answers grounded in the source material with citations to each passage used.",
+      "Cortex retrieves the most relevant passages from the documents you select and answers with numbered citations. Selecting a citation shows the exact retrieved passage, with matched terms highlighted. A deterministic demo mode works without any API key and is labelled as a simulation; an optional live mode streams an answer from a language model on the server, grounded in the same retrieved passages.",
     architecture: {
       summary:
-        "Proposed: ingestion → chunking and embeddings → retrieval → answer generation with citations → evaluation.",
+        "One retrieval engine in TypeScript, shared by the browser (demo mode) and a server route handler (live mode). The browser never sends document text: the server retrieves passages from the bundled library itself, so a client cannot inject its own sources.",
       components: [
-        { name: "Ingestion", responsibility: "Parse and chunk uploaded documents." },
-        { name: "Retrieval", responsibility: "Find the passages most relevant to a question." },
         {
-          name: "Answering",
-          responsibility: "Generate a cited answer constrained to retrieved passages.",
+          name: "Sample library",
+          responsibility:
+            "Five synthetic documents for a fictional company, split into 21 passages, one per section.",
         },
-        { name: "Evaluation", responsibility: "Score answers against a fixed question set." },
+        {
+          name: "Retrieval",
+          responsibility:
+            "Okapi BM25 with light stemming and a small acronym/synonym expansion; deterministic ordering.",
+        },
+        {
+          name: "Demo composer",
+          responsibility:
+            "Builds answers by quoting the strongest sentences of the top passages verbatim, each with its citation.",
+        },
+        {
+          name: "Live endpoint",
+          responsibility:
+            "POST /api/cortex: origin check, size limit, schema validation, rate and daily limits, server-side retrieval, streamed model answer, citation audit.",
+        },
+        {
+          name: "Workspace",
+          responsibility:
+            "Library selection, conversation with session history, citation-linked sources panel, loading, empty and error states.",
+        },
       ],
     },
     features: [
-      "Cited answers",
-      "Document upload",
-      "Answer quality evaluation",
-      "Usage and cost tracking",
+      "Document library with per-document selection",
+      "Numbered citations that open the exact retrieved passage",
+      "Streaming answers (simulated in demo mode, real in live mode)",
+      "Conversation history for the browser session",
+      "Explicit Simulation / Live AI labelling on every answer",
+      "Rate limiting, daily budget and token cap for live mode",
     ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Vector search", "LLM API"],
-    decisions: [],
-    challenges: [],
-    results: [],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Zod",
+      "Anthropic TypeScript SDK",
+      "Vitest",
+      "Playwright",
+    ],
+    decisions: [
+      {
+        decision: "Lexical BM25 retrieval instead of vector embeddings",
+        rationale:
+          "With 21 passages, BM25 is fast, deterministic, free to run in the browser and easy to test against known answers.",
+        tradeOff:
+          "No semantic matching beyond a small synonym list; a larger or messier corpus would need embeddings or hybrid search.",
+      },
+      {
+        decision: "The client sends document ids; the server retrieves the text",
+        rationale:
+          "Clients cannot smuggle their own 'sources' or instructions into the model's context.",
+        tradeOff:
+          "Only the bundled library can be queried; uploading documents would need a separate, authenticated flow.",
+      },
+      {
+        decision: "Demo mode quotes retrieved sentences instead of using canned answers",
+        rationale:
+          "The demonstration runs real retrieval on any question, and its citations are correct by construction.",
+        tradeOff:
+          "Demo answers are quotations, not fluent summaries. They are clearly labelled as a simulation.",
+      },
+      {
+        decision: "Audit citations after generation",
+        rationale:
+          "Every [n] in a live answer is checked against the retrieved sources; unmatched citations are shown struck through, not hidden.",
+        tradeOff:
+          "Detects invented citation numbers, not whether a cited sentence is fully supported.",
+      },
+      {
+        decision: "In-memory rate limiting with a global daily cap",
+        rationale: "Bounds abuse and cost with no extra infrastructure.",
+        tradeOff:
+          "Limits apply per server instance; a multi-instance deployment needs a shared store.",
+      },
+    ],
+    challenges: [
+      {
+        challenge:
+          "'Is MFA required for email?' failed: the documents say 'multi-factor authentication', never 'MFA'.",
+        solution:
+          "A small, explicit query-expansion map for common acronyms and synonyms, applied to questions only.",
+      },
+      {
+        challenge:
+          "For 'Who can approve a refund of 400 euros?' the demo quoted a home-office allowance of 400 euros.",
+        solution:
+          "Ignore passages scoring below half of the best match, and rank sentences by distinct query terms rather than repeated words.",
+      },
+      {
+        challenge: "Tuning retrieval against the evaluation questions risks overfitting to them.",
+        solution:
+          "A separate held-out question set, written after tuning and never used to change the engine, provides the reported score.",
+      },
+    ],
+    results: [
+      {
+        statement: "held-out questions with the answering passage ranked first",
+        metric: "10 / 10",
+        source:
+          "Held-out evaluation set (10 questions, written after tuning), Vitest run on 2026-12-02 — tests/unit/cortex/engine.test.ts. Small corpus of 21 passages.",
+      },
+      {
+        statement: "development questions with the answering passage ranked first",
+        metric: "20 / 20",
+        source:
+          "Development evaluation set (20 questions) used during tuning, so in-sample; same run. Three out-of-scope questions correctly retrieved nothing.",
+      },
+      {
+        statement: "automated tests passing: 37 unit and integration tests, 12 end-to-end runs",
+        metric: "49 / 49",
+        source:
+          "Vitest 5.1.2 (37 tests, including the route handler with a mocked SDK) and Playwright (6 scenarios on desktop and mobile Chrome against a production build), 2026-12-02.",
+      },
+    ],
     media: { gallery: [] },
-    links: {},
-    lessons: [],
-    note: CONCEPT_NOTE,
+    links: { lab: "/lab/cortex" },
+    lessons: [
+      "On a small, well-structured corpus, lexical retrieval plus a short synonym list is enough, and it can be tested exactly.",
+      "An evaluation set is only honest if part of it is kept away from tuning.",
+      "Labelling a simulation as a simulation costs nothing and makes the live mode more credible.",
+    ],
+    limitations: [
+      "The library is fixed: five synthetic documents. Uploading your own documents is not supported.",
+      "Retrieval is lexical; questions phrased very differently from the documents can miss.",
+      "Live-mode rate limits are held in server memory and reset when the server restarts.",
+      "Live answers depend on the configured model; the citation audit catches invented numbers, not subtle misreadings.",
+    ],
   },
   {
     slug: "flowpilot",

@@ -68,6 +68,7 @@ Launch experiments (see Roadmap for order):
 
 | Slug | Name | Proves | Status label |
 |---|---|---|---|
+| `cortex` | **Cortex** (built, ADR 0007) | AI apps, retrieval with citations, streaming, abuse protection | `SIMULATION` by default; `LIVE AI` when configured |
 | `brief-to-blueprint` | **Brief → Blueprint** | AI apps, agents, product scoping | `LIVE AI` |
 | `schema-studio` | **Schema Studio** | Database architecture | `LIVE` (deterministic) + optional AI assist |
 | `integration-pipeline` | **Pipeline Under Pressure** | APIs, webhooks, retries, idempotency, observability | `SIMULATION` |

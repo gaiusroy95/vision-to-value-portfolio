@@ -108,7 +108,7 @@ export const objectives: readonly BusinessObjective[] = [
       "Usage and cost monitoring",
     ],
     relatedProjects: [],
-    relatedLab: ["brief-to-blueprint"],
+    relatedLab: ["cortex", "brief-to-blueprint"],
     cta: "Discuss an AI feature",
   },
   {

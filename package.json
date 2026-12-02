@@ -12,10 +12,14 @@
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "npm run format:check && npm run lint && npm run lint:tokens && npm run typecheck",
-    "verify": "npm run check && npm run build",
-    "lint:tokens": "node scripts/check-tokens.mjs"
+    "verify": "npm run check && npm run test && npm run build",
+    "lint:tokens": "node scripts/check-tokens.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
@@ -28,7 +32,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
@@ -37,7 +41,8 @@
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "description": "From Vision to Value — portfolio of a Software, AI & Digital Product Engineer.",
   "engines": {

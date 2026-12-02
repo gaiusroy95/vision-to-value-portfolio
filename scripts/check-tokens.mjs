@@ -73,5 +73,5 @@ if (problems) {
   );
   process.exit(1);
 }
-// eslint-disable-next-line no-console -- CLI output
+
 console.log("✓ token guard: no default-theme utilities found");

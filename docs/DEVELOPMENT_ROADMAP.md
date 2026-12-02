@@ -28,7 +28,8 @@
 - [x] Components: Button/ButtonLink, TextLink, Heading/Text/Label/Idea/Outcome, SectionHeading, Tag/TagList, Divider, StatusIndicator/LabStatus, StageGlyph/StageLabel, ValueNode, Vector, Reveal, Container, Grid/Col, Section.
 - [x] Dev-only preview at `/dev/design-system` (404 in production).
 - [x] Responsive check at 360/390/768/1280/1440 (Playwright + local Chrome): no overflow, no console errors; skip link first Tab stop.
-- [ ] **Remaining:** Vitest + Testing Library + axe tests for every component, contrast assertions in CI, Playwright e2e suite in `tests/`, Husky + lint-staged, commit linting, GitHub Actions CI, Vercel previews, Lighthouse baseline.
+- [x] Vitest and Playwright set up (Phase 08).
+- [ ] **Remaining:** Testing Library + axe tests for every component, contrast assertions in CI, Playwright e2e suite in `tests/`, Husky + lint-staged, commit linting, GitHub Actions CI, Vercel previews, Lighthouse baseline.
 - [ ] Navigation chrome (SiteHeader, MobileNav, SiteFooter) moves to Phase 3 with the real pages.
 - **Exit:** every component has unit + axe tests; keyboard-tested; renders correctly at 320/768/1024/1440px.
 
@@ -56,7 +57,8 @@
 - Image pipeline (AVIF/WebP, blur placeholders, explicit sizes).
 - **Exit:** at least the Colophon case study published; template validated with one more real (verified) case study when the owner provides it.
 
-## Phase 5 — Lab Experiments
+## Phase 5 — Lab Experiments 🟡
+- [x] **Cortex** *(delivered as "Phase 08", ADR 0007)*: AI knowledge workspace at /lab/cortex with a labelled simulation and optional live AI mode, case study at /work/cortex, Vitest + Playwright test suites.
 Build in this order (highest proof per effort first):
 1. **This Page, Measured:** web-vitals + build metadata from CI.
 2. **Brief → Blueprint:** Claude API server route, streaming, Zod-validated structured output, rate limiting (per-IP + global daily cap), input length limits, prompt-injection-aware system prompt, sample output fallback, no input persistence by default.

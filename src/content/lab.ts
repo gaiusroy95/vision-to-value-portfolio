@@ -3,6 +3,13 @@ import { type LabExperimentMeta } from "@/types/content";
 /** Lab experiments (SITE_ARCHITECTURE.md §2.4). Unpublished until built in Phase 5. */
 export const labExperiments: readonly LabExperimentMeta[] = [
   {
+    slug: "cortex",
+    name: "Cortex",
+    proves: "AI applications, retrieval with citations, streaming, abuse protection",
+    statusLabel: "SIMULATION",
+    published: true,
+  },
+  {
     slug: "site-telemetry",
     name: "This Page, Measured",
     proves: "Performance engineering, DevOps",

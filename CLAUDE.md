@@ -17,7 +17,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) and the work/case-study architecture (ADR 0006) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
+Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) and the Cortex Lab experiment (ADR 0007) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
 
 **Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
@@ -47,6 +47,8 @@ Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), hom
 - Motion: use `transition-feedback` / `transition-state`, the `animate-*` signature tokens, `<Reveal>`, and `useReducedMotion()` for any JS motion. Nothing may animate under reduced motion.
 - Secrets only in `env.server.ts` (guarded by `server-only`); never read `process.env` directly in components.
 - Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`, `chore:`…). Small PRs.
+- Tests: `npm test` (Vitest: `tests/unit`, `tests/integration`) and `npm run test:e2e` (Playwright, local Chrome, production build). Pure logic gets unit tests; route handlers get integration tests with external SDKs mocked; user flows get e2e tests. Report only metrics produced by a recorded test run.
+- AI features: never present simulated output as AI; keys only via `env.server.ts`; validate and size-limit every request; keep rate/cost limits (see `src/app/api/cortex/route.ts`).
 - Before finishing a task, run `npm run verify` (format check, lint, typecheck, build), the Definition of Done checklist (`QUALITY_STANDARDS.md §1`) and the Design Fidelity Review (§6) for UI changes.
 
 ## Vocabulary

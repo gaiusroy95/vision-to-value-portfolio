@@ -95,6 +95,8 @@ export const workCopy = {
       results: "Measured results",
       noResults: "No measured results are published for this project yet.",
       lessons: "Lessons learned",
+      limitations: "Known limitations",
+      lab: "Open the interactive demo",
       related: "Related projects",
       next: "Next project",
       previous: "Previous project",

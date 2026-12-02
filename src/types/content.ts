@@ -215,8 +215,11 @@ export interface Project {
   /** Measured results only, each with a source. Empty until measured. */
   results: ProjectOutcome[];
   media: { cover?: ProjectMedia; gallery: ProjectMedia[] };
-  links: { repo?: string; live?: string; demo?: string };
+  /** External links must be https URLs; `lab` is an internal /lab/<slug> path. */
+  links: { repo?: string; live?: string; demo?: string; lab?: string };
   lessons: string[];
+  /** Known limitations, stated plainly. */
+  limitations?: string[];
   /** Owner-facing note. Never rendered. */
   note?: string;
 }

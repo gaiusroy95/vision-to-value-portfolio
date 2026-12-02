@@ -37,6 +37,25 @@ Open <http://localhost:3000>. In development, the temporary homepage lists every
 
 Fonts (Space Grotesk, Inter, JetBrains Mono) are installed as npm packages and self-hosted, so builds work offline.
 
+## Testing
+
+| Command              | What it runs                                                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `npm test`           | Vitest unit and integration tests (`tests/unit`, `tests/integration`)                                                 |
+| `npm run test:watch` | Vitest in watch mode                                                                                                  |
+| `npm run test:e2e`   | Playwright end-to-end tests against a production build (run `npm run build` first). Uses your installed Google Chrome |
+
+`npm run verify` runs format check, lint, token guard, typecheck, unit/integration tests and the production build.
+
+## Cortex (Lab)
+
+`/lab/cortex` is an AI knowledge workspace over five synthetic documents.
+
+- **Demo mode** works with no configuration. It is a labelled simulation: deterministic retrieval and quoted answers, run in the browser.
+- **Live AI mode** is enabled when `ANTHROPIC_API_KEY` is set on the server. Optional tuning: `CORTEX_MODEL`, `CORTEX_EFFORT`, `CORTEX_MAX_TOKENS`, `CORTEX_RATE_LIMIT`, `CORTEX_DAILY_LIMIT` (see `.env.example`). Also set a spending limit in your provider account.
+
+The architecture, protections and test results are documented in [docs/decisions/0007-cortex-ai-workspace.md](docs/decisions/0007-cortex-ai-workspace.md) and the case study at `/work/cortex`.
+
 ## Design system
 
 - **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.

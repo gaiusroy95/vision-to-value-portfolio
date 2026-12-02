@@ -17,6 +17,11 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // Tests and build scripts report results on the console by design.
+    files: ["tests/**", "scripts/**"],
+    rules: { "no-console": "off" },
+  },
   // Must stay last: disables stylistic rules that conflict with Prettier.
   prettier,
   globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts"]),

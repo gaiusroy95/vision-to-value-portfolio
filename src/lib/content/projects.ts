@@ -31,7 +31,13 @@ const RESERVED_SLUGS = new Set(["category"]); // /work/category/[category]
     if (project.kind === "commercial" && !project.client)
       fail("commercial work needs a client record");
     for (const [kind, href] of Object.entries(project.links)) {
-      if (href && !isValidDestination(href)) fail(`links.${kind} is not a valid https:// URL`);
+      if (!href) continue;
+      if (kind === "lab") {
+        if (!/^\/lab\/[a-z0-9-]+$/.test(href))
+          fail("links.lab must be an internal /lab/<slug> path");
+      } else if (!isValidDestination(href)) {
+        fail(`links.${kind} is not a valid https:// URL`);
+      }
     }
     if (project.status === "completed" && project.features.length === 0) {
       fail("completed work must list its features");

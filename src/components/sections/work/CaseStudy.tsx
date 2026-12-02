@@ -79,6 +79,7 @@ function CaseStudyHeader({ project }: { project: Project }) {
   if (project.links.repo) links.push({ href: project.links.repo, label: l.repo });
   if (project.links.live) links.push({ href: project.links.live, label: l.live });
   if (project.links.demo) links.push({ href: project.links.demo, label: l.demo });
+  const lab = project.links.lab;
 
   const meta: { term: string; detail: ReactNode }[] = [
     { term: l.type, detail: kindLabels[project.kind] },
@@ -141,10 +142,15 @@ function CaseStudyHeader({ project }: { project: Project }) {
               <TagList tags={project.stack} />
             </div>
           )}
-          {links.length > 0 && (
+          {(links.length > 0 || lab) && (
             <div className="flex flex-col gap-3">
               <Label as="p">{l.links}</Label>
               <ul role="list" className="flex flex-col gap-2">
+                {lab && (
+                  <li>
+                    <TextLink href={lab}>{l.lab} →</TextLink>
+                  </li>
+                )}
                 {links.map((link) => (
                   <li key={link.href}>
                     <TextLink href={link.href} external>
@@ -340,6 +346,11 @@ function Value({ project }: { project: Project }) {
       {project.lessons.length > 0 && (
         <Block title={l.lessons}>
           <SquareList items={project.lessons} />
+        </Block>
+      )}
+      {project.limitations && project.limitations.length > 0 && (
+        <Block title={l.limitations}>
+          <SquareList items={project.limitations} />
         </Block>
       )}
     </StageSection>
