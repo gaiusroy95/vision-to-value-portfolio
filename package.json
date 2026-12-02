@@ -11,8 +11,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run format:check && npm run lint && npm run typecheck",
-    "verify": "npm run check && npm run build"
+    "check": "npm run format:check && npm run lint && npm run lint:tokens && npm run typecheck",
+    "verify": "npm run check && npm run build",
+    "lint:tokens": "node scripts/check-tokens.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

@@ -73,5 +73,13 @@
     :focus-visible {
       outline-color: Highlight;
     }
+    .brand-mark * {
+      fill: CanvasText;
+    }
+  }
+
+  /* Lock page scroll while the full-screen menu dialog is open. */
+  html:has(dialog[data-site-menu][open]) {
+    overflow: hidden;
   }
 }

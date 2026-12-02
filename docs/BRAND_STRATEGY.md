@@ -37,8 +37,8 @@ Most engineer portfolios list technologies. This one shows a **transformation**:
 |---|---|---|---|
 | International employers & recruiters | "Can this person do the job, and how do they work?" | Case-study depth, code quality signals, clear stack, CV access | Home → Work → Case study → About/CV → Contact |
 | Startup founders | "Can they get my MVP to market without wasting my runway?" | Process clarity, scoping ability, speed with reliability | Home → Approach → Lab ("Brief → Blueprint") → Contact |
-| Digital agencies | "Can I trust them with my client and my deadlines?" | Communication standards, quality bar, integration skill | Home → Capabilities → Work → Contact |
-| Small & medium businesses | "Will this solve my business problem, and in language I understand?" | Plain-language outcomes, e-commerce/automation examples | Home → Capabilities → relevant case study → Contact |
+| Digital agencies | "Can I trust them with my client and my deadlines?" | Communication standards, quality bar, integration skill | Home → Expertise → Work → Contact |
+| Small & medium businesses | "Will this solve my business problem, and in language I understand?" | Plain-language outcomes, e-commerce/automation examples | Home → Expertise → relevant case study → Contact |
 | Long-term technical partners | "Will they still be reliable in year two?" | DevOps, maintenance thinking, documentation habits | Approach → Colophon → Contact |
 
 Design rule: **every page must serve both a technical and a non-technical reader**, through layers. Plain-language summary first, technical depth behind progressive disclosure (expandable spec blocks, "Engineering notes" sections).

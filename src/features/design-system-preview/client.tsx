@@ -127,7 +127,7 @@ export function MotionLab() {
             Replay
           </Button>
         </div>
-        <div className="max-w-2xl">
+        <div className="max-w-media">
           <Vector key={vectorKey} motion="draw" />
         </div>
       </div>

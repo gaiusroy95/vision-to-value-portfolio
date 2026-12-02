@@ -17,7 +17,7 @@ interface DividerProps {
 export function Divider({ variant = "hairline", label, className }: DividerProps) {
   if (variant === "vector") {
     return (
-      <div role="separator" className={cn("max-w-md", className)}>
+      <div role="separator" className={cn("max-w-figure", className)}>
         <Vector />
       </div>
     );

@@ -2,7 +2,7 @@
 
 Portfolio website of a Software, AI & Digital Product Engineer. It is built to demonstrate engineering through working functionality, not just marketing claims.
 
-> **Status:** Design system implemented (Phase 2). The homepage is still a temporary verification page; real pages arrive in Phase 3. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
+> **Status:** Design system and global layout are implemented: brand mark, header, mobile menu and footer. Primary pages are honest “in preparation” previews until their content lands; the homepage is still a temporary verification page. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Tech stack
 
@@ -66,16 +66,17 @@ Tailwind's default palette and scales are removed: only design tokens (`bg-bg`, 
 
 ## Scripts
 
-| Command                           | Purpose                                                    |
-| --------------------------------- | ---------------------------------------------------------- |
-| `npm run dev`                     | Development server with hot reload                         |
-| `npm run build`                   | Production build                                           |
-| `npm run start`                   | Serve the production build                                 |
-| `npm run lint` / `lint:fix`       | ESLint (check / auto-fix)                                  |
-| `npm run format` / `format:check` | Prettier (write / check), including Tailwind class sorting |
-| `npm run typecheck`               | Generate route types, then `tsc --noEmit`                  |
-| `npm run check`                   | Format check + lint + typecheck                            |
-| `npm run verify`                  | `check` + production build. Run before every commit/PR     |
+| Command                           | Purpose                                                                |
+| --------------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`                     | Development server with hot reload                                     |
+| `npm run build`                   | Production build                                                       |
+| `npm run start`                   | Serve the production build                                             |
+| `npm run lint` / `lint:fix`       | ESLint (check / auto-fix)                                              |
+| `npm run format` / `format:check` | Prettier (write / check), including Tailwind class sorting             |
+| `npm run lint:tokens`             | Fail on Tailwind default-theme utilities that bypass the design tokens |
+| `npm run typecheck`               | Generate route types, then `tsc --noEmit`                              |
+| `npm run check`                   | Format check + lint + token guard + typecheck                          |
+| `npm run verify`                  | `check` + production build. Run before every commit/PR                 |
 
 ## Environment variables
 
@@ -123,7 +124,41 @@ All personal facts live in [`src/content/profile.ts`](src/content/profile.ts). E
 - Employment, education and profile links are lists of individually verified entries.
 - The contact email is set with `CONTACT_EMAIL`, not in source code.
 
-Navigation lives in [`src/config/navigation.ts`](src/config/navigation.ts); a page appears in menus and the sitemap only after its `ready` flag is set to `true`.
+### Availability
+
+Set `availability` in `src/content/profile.ts`. The indicator appears in the header (wide screens), the mobile menu and the footer:
+
+```ts
+availability: verified({ status: "open", asOf: "2026-12-01", note: "From January" }),
+// status: "open" | "limited" | "unavailable"
+```
+
+Leave it as `draft(null)` to hide the indicator everywhere.
+
+### Professional links
+
+Add entries to `links` in `src/content/profile.ts`:
+
+```ts
+links: [
+  verified({ platform: "github", label: "GitHub", href: "https://github.com/<handle>" }),
+  verified({ platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/<handle>" }),
+],
+```
+
+A link is shown only if it is verified (in production) and its `href` is a valid `https://` URL with a real hostname. Placeholders such as `<handle>`, `your-name` or `example.com`, non-https URLs and duplicates are hidden automatically. When no valid links exist, the “Elsewhere” section is not rendered.
+
+### Navigation
+
+Routes and navigation live in [`src/config/navigation.ts`](src/config/navigation.ts). Each route has a status:
+
+| Status    | Linked in menus | Sitemap | Search indexing     |
+| --------- | --------------- | ------- | ------------------- |
+| `live`    | yes             | yes     | yes (in production) |
+| `preview` | yes             | no      | noindex             |
+| `planned` | no              | no      | —                   |
+
+Move a route to `live` only when its page is complete.
 
 ## Contributing guidelines
 

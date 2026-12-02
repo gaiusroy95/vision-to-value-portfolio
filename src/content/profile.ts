@@ -41,7 +41,12 @@ export const profile = {
   budgetRanges: draft<string[]>([], "Contact form budget options"),
   portrait: draft<{ src: string; alt: string } | Unset>(null, "Optional"),
 
-  /** Professional links (GitHub, LinkedIn, …). Each entry verified individually. */
+  /**
+   * Professional links (GitHub, LinkedIn, …). Each entry is verified individually.
+   * Entries with invalid, non-https or placeholder URLs are hidden automatically
+   * (src/lib/content/links.ts). Example:
+   *   verified({ platform: "github", label: "GitHub", href: "https://github.com/<handle>" }),
+   */
   links: [] as Field<ProfileLink>[],
   /** Employment history. Only verified entries ever render. */
   experience: [] as Field<ExperienceEntry>[],

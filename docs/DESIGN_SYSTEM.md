@@ -22,6 +22,8 @@
 
 Tailwind's default theme is **cleared** in `tokens.css` (`--color-*`, `--text-*`, `--font-*`, `--radius-*`, `--shadow-*`, `--blur-*`, `--ease-*`, `--animate-*`, `--breakpoint-*`, `--container-*: initial`). Only system tokens generate utilities, so `bg-purple-500`, `bg-white`, `text-6xl`, `rounded-3xl`, `shadow-lg` and `backdrop-blur` **do not exist**. Arbitrary values (`[…]`) for color, type, radius and duration are prohibited. Reference a token with `(--token)` syntax instead.
 
+Because a cleared utility silently compiles to nothing, **`npm run lint:tokens`** (`scripts/check-tokens.mjs`, part of `npm run check`) fails the build when source code uses a default-theme utility (`max-w-md`, `text-xl`, `rounded-lg`, `shadow-*`, `bg-gray-800`, `text-white`, …).
+
 ---
 
 ## 2. Color
@@ -159,14 +161,20 @@ Allowed steps: **1 2 3 4 5 6 8 10 12 16 24 32 48** (= 4 8 12 16 20 24 32 40 48 6
 | 1024–1439px (desktop) | `md:` | 12 | 24px (`gap-x-6`) |
 | ≥ 1440px (wide) | `lg:` | 12 | 24px, max width 1440px |
 
-### 4.3 Containers (`max-w-(--container-*)` / `<Container size>`)
+### 4.3 Containers (`max-w-*` / `<Container size>`)
 
-| Size | Max width | Use |
+| Utility | Max width | Use |
 |---|---|---|
-| `measure` | 68ch | Running text |
-| `narrow` | 48rem | Forms, focused content |
-| `wide` | 76rem | Long-form with marginalia |
-| `page` | 90rem | Default page frame |
+| `max-w-measure` | 68ch | Running text |
+| `max-w-narrow` | 48rem | Forms, focused content |
+| `max-w-wide` | 76rem | Long-form with marginalia |
+| `max-w-page` | 90rem | Default page frame |
+| `max-w-caption` | 20rem | Short descriptors under a mark or title |
+| `max-w-figure` | 28rem | Small graphics (Vector divider) |
+| `max-w-media` | 42rem | Inline demos, media |
+| `max-w-statement` | 64rem | Display-size closing statements |
+
+`<Container>` accepts `page`, `wide`, `narrow` and `measure`.
 
 ### 4.4 Composition patterns → `<Col area>`
 
@@ -208,6 +216,7 @@ Allowed steps: **1 2 3 4 5 6 8 10 12 16 24 32 48** (= 4 8 12 16 20 24 32 40 48 6
 Transition presets:
 - `transition-feedback`: color, background, border, outline and decoration. Quick, resolve easing. Use for all hover/focus feedback.
 - `transition-state`: transform and opacity. Base, resolve easing. Use for disclosures and Node Lock.
+- `transition-chrome`: transform, background and border. Base, resolve easing. Use for the header frame.
 - Bare `transition` defaults to 180ms with `ease-resolve`.
 
 JS-driven motion (only when CSS can't): `duration` / `easing` from `@/lib/motion`, gated by `useReducedMotion()` from `@/components/motion/useReducedMotion`.
@@ -218,7 +227,17 @@ JS-driven motion (only when CSS can't): `duration` / `easing` from `@/lib/motion
 |---|---|---|
 | **Vector Resolve** | `<Vector motion="draw" />`: `animate-vector-draw` → `animate-vector-resolve` → `animate-node-arrive`, ≤ 1.6s total | Hero only, once per page |
 | **Fidelity Reveal** | `<Reveal>` / `reveal` utility. Scroll-driven (`animation-timeline: view()`), zero JS | Section headings only |
-| **Node Lock** | Button mark shifts 4px on hover (`group-is-hover/button:translate-x-1`) | Buttons |
+| **Node Lock** | Button mark shifts 4px on hover (`group-is-hover/button:translate-x-1`); the active nav index resolves into the Value Node (`animate-node-lock`) | Buttons, navigation |
+
+Interface transitions (not choreographed, but part of the system):
+
+| Transition | Implementation | Use |
+|---|---|---|
+| **Page enter** | `animate-page-enter` in `src/app/template.tsx`: 320ms opacity + 8px rise | Every top-level page change |
+| **Menu reveal** | `open:motion-safe:animate-menu-reveal`: 560ms `clip-path` wipe downward | Mobile menu dialog |
+| **Staggered items** | `motion-safe:stagger-reveal` + `style={{"--stagger": i}}`: 40ms steps | Short lists inside the menu only |
+| **Header tuck** | `data-hidden` → `-translate-y-full` (`transition-chrome`) | Header while reading downward |
+| **Nav rule** | `scale-x-0 → 100`, origin left (`transition-state`) | Hovered nav item |
 
 ### 6.3 Rules
 
@@ -272,10 +291,36 @@ Defined in `globals.css`. Each matches the real pseudo-class **or** a `data-forc
 | `Grid` / `Col` | `<Grid><Col area="rail"/><Col area="content"/></Grid>` | 4/8/12 columns; areas per §4.4. |
 | `Section` | `<Section aria-labelledby="x" surface="paper" spacing="compact">` | Vertical rhythm + container + optional Paper surface. |
 | `SkipLink` | in root layout | First focusable element. Targets `#main-content`. |
+| `AvailabilityIndicator` | `<AvailabilityIndicator availability={resolveAvailability()} />` | From `profile.availability`. Renders nothing when unset, or draft in production. |
+| `ProfessionalLinks` | `<ProfessionalLinks links={resolveProfessionalLinks()} heading="Elsewhere" />` | From `profile.links`. Hides invalid, non-https, placeholder and duplicate URLs. Renders nothing when empty. |
+| `EmailLink` | `<EmailLink href={toMailto(email)} email={email} />` | Only when `CONTACT_EMAIL` is a valid address. |
+| `PreviewPageIntro` | `<PreviewPageIntro path={routes.work} />` | Honest page for `preview` routes: real headline plus an "In preparation" badge. Never invented content. |
 
-### 7.3 Planned components (later phases)
+### 7.4 Brand
 
-`SiteHeader`, `MobileNav`, `SiteFooter`, `Breadcrumbs` (Phase 3) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.
+| Component | Usage | Notes |
+|---|---|---|
+| `BrandMark` | `<BrandMark className="w-8" />` | **V/V.** A light outline V (vision) merges into a solid V (value); the lime Value Node sits on the baseline as a full stop. Viewbox `0.5 5 34 23.5`; size by width. `tone="mono"` for single-color use; maps to `CanvasText` in forced colors. Legible from 16px. |
+| `Wordmark` | `<Wordmark className="text-body" />` | *From Vision* (Space Grotesk Light, muted) **to Value** (Medium, ivory). |
+| `BrandLockup` | `<BrandLockup />` / `variant="mark"` | Home link: mark + wordmark, ≥ 44px target. Mark lifts 1px on hover. |
+
+Favicon: `src/app/icon.svg` (the mark on obsidian, scaled 0.8). Clear space around the mark is at least the Value Node's width. Never recolor, outline, rotate or animate the mark, and never place it on lime.
+
+### 7.5 Global layout
+
+| Component | Notes |
+|---|---|
+| `SiteHeader` (server) | Brand lockup left; indexed text navigation right (`md+`); availability (`lg+`). Height 64px / 80px. Sticky, transparent at the top, hairline after 8px of scroll, tucks away while scrolling down past 160px, returns on any upward scroll, never hides while focused. |
+| `DesktopNav` | Mono index `00–05` per item; on the current page the index becomes the Value Node and the label turns full ivory (`aria-current="page"`). Hover draws a 1px rule. Contact is set apart by a hairline and an arrow. |
+| `MobileMenu` (`< md`) | "Menu" trigger (`aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`). Native modal `<dialog>`: focus trap, Escape, inert page, scroll lock, focus starts on Close and returns to the trigger. Display-size items with index or Value Node and a description; availability, email and links below. Closes on navigation and when the viewport reaches desktop width. |
+| `SiteFooter` (server) | **Closing statement**, not a link dump: a display-size question, then the Vector running into the lime "Start a project" CTA, then availability and email (only when configured). Below: brand plus identity, the Index (all linkable routes) and Elsewhere (valid professional links only). Base line: © and "Back to top". |
+| `template.tsx` | Page-enter transition on every top-level navigation. |
+
+Navigation items and statuses come from `src/config/navigation.ts` (`live` / `preview` / `planned`, ADR 0003). Never hard-code links in components.
+
+### 7.6 Planned components (later phases)
+
+`Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.
 
 ---
 
@@ -286,7 +331,7 @@ Defined in `globals.css`. Each matches the real pseudo-class **or** a `data-forc
 - The Vector scales fluidly (`preserveAspectRatio="xMinYMid meet"`).
 - Hover-only affordances are never required: `is-hover` only applies on `(hover: hover)` devices.
 - No horizontal scroll at ≥ 320px. Touch targets ≥ 44px. Body text ≥ 16px.
-- **Verified in Phase 2** at 360, 390, 768, 1280 and 1440px (Chrome via Playwright): no overflow, no console errors.
+- **Verified** at 360, 390, 768, 1024, 1280 and 1440px (Chrome via Playwright) on every route: no overflow, no console errors. Navigation behaviour (active state, keyboard order, skip link, header tuck, dialog focus trap/Escape/focus return, reduced motion) verified with 25 automated checks in Phase 3.
 
 ---
 
@@ -310,4 +355,5 @@ Defined in `globals.css`. Each matches the real pseudo-class **or** a `data-forc
 - Swatches read **computed** CSS values and grade contrast live, so the page cannot drift from `tokens.css`.
 - Shows the current breakpoint, the reduced-motion preference, a motion lab with duration/easing tracks and Vector replay, and Paper-surface variants.
 - **Development only:** calls `notFound()` in production (verified 404) and is `noindex`.
+- Sections include brand mark sizes, the desktop nav active state, availability states and professional-link filtering.
 - Every new component must be added to the preview in the same change.

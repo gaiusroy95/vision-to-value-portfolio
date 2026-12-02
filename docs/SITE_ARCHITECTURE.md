@@ -12,7 +12,7 @@
 /work/[slug]              Case study
 /lab                      Lab index (working experiments)
 /lab/[slug]               Lab experiment
-/capabilities             What I build (capability clusters)
+/expertise                What I build (capability clusters)
 /approach                 How I work (Fidelity Scale process)
 /about                    About + CV download (draft-gated)
 /contact                  Contact / project enquiry
@@ -23,8 +23,8 @@
 /404                      Not found
 ```
 
-Primary nav (max 5): **Work · Lab · Capabilities · Approach · About**, with **Contact** as the primary CTA button.
-Footer: all of the above + Colophon, Privacy, social/profile links (draft-gated).
+Primary nav (ADR 0003): **Home · Work · Expertise · Lab · About · Contact**, each with a mono index (`00`–`05`); the current page shows the Value Node. Route status (`live` / `preview` / `planned`) in `src/config/navigation.ts` controls linking, the sitemap and indexing.
+Footer: closing statement + CTA, Index (all linkable routes, incl. Approach, Colophon, Privacy once they exist), Elsewhere (valid professional links only), availability and email when configured.
 
 ---
 
@@ -38,7 +38,7 @@ Goal: in 10 seconds, communicate *who, what, for whom, and where the proof is.*
 | 1 | Hero | `offset-hero` + `full-bleed` Vector | Display-xl transformation headline; identity line ("Software, AI & Digital Product Engineer"); primary CTA "Start a project", secondary "See the work". The Vector resolves across the fold. |
 | 2 | Proof index | `rail-content` | 3 selected case studies as `WorkIndexRow`s (or the Colophon case study + Lab items until real projects are verified). |
 | 3 | The Fidelity Scale | `full-bleed` 4-stage horizontal (vertical on mobile) | One sentence per stage, linking to `/approach`. |
-| 4 | Capabilities | `split-uneven` | Three clusters (Products · Intelligence · Foundations), plain-language, each linking to proof. |
+| 4 | Expertise | `split-uneven` | Three clusters (Products · Intelligence · Foundations), plain-language, each linking to proof. |
 | 5 | From the Lab | `rail-content` | One featured experiment, embedded and usable in place (lazy-loaded). |
 | 6 | Closing CTA | `offset-hero` | "Have something in low resolution?" + contact button + availability status (draft field). |
 
@@ -78,7 +78,7 @@ Launch experiments (see Roadmap for order):
 - **Pipeline Under Pressure:** visualizes webhook → queue → worker → destination; visitor injects failures (timeouts, duplicates, rate limits) and watches retries with backoff, dead-letter handling and idempotency keys. Clearly labelled simulation; table view alternative.
 - **This Page, Measured:** reads real LCP/CLS/INP from the visitor's own session (web-vitals), shows bundle sizes, commit hash and build time from CI.
 
-### 2.5 Capabilities `/capabilities`
+### 2.5 Expertise `/expertise` (formerly "Capabilities")
 Three clusters, each: plain-language promise → typical problems solved → capabilities → typical deliverables → linked proof (case study/lab).
 
 | Cluster | Capabilities |
@@ -115,7 +115,8 @@ src/config/
   navigation.ts              # Routes, primary/footer nav, `ready` flags, live routes
   env.ts / env.server.ts     # Zod-validated public / server-only environment
 src/content/
-  profile.ts                 # Personal facts: every field is Field<T> (draft | verified)
+  profile.ts                 # Personal facts, availability, professional links: Field<T> (draft | verified)
+  copy.ts                    # Shared interface copy (nav, footer, availability, preview pages)
   capabilities.ts            # Clusters & capabilities
   projects.ts                # Case-study metadata registry
   lab.ts                     # Lab experiment registry
@@ -180,8 +181,9 @@ src/
   app/                  # Routes, metadata routes (robots, sitemap, icon), error/not-found
   components/
     ui/                 # Primitives: Button, Link, Tag, DraftMarker, form fields…
-    layout/             # SiteHeader, SiteFooter, SkipLink, Grid/Container
-    sections/           # Page-level compositions (Hero, Proof index…)
+    layout/             # SiteHeader, Navigation (desktop + mobile dialog), SiteFooter, SkipLink, Grid/Container, ProfileMeta
+    brand/              # BrandMark (V/V.), Wordmark, BrandLockup
+    sections/           # Page-level compositions (Hero, Proof index, PreviewPageIntro…)
     motion/             # Signature motion components (Vector Resolve…)
   features/<name>/      # Self-contained features (lab/<slug>, contact): UI, server, engine, tests
   lib/                  # Utilities: content fields, metadata, server helpers, utils
@@ -192,6 +194,7 @@ src/
 public/                 # Static assets
 tests/                  # E2E / cross-cutting tests (Playwright + axe)
 docs/                   # Strategy & decisions
+scripts/                # Build guards (check-tokens.mjs)
 ```
 
 Import alias: `@/*` → `src/*` (e.g. `@/config/site`, `@/components/ui/DraftMarker`).

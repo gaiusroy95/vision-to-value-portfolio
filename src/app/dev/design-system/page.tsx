@@ -1,6 +1,14 @@
 import { notFound } from "next/navigation";
 
-import { Col, Container, Grid } from "@/components/layout";
+import { BrandLockup, BrandMark, Wordmark } from "@/components/brand";
+import {
+  AvailabilityIndicator,
+  Col,
+  Container,
+  Grid,
+  ProfessionalLinks,
+} from "@/components/layout";
+import { DesktopNav } from "@/components/layout/Navigation";
 import { Reveal } from "@/components/motion/Reveal";
 import {
   Button,
@@ -27,8 +35,12 @@ import {
 } from "@/components/ui";
 import { MotionLab, ReducedMotionStatus, Swatch } from "@/features/design-system-preview/client";
 import { PreviewSection, Specimen } from "@/features/design-system-preview/Specimen";
+import { linkable, primaryNav } from "@/config/navigation";
+import { resolveAvailability } from "@/lib/content/availability";
+import { verified } from "@/lib/content/fields";
+import { isValidDestination, resolveProfessionalLinks } from "@/lib/content/links";
 import { createPageMetadata } from "@/lib/metadata";
-import { type LabStatusLabel, type Stage } from "@/types/content";
+import { type Field, type LabStatusLabel, type ProfileLink, type Stage } from "@/types/content";
 
 export const metadata = createPageMetadata({
   title: "Design system (dev)",
@@ -206,7 +218,22 @@ const sections = [
   ["status", "Status"],
   ["primitives", "Primitives"],
   ["motion", "Motion"],
+  ["brand", "Brand mark"],
+  ["navigation", "Navigation"],
 ] as const;
+
+/** Preview-only sample input — demonstrates filtering. Never real profile data. */
+const sampleLinks: Field<ProfileLink>[] = [
+  verified({
+    platform: "github",
+    label: "GitHub",
+    href: "https://github.com/vision-to-value-sample",
+  }),
+  verified({ platform: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/your-name" }),
+  verified({ platform: "website", label: "Website", href: "http://insecure.example" }),
+  verified({ platform: "x", label: "X", href: "https://example.com/profile" }),
+  verified({ platform: "other", label: "Broken", href: "not a url" }),
+];
 
 /**
  * DEVELOPMENT-ONLY design-system preview. Returns 404 in production builds.
@@ -761,7 +788,7 @@ export default function DesignSystemPreviewPage() {
           </div>
         </Specimen>
         <Specimen label="Vector · static">
-          <div className="max-w-2xl">
+          <div className="max-w-media">
             <Vector />
           </div>
         </Specimen>
@@ -783,6 +810,75 @@ export default function DesignSystemPreviewPage() {
               Sharpens into place as it enters.
             </Heading>
           </Reveal>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Brand ────────────────────────────────────────────────── */}
+      <PreviewSection
+        id="brand"
+        index="15"
+        title="Brand mark"
+        description="V/V. — a light outline V (the vision) merges into a solid V (the value) and ends on the Value Node like a full stop. Legible from 16px."
+      >
+        <Specimen label="Monogram · 16 / 20 / 24 / 32 / 48 / 96px">
+          <div className="flex flex-wrap items-end gap-8 text-fg">
+            {(["w-4", "w-5", "w-6", "w-8", "w-12", "w-24"] as const).map((width) => (
+              <BrandMark key={width} className={width} />
+            ))}
+          </div>
+        </Specimen>
+        <Specimen label="On Paper surface · mono tone" surface="paper">
+          <div className="flex flex-wrap items-end gap-8 text-fg">
+            <BrandMark className="w-12" />
+            <BrandMark className="w-12" tone="mono" />
+          </div>
+        </Specimen>
+        <Specimen label="Wordmark & lockup">
+          <div className="flex flex-col gap-8">
+            <Wordmark className="text-display-m" />
+            <BrandLockup />
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Navigation ───────────────────────────────────────────── */}
+      <PreviewSection
+        id="navigation"
+        index="16"
+        title="Navigation & profile"
+        description="Indexed text navigation: the index number resolves into the Value Node on the current page, and a rule draws under the hovered item. Availability and professional links are configuration-driven and hidden when unset or invalid."
+      >
+        <Specimen label="Desktop navigation · current page = Work (md+)">
+          <DesktopNav items={linkable(primaryNav)} pathname="/work" />
+        </Specimen>
+        <Specimen label="Availability states (configured in src/content/profile.ts)">
+          <div className="flex flex-col gap-4">
+            {(["open", "limited", "unavailable"] as const).map((status) => (
+              <AvailabilityIndicator
+                key={status}
+                availability={resolveAvailability(verified({ status, asOf: "2026-12-01" }))}
+              />
+            ))}
+            <Text size="body-s" tone="subtle">
+              Unset → renders nothing (current configuration).
+            </Text>
+          </div>
+        </Specimen>
+        <Specimen label="Professional links · invalid destinations are filtered">
+          <div className="flex flex-col gap-6">
+            <ProfessionalLinks
+              heading="Elsewhere (sample input below)"
+              headingId="preview-links"
+              links={resolveProfessionalLinks(sampleLinks)}
+            />
+            <ul className="flex flex-col gap-1 font-mono text-label text-fg-subtle" role="list">
+              {sampleLinks.map((field) => (
+                <li key={field.value.href}>
+                  {isValidDestination(field.value.href) ? "shown " : "hidden"} · {field.value.href}
+                </li>
+              ))}
+            </ul>
+          </div>
         </Specimen>
       </PreviewSection>
     </Container>

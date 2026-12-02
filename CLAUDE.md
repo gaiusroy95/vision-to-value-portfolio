@@ -17,7 +17,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 2 in progress: design system delivered (tokens, motion, components, `/dev/design-system`). Remaining: test tooling + CI (see roadmap). Next: Phase 3 (core pages).** Update this line when a phase completes.
+Current phase: **Phase 3 in progress: global layout & navigation delivered (ADR 0003). Next: real page content (Home, Expertise, About, Contact) and the content layer. Phase 2 test tooling + CI still open.** Update this line when a phase completes.
 
 **Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
@@ -38,8 +38,10 @@ Current phase: **Phase 2 in progress: design system delivered (tokens, motion, c
 
 - Stack (ADR 0001): Next.js 16 App Router + TypeScript strict + Tailwind CSS v4 (system-only `@theme`) + Zod, **npm**. MDX content arrives in Phase 4.
 - Source layout: see `SITE_ARCHITECTURE.md §4.1`. Import via `@/*` → `src/*`.
-- Single sources of truth: brand → `src/config/site.ts`; routes & nav → `src/config/navigation.ts` (set `ready: true` only when a page ships); personal facts, links, availability → `src/content/profile.ts`; projects → `src/content/projects.ts`; Lab → `src/content/lab.ts`; env → `src/config/env.ts` / `env.server.ts` (add new vars to `.env.example` too).
+- Single sources of truth: brand → `src/config/site.ts`; routes & nav → `src/config/navigation.ts` (route status `planned` → `preview` → `live`; only `live` routes enter the sitemap; never hard-code nav links); shared UI copy → `src/content/copy.ts`; personal facts, links, availability → `src/content/profile.ts`; projects → `src/content/projects.ts`; Lab → `src/content/lab.ts`; env → `src/config/env.ts` / `env.server.ts` (add new vars to `.env.example` too).
 - Copy lives in `src/content/`, not inside components.
+- Global layout (header, mobile menu, footer, skip link, page-enter) is complete. Don’t rebuild it per page. Pages render inside `<main>` and start with their own `<h1>`. Professional links and availability are configuration only (`src/content/profile.ts`); components must use `resolveProfessionalLinks()` / `resolveAvailability()`, never raw profile data.
+- The brand mark (`BrandMark`, V/V.) is fixed: don’t recolor, redraw or animate it.
 - Build UI only from `@/components/ui` and `@/components/layout` primitives and the state variants in `globals.css` (`is-hover`, `is-active`, `is-disabled`). Every new or changed component must be added to the dev-only preview `/dev/design-system` with all its states.
 - Motion: use `transition-feedback` / `transition-state`, the `animate-*` signature tokens, `<Reveal>`, and `useReducedMotion()` for any JS motion. Nothing may animate under reduced motion.
 - Secrets only in `env.server.ts` (guarded by `server-only`); never read `process.env` directly in components.
@@ -53,3 +55,5 @@ Current phase: **Phase 2 in progress: design system delivered (tokens, motion, c
 - **Value Node:** the solid lime square. Scarce by design.
 - **Transformation headline:** `<Idea>` (Space Grotesk Light, muted) + `<Outcome>` (Medium, full ivory). Max once per page.
 - **Paper surface:** inverse ivory surface for long-form reading.
+- **V/V.:** the monogram. Light vision V → solid value V → lime full stop.
+- **Route status:** `live` (complete, indexed), `preview` (honest in-preparation page, noindex), `planned` (never linked).

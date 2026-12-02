@@ -58,7 +58,7 @@ All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the t
 | Home | *From vision* **to value.** | I turn business problems and ideas into reliable, intelligent digital products: web, mobile, AI and the systems underneath. |
 | Work | Ideas, **resolved.** | Selected projects, from the first question to the running system. |
 | Lab | *Working* **proof.** | Small products built to show how I think and build. Use them. |
-| Capabilities | What I build. | Three areas, one goal: products that keep working after launch. |
+| Expertise | What I build. | Three areas, one goal: products that keep working after launch. |
 | Approach | *A rough idea* **becomes a running product.** | Four stages, each with clear decisions and deliverables. |
 | About | — | [[DRAFT: short personal narrative]] |
 | Contact | Have something in *low resolution?* | Tell me what you're trying to build. I'll reply within [[DRAFT: response time]]. |
@@ -126,7 +126,7 @@ All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the t
 | Page | Primary intent | Example target phrases |
 |---|---|---|
 | Home | Brand + role | "software and AI product engineer", "MVP development partner" |
-| Capabilities | Service discovery | "AI agent development", "API integration engineer", "SaaS MVP development" |
+| Expertise | Service discovery | "AI agent development", "API integration engineer", "SaaS MVP development" |
 | Work/[slug] | Proof | Project-specific problem phrases |
 | Lab/[slug] | Curiosity / skill demo | "AI MVP blueprint generator", "webhook retry visualizer" |
 | Notes | Expertise (later) | Practical engineering topics |

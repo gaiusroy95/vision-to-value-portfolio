@@ -112,6 +112,10 @@
   --container-narrow: 48rem; /* forms, focused content */
   --container-wide: 76rem; /* long-form with marginalia */
   --container-page: 90rem; /* page frame */
+  --container-caption: 20rem; /* short descriptors under a mark or title */
+  --container-figure: 28rem; /* small graphics, e.g. the Vector divider */
+  --container-media: 42rem; /* inline demos, media */
+  --container-statement: 64rem; /* display-size closing statements */
 
   /* Motion — easing. Durations live in :root (see motion.css utilities). */
   --ease-*: initial;
@@ -127,6 +131,9 @@
   --animate-vector-draw: vector-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) both; /* loose origin */
   --animate-vector-resolve: vector-draw 800ms cubic-bezier(0.2, 0, 0, 1) 500ms both; /* orthogonal path */
   --animate-node-arrive: node-arrive 320ms cubic-bezier(0.2, 0, 0, 1) 1250ms both; /* total ≤ 1.6s */
+  --animate-node-lock: node-arrive 320ms cubic-bezier(0.2, 0, 0, 1) both; /* active nav indicator */
+  --animate-page-enter: page-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-menu-reveal: menu-reveal 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ── 2. Semantic tokens (re-themable per surface) ──────────────────────── */

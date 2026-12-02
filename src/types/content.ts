@@ -23,9 +23,26 @@ export type EngagementType = "freelance" | "contract" | "full-time" | "partnersh
 
 export type CapabilityClusterId = "products" | "intelligence" | "foundations";
 
+export type ProfilePlatform =
+  | "github"
+  | "gitlab"
+  | "linkedin"
+  | "x"
+  | "bluesky"
+  | "mastodon"
+  | "stackoverflow"
+  | "upwork"
+  | "website"
+  | "other";
+
 export interface ProfileLink {
+  platform: ProfilePlatform;
+  /** Visible label, e.g. "GitHub". */
   label: string;
+  /** Absolute https:// URL. Invalid or placeholder URLs are hidden automatically. */
   href: string;
+  /** Optional handle shown next to the label, e.g. "@name". */
+  handle?: string;
 }
 
 export interface ExperienceEntry {
