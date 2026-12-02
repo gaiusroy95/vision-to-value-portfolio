@@ -2,20 +2,9 @@ import { z } from "zod";
 
 import { documentIds, type DocumentId } from "@/features/cortex/corpus";
 import { type Source } from "@/features/cortex/engine/answer";
+import { LIMITS } from "@/features/cortex/engine/limits";
 
-/**
- * Request limits — deliberately small. They bound cost per request and the
- * size of anything an abuser can send.
- */
-export const LIMITS = {
-  /** Raw request body, bytes. */
-  maxBodyBytes: 8 * 1024,
-  maxQuestionChars: 500,
-  maxHistoryTurns: 6,
-  maxHistoryChars: 1500,
-  /** Passages sent to the model per request. */
-  maxSources: 4,
-} as const;
+export { LIMITS } from "@/features/cortex/engine/limits";
 
 /**
  * The browser sends only a question, document ids and recent turns — never

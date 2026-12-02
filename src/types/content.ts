@@ -176,6 +176,13 @@ export interface ChallengeSolution {
   solution: string;
 }
 
+export interface SpecificationSection {
+  heading: string;
+  /** Optional one-sentence introduction. */
+  intro?: string;
+  points: string[];
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -220,6 +227,11 @@ export interface Project {
   lessons: string[];
   /** Known limitations, stated plainly. */
   limitations?: string[];
+  /**
+   * Technical specification for engineering readers: data model, algorithms,
+   * rules. Rendered in the Approach stage after the architecture.
+   */
+  specification?: SpecificationSection[];
   /** Owner-facing note. Never rendered. */
   note?: string;
 }

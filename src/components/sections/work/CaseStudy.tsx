@@ -208,6 +208,24 @@ function Approach({ project }: { project: Project }) {
           </dl>
         )}
       </Block>
+      {project.specification && project.specification.length > 0 && (
+        <Block title={l.specification}>
+          <div className="flex flex-col gap-10">
+            {project.specification.map((section) => (
+              <div
+                key={section.heading}
+                className="grid gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-3"
+              >
+                <h4 className="font-display text-body font-medium text-fg">{section.heading}</h4>
+                <div className="flex flex-col gap-4 text-body-s text-fg-muted sm:col-span-2">
+                  {section.intro && <p className="text-fg">{section.intro}</p>}
+                  <SquareList items={section.points} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Block>
+      )}
       {project.decisions.length > 0 && (
         <Block title={l.decisions}>
           <ol role="list" className="flex flex-col gap-8">

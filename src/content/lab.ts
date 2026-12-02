@@ -10,6 +10,13 @@ export const labExperiments: readonly LabExperimentMeta[] = [
     published: true,
   },
   {
+    slug: "flowpilot",
+    name: "FlowPilot",
+    proves: "Workflow automation, execution engines, state management, complex interactive UI",
+    statusLabel: "SIMULATION",
+    published: true,
+  },
+  {
     slug: "site-telemetry",
     name: "This Page, Measured",
     proves: "Performance engineering, DevOps",

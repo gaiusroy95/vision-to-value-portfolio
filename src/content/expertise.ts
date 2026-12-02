@@ -153,7 +153,7 @@ export const objectives: readonly BusinessObjective[] = [
       "Error alerts routed to an owner",
     ],
     relatedProjects: [],
-    relatedLab: ["integration-pipeline"],
+    relatedLab: ["flowpilot", "integration-pipeline"],
     cta: "Discuss an automation",
   },
   {

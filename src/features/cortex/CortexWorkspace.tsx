@@ -24,7 +24,8 @@ import {
 } from "@/features/cortex/corpus";
 import { composeExtractiveAnswer, type Source, toSources } from "@/features/cortex/engine/answer";
 import { auditCitations, parseCitations } from "@/features/cortex/engine/citations";
-import { type CortexEvent, LIMITS } from "@/features/cortex/engine/protocol";
+import { LIMITS } from "@/features/cortex/engine/limits";
+import { type CortexEvent } from "@/features/cortex/engine/protocol";
 import { getIndex } from "@/features/cortex/engine/retrieve";
 import { tokenize } from "@/features/cortex/engine/text";
 import { useHydrated } from "@/lib/hooks/useMediaQuery";

@@ -59,6 +59,7 @@
 
 ## Phase 5 — Lab Experiments 🟡
 - [x] **Cortex** *(delivered as "Phase 08", ADR 0007)*: AI knowledge workspace at /lab/cortex with a labelled simulation and optional live AI mode, case study at /work/cortex, Vitest + Playwright test suites.
+- [x] **FlowPilot** *(delivered as "Phase 09", ADR 0008)*: visual workflow editor at /lab/flowpilot over a framework-free deterministic engine; three workflows with synthetic scenarios; case study at /work/flowpilot.
 Build in this order (highest proof per effort first):
 1. **This Page, Measured:** web-vitals + build metadata from CI.
 2. **Brief → Blueprint:** Claude API server route, streaming, Zod-validated structured output, rate limiting (per-IP + global daily cap), input length limits, prompt-injection-aware system prompt, sample output fallback, no input persistence by default.

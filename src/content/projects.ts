@@ -14,7 +14,8 @@ import { type Project } from "@/types/content";
  * - `publication: "draft"` renders in development only (marked). Change to
  *   "verified" only when every statement is true and approved.
  *
- * The six demonstration projects below are PLANNED CONCEPTS drafted in
+ * Cortex and FlowPilot are built and verified. The remaining demonstration
+ * projects below are PLANNED CONCEPTS drafted in
  * Phase 07 from their names only. Confirm or rewrite each concept before
  * building it; nothing about them is complete.
  */
@@ -300,44 +301,196 @@ export const projects: readonly Project[] = [
   {
     slug: "flowpilot",
     name: "FlowPilot",
-    tagline: "Workflow automation that moves data between business tools, with every run visible.",
+    tagline:
+      "A visual workflow editor for business automation, with a deterministic engine that validates, runs and explains every step.",
     kind: "demonstration",
-    status: "planned",
-    publication: "draft",
+    status: "completed",
+    publication: "verified",
     categories: ["automation", "saas"],
     objectives: ["automate-my-business"],
     order: 2,
-    year: null,
+    year: 2026,
     client: null,
     problem:
-      "Small teams copy data between tools by hand, and the scripts that replace them fail silently.",
-    users: ["Operations managers", "Small business owners"],
+      "Small teams automate work with tools that are easy to start and hard to trust: a workflow fails silently, nobody can see which step broke or why, and testing a change means trying it on real customers, invoices and emails.",
+    users: [
+      "Operations managers who design and maintain business workflows",
+      "Teams who need to see what an automation did, step by step, before trusting it",
+    ],
     contribution: {
-      role: "Sole designer and engineer",
-      team: "Solo",
-      responsibilities: ["Workflow engine", "Integrations", "Run monitoring interface"],
-    },
-    solution:
-      "Define workflows that connect tools through APIs and webhooks, with retries, duplicate protection and a readable log of every run.",
-    architecture: {
-      summary:
-        "Proposed: triggers → queue → idempotent workers → destinations, with a dead-letter queue and run history.",
-      components: [
-        { name: "Triggers", responsibility: "Receive webhooks and scheduled events." },
-        { name: "Queue", responsibility: "Buffer work and retry with backoff." },
-        { name: "Workers", responsibility: "Transform and deliver data idempotently." },
-        { name: "Run log", responsibility: "Show every run and its outcome to non-engineers." },
+      role: "Design and engineering",
+      team: "Solo, with AI-assisted implementation",
+      responsibilities: [
+        "Workflow data model, validation rules and execution engine",
+        "Visual editor: canvas, inspector, undo/redo and keyboard alternatives",
+        "Three demonstration workflows with synthetic business data",
+        "Unit and end-to-end tests, payload measurement against the Lab budget",
       ],
     },
-    features: ["Visual workflow overview", "Retries with backoff", "Failure alerts", "Run history"],
-    stack: ["TypeScript", "Node.js", "PostgreSQL", "Message queue"],
-    decisions: [],
-    challenges: [],
-    results: [],
+    solution:
+      "FlowPilot lets you build a workflow from a trigger, actions and if/else conditions on a canvas, configure each step in an inspector, and run it against sample inputs. The workflow is validated before it runs, then executed step by step with a readable log: what each step did, how many attempts it needed, which branches were skipped and why. Every integration (CRM, email, payments, chat, helpdesk) is simulated and labelled: nothing is sent, paid or shared.",
+    architecture: {
+      summary:
+        "The execution engine is plain TypeScript with no framework or browser imports, so it can be tested on its own and could run on a server unchanged. The editor only produces workflow JSON and plays back the engine's result; it never executes anything itself.",
+      components: [
+        {
+          name: "Workflow model",
+          responsibility:
+            "Nodes, edges and ports as plain JSON, with hard size limits and a strict parser for anything restored from storage.",
+        },
+        {
+          name: "Node catalog",
+          responsibility:
+            "17 step types. Each declares its configuration fields, output ports, the data it writes and a pure executor.",
+        },
+        {
+          name: "Validator",
+          responsibility:
+            "Structural, configuration and data-flow rules. Errors block a run; warnings explain what won't run.",
+        },
+        {
+          name: "Execution engine",
+          responsibility:
+            "Topological execution with branch activation, retries for transient failures, error policies and timing.",
+        },
+        {
+          name: "Editor",
+          responsibility:
+            "SVG and HTML canvas, inspector, add-step menu, undo/redo through a pure reducer, session persistence and run playback.",
+        },
+      ],
+    },
+    specification: [
+      {
+        heading: "Workflow data model",
+        intro: "A workflow is a directed acyclic graph stored as plain JSON.",
+        points: [
+          "Node: id, type (a catalog entry), label, canvas position, config (string or number values) and, for actions, an error policy of 0–3 retries and stop or continue.",
+          "Edge: id, source node, source port and target node. Conditions have yes and no ports; every other step has one output.",
+          "Run data is one object: the trigger payload sits at trigger, and each step writes one top-level key (crm, invoice, payment…). Steps read it through data paths (invoice.amount) and text templates (Hello {{trigger.name}}).",
+          "Limits: 24 steps, 48 connections, 60-character names, 400-character settings.",
+        ],
+      },
+      {
+        heading: "Execution strategy",
+        intro: "Validate first, then run deterministically.",
+        points: [
+          "Steps run in topological order, with ties broken by canvas position, so every step runs once and only after all of its inputs.",
+          "A step runs only if an incoming connection is active: its source succeeded and the connection leaves the port the source chose. Untaken branches are skipped, and merges run after either branch.",
+          "Transient failures (a simulated 503) are retried with exponential backoff; permanent failures such as a blocked vendor are not.",
+          "A failure stops the run unless the action is set to continue, in which case the run ends as completed with errors.",
+          "Service latency is modelled, never waited for. The only real measurement is engine time: the CPU time spent executing each step.",
+          "The engine computes the whole run up front; the editor plays it back step by step, or instantly with reduced motion.",
+        ],
+      },
+      {
+        heading: "Validation rules",
+        points: [
+          "Structure: exactly one trigger, nothing connects into it, no loops, no self-connections, no duplicates, no missing steps, valid ports only.",
+          "Configuration: required fields, number ranges, select options, well-formed data paths and templates, error policies only on actions.",
+          "Data flow: a step may only read data an earlier step produces. A welcome email that mentions an owner assigned only on the other branch is an error before it runs.",
+          "Warnings, which don't block a run: steps not connected to the trigger and conditions with no branches.",
+          "The editor checks connections as they are made, and refuses loops with an explanation.",
+        ],
+      },
+    ],
+    features: [
+      "Canvas with drag-to-move and drag-to-connect, plus keyboard moves and inspector-based connections",
+      "Triggers, actions and if/else conditions with editable settings",
+      "Live validation with issues linked to the step they concern",
+      "Three demonstration workflows with 14 synthetic scenarios",
+      "Step-by-step execution log with attempts, skipped branches and timing",
+      "Retries, error policies, success, failure and partial-failure states",
+      "Undo/redo, restore template, and session persistence",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "SVG", "Vitest", "Playwright"],
+    decisions: [
+      {
+        decision: "A purpose-built SVG canvas instead of React Flow",
+        rationale:
+          "React Flow 13.0.3 measured 86.8 KB gzipped on its own. Added to a framework floor of about 146 KB, that breaks the 180 KB budget for a Lab page. The canvas this editor needs (fixed-size nodes, orthogonal edges, drag and connect) is a small amount of code.",
+        tradeOff:
+          "No minimap, free panning or auto-layout; zoom is a fixed set of steps. A larger product would reconsider the library.",
+      },
+      {
+        decision: "Engine separate from the editor, with pure executors",
+        rationale:
+          "The engine is tested directly against every scenario; executors take configuration and data and return a result, with no network, clock or randomness, so every run is reproducible.",
+        tradeOff:
+          "Asynchronous, long-running steps (waiting for a reply, a real timer) would need an event-driven runtime on top.",
+      },
+      {
+        decision: "Topological execution with branch activation",
+        rationale:
+          "Each step runs at most once, after all of its inputs; branches and merges need no special cases; skipped steps can say why they were skipped.",
+        tradeOff: "Loops are not supported. Repetition would need an explicit iterate step.",
+      },
+      {
+        decision: "Retry only transient failures",
+        rationale:
+          "Retrying a rejected invoice or an invalid email can't succeed and only delays the error. Retrying a service outage often does.",
+        tradeOff: "Executors must classify their errors correctly.",
+      },
+      {
+        decision: "Simulated integrations that say what they would have done",
+        rationale:
+          "The demonstration is honest and safe: no emails, payments or data leave the browser, and every simulated line is marked in the log.",
+        tradeOff: "Real connectors (authentication, rate limits, webhooks) are out of scope.",
+      },
+    ],
+    challenges: [
+      {
+        challenge:
+          "A condition that compares a missing value aborted the run: an empty ticket that failed classification stopped at “Low confidence?” instead of reaching a queue.",
+        solution:
+          "Comparisons treat a missing value as false and log it; a value that is present but not a number is still an error.",
+      },
+      {
+        challenge:
+          "Validating the stored workflow with a schema library put 31 KB of JavaScript on the page; the first build transferred 206 KB in total.",
+        solution:
+          "A small, strict, hand-written parser with the same rules and tests. Moving shared constants away from the schema cut Cortex's total from 199 KB to 168 KB the same way.",
+      },
+      {
+        challenge:
+          "Drag-to-connect never connected: the dashed preview line sat under the pointer, so the drop hit the line instead of the target step.",
+        solution:
+          "The edge layer ignores pointer events except on its own hit areas. An end-to-end test now drags a real connection.",
+      },
+    ],
+    results: [
+      {
+        statement: "demonstration scenarios end in their expected state, identically on every run",
+        metric: "14 / 14",
+        source:
+          "Vitest 5.1.2, tests/unit/flowpilot/execute.test.ts, 2026-12-02: each scenario of the three workflows is run and compared, and every run is repeated to check determinism.",
+      },
+      {
+        statement: "FlowPilot tests passing: 55 unit tests and 17 end-to-end runs",
+        metric: "72 / 72",
+        source:
+          "Vitest 5.1.2 (engine, validation, parser and editor reducer) and Playwright (9 scenarios on desktop and mobile Chrome against a production build; pointer dragging runs on desktop only), 2026-12-02.",
+      },
+      {
+        statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
+        metric: "169 KB",
+        source:
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout; link prefetching later adds 14 KB for linked pages.",
+      },
+    ],
     media: { gallery: [] },
-    links: {},
-    lessons: [],
-    note: CONCEPT_NOTE,
+    links: { lab: "/lab/flowpilot" },
+    lessons: [
+      "Separating what to run (the engine) from how it is shown (the editor) made the hard parts testable without a browser.",
+      "Every dependency in client code should be measured against the budget, not assumed small.",
+      "An end-to-end test that only works with the keyboard path can hide a broken pointer path; test both.",
+    ],
+    limitations: [
+      "All integrations are simulated. FlowPilot connects to no real CRM, email, payment or chat service.",
+      "Workflows are kept in the browser session only; there are no accounts, sharing or version history.",
+      "No loops, schedules or long-running waits; each run completes immediately.",
+      "On phones the canvas is usable but small; editing is easier through the inspector.",
+    ],
   },
   {
     slug: "maison",

@@ -56,6 +56,12 @@ Fonts (Space Grotesk, Inter, JetBrains Mono) are installed as npm packages and s
 
 The architecture, protections and test results are documented in [docs/decisions/0007-cortex-ai-workspace.md](docs/decisions/0007-cortex-ai-workspace.md) and the case study at `/work/cortex`.
 
+## FlowPilot (Lab)
+
+`/lab/flowpilot` is a visual workflow editor: triggers, actions and if/else conditions on a canvas, validated before each run and executed step by step against synthetic data. Three workflows are included (customer onboarding, invoice processing, support ticket classification). All integrations are simulated; nothing leaves the browser.
+
+The engine (`src/features/flowpilot/engine/`) has no framework imports and is tested directly. Data model, execution strategy and validation rules: [docs/decisions/0008-flowpilot-workflow-editor.md](docs/decisions/0008-flowpilot-workflow-editor.md) and the case study at `/work/flowpilot`.
+
 ## Design system
 
 - **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.
@@ -153,7 +159,7 @@ Projects live in [`src/content/projects.ts`](src/content/projects.ts) as typed r
 
 Only **verified + completed** projects appear in the gallery and on the homepage. Verified unfinished work appears under "In development", clearly labelled. Every result needs a `source`, and links must be real `https://` URLs; the build fails otherwise. Put screenshots under `public/work/<slug>/` and reference them in `media`; until then, a labelled design plate is shown.
 
-The six planned demonstrations (Cortex, FlowPilot, Maison, Orbit, Finora, Pulse) are draft concepts. Confirm or rewrite each before building it.
+Cortex and FlowPilot are built. The remaining planned demonstrations (Maison, Orbit, Finora, Pulse) are draft concepts. Confirm or rewrite each before building it.
 
 ## Editing personal information
 
