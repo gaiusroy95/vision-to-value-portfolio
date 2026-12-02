@@ -1,0 +1,199 @@
+# Site Architecture
+
+> Defines information architecture, page hierarchy, content model, and the recommended technical architecture. The stack below is the **recommended baseline**. Phase 1 confirms it via `docs/decisions/0001-stack.md` before scaffolding.
+
+---
+
+## 1. Sitemap
+
+```
+/                         Home
+/work                     Work index (case studies)
+/work/[slug]              Case study
+/lab                      Lab index (working experiments)
+/lab/[slug]               Lab experiment
+/capabilities             What I build (capability clusters)
+/approach                 How I work (Fidelity Scale process)
+/about                    About + CV download (draft-gated)
+/contact                  Contact / project enquiry
+/colophon                 How this site is built (engineering proof)
+/notes                    Writing (Phase 9, optional)
+/notes/[slug]             Article
+/privacy                  Privacy notice
+/404                      Not found
+```
+
+Primary nav (max 5): **Work · Lab · Capabilities · Approach · About**, with **Contact** as the primary CTA button.
+Footer: all of the above + Colophon, Privacy, social/profile links (draft-gated).
+
+---
+
+## 2. Page Hierarchy & Section Specs
+
+### 2.1 Home `/`
+Goal: in 10 seconds, communicate *who, what, for whom, and where the proof is.*
+
+| # | Section | Layout | Content |
+|---|---|---|---|
+| 1 | Hero | `offset-hero` + `full-bleed` Vector | Display-xl transformation headline; identity line ("Software, AI & Digital Product Engineer"); primary CTA "Start a project", secondary "See the work". The Vector resolves across the fold. |
+| 2 | Proof index | `rail-content` | 3 selected case studies as `WorkIndexRow`s (or the Colophon case study + Lab items until real projects are verified). |
+| 3 | The Fidelity Scale | `full-bleed` 4-stage horizontal (vertical on mobile) | One sentence per stage, linking to `/approach`. |
+| 4 | Capabilities | `split-uneven` | Three clusters (Products · Intelligence · Foundations), plain-language, each linking to proof. |
+| 5 | From the Lab | `rail-content` | One featured experiment, embedded and usable in place (lazy-loaded). |
+| 6 | Closing CTA | `offset-hero` | "Have something in low resolution?" + contact button + availability status (draft field). |
+
+### 2.2 Work index `/work`
+- Page title + one-line framing. Filter by capability (URL query param, `?capability=ai`), progressive enhancement (works without JS as links).
+- List of `WorkIndexRow`s, sorted by `order` then date.
+- Empty state (honest): "Case studies are being prepared. In the meantime, explore the Lab and this site's Colophon."
+
+### 2.3 Case study `/work/[slug]`
+Fixed narrative structure mapped to the Fidelity Scale:
+
+| Section | Stage | Required content |
+|---|---|---|
+| Header | — | Title, one-sentence outcome, metadata rail: role, team size, timeline, platform, stack, links (live/repo where permitted) |
+| Context | F0 Vision | Business, problem, constraints, who it was for |
+| Approach | F1 Structure | Scope decisions, architecture diagram, data model, trade-offs |
+| Execution | F2 Build | Key engineering work, integrations, testing, deployment; `EngineeringNote`s for depth |
+| Outcome | F3 Value | `OutcomeStatement`s with sources; what's running now; what I'd do next |
+| Footer | — | Next case study, contact CTA |
+
+A vertical `Vector` rail tracks reading progress through the four stages (sticky on `lg`, inline labels on mobile).
+
+### 2.4 Lab index `/lab` and experiment `/lab/[slug]`
+Each experiment is a working mini-product presented in `LabFrame` and documented like a case study: *Problem → How it works → Try it → Engineering notes → Source.*
+
+Launch experiments (see Roadmap for order):
+
+| Slug | Name | Proves | Status label |
+|---|---|---|---|
+| `brief-to-blueprint` | **Brief → Blueprint** | AI apps, agents, product scoping | `LIVE AI` |
+| `schema-studio` | **Schema Studio** | Database architecture | `LIVE` (deterministic) + optional AI assist |
+| `integration-pipeline` | **Pipeline Under Pressure** | APIs, webhooks, retries, idempotency, observability | `SIMULATION` |
+| `site-telemetry` | **This Page, Measured** | Performance engineering, DevOps | `LIVE` (real Web Vitals + build metadata) |
+
+- **Brief → Blueprint:** visitor describes an idea in plain language; an agent returns a structured MVP blueprint (problem statement, users, core features, data entities, integrations, risks, phased plan) validated against a JSON schema and rendered progressively through the four stages. Rate-limited, abuse-filtered, no storage of inputs by default. Includes a pre-generated **sample** for visitors who don't want to type.
+- **Schema Studio:** define entities and relations in a small form or DSL; renders an ER diagram and PostgreSQL DDL with indexes and constraints; explains normalization choices.
+- **Pipeline Under Pressure:** visualizes webhook → queue → worker → destination; visitor injects failures (timeouts, duplicates, rate limits) and watches retries with backoff, dead-letter handling and idempotency keys. Clearly labelled simulation; table view alternative.
+- **This Page, Measured:** reads real LCP/CLS/INP from the visitor's own session (web-vitals), shows bundle sizes, commit hash and build time from CI.
+
+### 2.5 Capabilities `/capabilities`
+Three clusters, each: plain-language promise → typical problems solved → capabilities → typical deliverables → linked proof (case study/lab).
+
+| Cluster | Capabilities |
+|---|---|
+| **Products** | Software engineering · Web applications · Mobile applications · SaaS & MVP development · E-commerce |
+| **Intelligence** | AI-powered applications · Intelligent agents · Workflow automation |
+| **Foundations** | API integrations · Database architecture · DevOps, CI/CD & cloud infrastructure |
+
+No skill bars, ratings, or logo walls. Technologies appear only as plain text lists under "Typical stack" (draft-gated until verified).
+
+### 2.6 Approach `/approach`
+The Fidelity Scale as an engagement model: for each stage, *what happens, what you receive, how decisions are made, typical duration (draft)*. Plus working principles (communication cadence, documentation, handover, maintenance) and engagement types (project, MVP sprint, ongoing partnership, employment). All engagement terms draft-gated.
+
+### 2.7 About `/about`
+Short narrative (draft), working principles, location/timezone & languages (draft), education/experience **only from verified fields**, CV download (draft-gated file), profile links. No portrait required. If added, treated as a neutral, ungimmicky photo.
+
+### 2.8 Contact `/contact`
+- Structured enquiry form: name, email, enquiry type (Project · MVP · Partnership · Employment · Other), budget range (optional, draft options), timeline (optional), message.
+- Server-side validation, honeypot + rate limiting (no third-party CAPTCHA by default), transactional email delivery, success state with expected response time (draft).
+- Direct email fallback shown as text (draft field; never hard-coded in source).
+
+### 2.9 Colophon `/colophon`
+The site as case study #0: stack, architecture diagram, design system summary, performance budgets and current measurements, accessibility statement, open-source credits (fonts, libraries), link to repository (if public; draft).
+
+---
+
+## 3. Content Model
+
+All content lives in-repo as typed data and MDX, validated at build time (schema validation fails the build).
+
+```
+content/
+  profile.config.ts          # Personal facts: every field is Draft<T> | Verified<T>
+  site.config.ts             # Nav, SEO defaults, feature flags
+  capabilities.ts            # Clusters & capability descriptions
+  work/<slug>/index.mdx      # Case studies + frontmatter
+  work/<slug>/assets/*       # Images (AVIF/WebP generated at build)
+  lab/<slug>/index.mdx       # Experiment write-ups
+  notes/<slug>.mdx           # Articles (later)
+```
+
+### 3.1 Draft/verified field type
+
+```ts
+type Status = 'draft' | 'verified';
+type Field<T> = { value: T; status: Status; note?: string };
+```
+
+### 3.2 Case study frontmatter (schema)
+
+```yaml
+title: string
+slug: string
+summary: string              # one-sentence outcome
+status: draft | verified     # entire case study gated
+order: number
+year: number
+role: string
+team: string                 # e.g. "Solo" / "2 engineers + designer"
+timeline: string
+capabilities: [products|intelligence|foundations sub-ids]
+stack: string[]
+links: { live?: url, repo?: url }
+confidential: boolean        # if true, client name anonymized
+outcomes: [{ statement: string, metric?: string, source: string }]
+cover: { src, alt }
+```
+
+---
+
+## 4. Recommended Technical Architecture
+
+| Concern | Choice | Rationale |
+|---|---|---|
+| Framework | **Next.js (App Router) + React + TypeScript (strict)** | Static generation for content, server routes for Lab AI and contact; widely recognized by target employers |
+| Styling | **CSS Modules + CSS custom-property tokens** | Full control of the editorial system; zero runtime; no utility-class sameness |
+| Content | MDX + a typed content layer (e.g. Velite) with Zod schemas | Build-time validation, type-safe content |
+| Motion | Native CSS (incl. scroll-driven animations) + a small motion library only where CSS can't (e.g. Motion One) | Minimal JS |
+| AI (Lab) | Anthropic Claude API via server route; streaming; structured output validated with Zod | Real, inspectable AI engineering |
+| Rate limiting | Edge KV / Upstash-style token bucket per IP + global daily cap | Cost and abuse control |
+| Email | Transactional provider (e.g. Resend) | Contact form delivery |
+| Images | `next/image`, AVIF/WebP, explicit dimensions | CLS/LCP budgets |
+| Syntax highlighting | Shiki at build time | No client JS |
+| Analytics | Privacy-friendly, cookieless (e.g. Plausible or Vercel Web Analytics) | No consent banner required; respects audience |
+| Testing | Vitest + Testing Library, Playwright, axe-core, Lighthouse CI | See Quality Standards |
+| CI/CD | GitHub Actions → Vercel (preview per PR, production on `main`) | |
+| Package manager | pnpm | |
+
+### 4.1 Source layout
+
+```
+src/
+  app/                  # Routes (see Sitemap)
+  components/           # Design-system components (see DESIGN_SYSTEM §7)
+  features/lab/<slug>/  # Each experiment: UI, server logic, schema, tests
+  lib/                  # Utilities: content loaders, rate limit, email, seo
+  styles/               # tokens.css, reset.css, typography.css, globals.css
+content/                # See §3
+docs/                   # Strategy & decisions (this folder)
+tests/e2e/              # Playwright
+```
+
+### 4.2 Rendering strategy
+
+- All content pages: **static (SSG)**. Revalidated on deploy.
+- Lab AI and contact: **server route handlers**, Node runtime, secrets server-only.
+- Lab UIs: client components loaded as islands, lazy-loaded below the fold.
+- Site works with JavaScript disabled for all reading paths; Lab shows its sample output and explanation.
+
+### 4.3 SEO & sharing
+
+- Per-page title/description, canonical URLs, Open Graph images generated at build in brand style (dark, Vector, title).
+- JSON-LD: `Person` (draft-gated fields excluded until verified), `WebSite`, `CreativeWork` for case studies, `BreadcrumbList`.
+- `sitemap.xml`, `robots.txt`, RSS for Notes.
+
+### 4.4 Internationalization
+
+English at launch. Architecture keeps strings in content files (no hard-coded copy in components) so a second locale can be added later via `/[locale]` routing without refactors.

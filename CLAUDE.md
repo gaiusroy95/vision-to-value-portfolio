@@ -1,0 +1,48 @@
+# CLAUDE.md — From Vision to Value
+
+Personal portfolio for a **Software, AI & Digital Product Engineer**. Brand: **From Vision to Value**.
+Creative concept: **"Resolution"**. Ideas arrive in low resolution and are engineered into precise, running products.
+
+## Read before any work
+
+These documents are binding. Read the ones relevant to the task **before** writing code or copy:
+
+| Doc | Governs |
+|---|---|
+| [docs/BRAND_STRATEGY.md](docs/BRAND_STRATEGY.md) | Positioning, audience, the Resolution concept, Fidelity Scale, Vector, Value Node, voice, integrity policy |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Color, typography, spacing, grid, motion, components, responsive, accessibility |
+| [docs/SITE_ARCHITECTURE.md](docs/SITE_ARCHITECTURE.md) | Sitemap, page specs, content model, tech stack, source layout |
+| [docs/CONTENT_STRATEGY.md](docs/CONTENT_STRATEGY.md) | Voice, messaging, page copy, case study rules, **draft field config** |
+| [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Phases, scope and exit criteria |
+| [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
+
+Current phase: **Phase 0 complete. Next: Phase 1 (Scaffold & Tokens).** Update this line when a phase completes.
+
+## Non-negotiable rules
+
+1. **Follow the established creative direction.** Do not introduce new visual concepts, fonts, colors, layouts or animation styles outside `DESIGN_SYSTEM.md`. If something genuinely needs to change, write a decision record in `docs/decisions/NNNN-short-title.md` (context, options, decision, consequences), update the affected doc, and only then implement.
+2. **Tokens only.** No raw hex values, font sizes, spacing, radii or durations in components. Use the CSS custom properties from `src/styles/tokens.css`.
+3. **Accent scarcity.** Lime (`--accent-value`) means *value*: the Value Node, the primary CTA, active state. Blue (`--accent-signal`) means *signal/structure*: links, focus, interaction. Never decorative. Never lime on ivory.
+4. **Strictly avoid:** purple/multi-stop gradients, glassmorphism, glows, bento/equal-tile card grids, skill percentage bars, generic developer illustrations, stock imagery, logo walls, fake testimonials, decorative/looping animation, scroll-jacking, cursor followers.
+5. **Truthful content only.** Never invent employers, clients, projects, testimonials, metrics, years of experience, awards, or contact details. Verified facts are listed in `CONTENT_STRATEGY.md §6.1`; everything else is a **draft field** in `content/profile.config.ts` (`status: 'draft'`) or a `[[DRAFT: ...]]` marker in prose. Drafts render with `DraftMarker` in development and must never render in production.
+6. **Accessibility is a requirement, not a phase.** WCAG 2.2 AA, keyboard operability, visible focus, reduced-motion fallbacks, semantic HTML, in every change.
+7. **Performance budgets** in `QUALITY_STANDARDS.md §3` are hard limits.
+8. **Proof over claims.** New capability copy must link to evidence (case study, Lab experiment, or Colophon).
+9. **Lab honesty.** Each experiment shows a status label: `LIVE AI`, `LIVE`, `SIMULATION`, or `SAMPLE DATA`.
+10. **Privacy.** Never hard-code the owner's personal email or other personal details in source. Use configuration/environment variables.
+
+## Working conventions
+
+- Stack baseline: Next.js (App Router) + TypeScript strict + CSS Modules + tokens, MDX content with Zod schemas, pnpm. Confirm/alter only via decision record `0001-stack`.
+- Source layout: see `SITE_ARCHITECTURE.md §4.1`. Components in `src/components/<Name>/` with styles, tests, and a gallery entry.
+- Copy lives in `content/`, not inside components.
+- Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`, `chore:`…). Small PRs.
+- Before finishing a task, run the Definition of Done checklist (`QUALITY_STANDARDS.md §1`) and the Design Fidelity Review (§6) for UI changes.
+
+## Vocabulary
+
+- **Fidelity Scale:** F0 Vision (○) → F1 Structure (⊕) → F2 Build (□) → F3 Value (■).
+- **Vector:** signature line, loose stroke resolving into an orthogonal path ending at the Value Node. One animated Vector per page, max.
+- **Value Node:** the solid lime square. Scarce by design.
+- **Transformation headline:** serif italic (idea) + grotesk (outcome). Max once per page.
+- **Paper surface:** inverse ivory surface for long-form reading.
