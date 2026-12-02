@@ -83,8 +83,8 @@ export const methodPassages: readonly MethodPassage[] = [
   {
     id: "method:process",
     heading: "Process: from vision to value",
-    text: "Work moves through four stages: Vision (the problem and who has it), Structure (architecture, data model and decisions), Build (implementation with tests) and Value (measured results). Every case study is organised the same way, so each stage can be checked.",
-    href: "/work",
+    text: "Work moves through five stages: Vision (the problem, users, requirements and success criteria), Blueprint (architecture, user experience, data model, integrations and plan), Build (implementation with meaningful tests and security), Launch (functionality, performance, accessibility and deployment readiness are verified) and Value (outcomes measured, feedback gathered, the product improved). Each stage has deliverables and a gate before the next.",
+    href: "/approach",
   },
   {
     id: "method:testing",

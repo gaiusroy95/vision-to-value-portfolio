@@ -106,6 +106,8 @@ The four stages appear consistently across the site. They are the brand's narrat
 | Build | `F2` | Implementation, integration, testing, deployment | Square outline □ with blue edge | Electric blue |
 | Value | `F3` | Measurable outcome, shipped and running | Solid lime square ■ | Lime |
 
+**Five-stage methodology (ADR 0012).** The engineering process has five stages mapped onto these four levels: Vision F0, Blueprint F1, Build F2, Launch F2 (verification before value), Value F3. No new glyphs; case studies keep the four sections.
+
 ### 4.2 The Vector (signature device)
 
 - A single continuous line. At its origin it is an organic, slightly irregular stroke (*vision*). Along its length it straightens and snaps to 90° angles (*structure/build*). It terminates in the **Value Node**, a solid lime square.

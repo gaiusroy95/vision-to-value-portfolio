@@ -37,7 +37,7 @@ Goal: in 10 seconds, communicate *who, what, for whom, and where the proof is.*
 |---|---|---|---|
 | 1 | Hero | `offset-hero` + `full-bleed` Vector | Display-xl transformation headline; identity line ("Software, AI & Digital Product Engineer"); primary CTA "Start a project", secondary "See the work". The Vector resolves across the fold. |
 | 2 | Proof index | `rail-content` | 3 selected case studies as `WorkIndexRow`s (or the Colophon case study + Lab items until real projects are verified). |
-| 3 | The Fidelity Scale | `full-bleed` 4-stage horizontal (vertical on mobile) | One sentence per stage, linking to `/approach`. |
+| 3 | How I work (ADR 0012) | five-stage tablist + "Resolution" visualisation | One sentence and the deliverables per stage, linking to `/approach`. |
 | 4 | Expertise | `split-uneven` | Three clusters (Products · Intelligence · Foundations), plain-language, each linking to proof. |
 | 5 | From the Lab | `rail-content` | One featured experiment, embedded and usable in place (lazy-loaded). |
 | 6 | Closing CTA | `offset-hero` | "Have something in low resolution?" + contact button + availability status (draft field). |
@@ -99,7 +99,9 @@ Three clusters, each: plain-language promise → typical problems solved → cap
 No skill bars, ratings, or logo walls. Technologies appear only as plain text lists under "Typical stack" (draft-gated until verified).
 
 ### 2.6 Approach `/approach`
-The Fidelity Scale as an engagement model: for each stage, *what happens, what you receive, how decisions are made, typical duration (draft)*. Plus working principles (communication cadence, documentation, handover, maintenance) and engagement types (project, MVP sprint, ongoing partnership, employment). All engagement terms draft-gated.
+*Updated by ADR 0012.* Live. `/process` redirects here. Five stages (Vision, Blueprint, Build, Launch, Value) mapped onto the Fidelity Scale, each with activities, deliverables, decisions, a gate and real examples from published case studies (`src/content/process.ts`); the "Resolution" visualisation; a business challenge explorer built from `src/content/expertise.ts`; working principles from `src/content/assistant.ts`. Engagement terms and durations stay out until the owner verifies them.
+
+*Original specification:* The Fidelity Scale as an engagement model: for each stage, *what happens, what you receive, how decisions are made, typical duration (draft)*. Plus working principles (communication cadence, documentation, handover, maintenance) and engagement types (project, MVP sprint, ongoing partnership, employment). All engagement terms draft-gated.
 
 ### 2.7 About `/about`
 Short narrative (draft), working principles, location/timezone & languages (draft), education/experience **only from verified fields**, CV download (draft-gated file), profile links. No portrait required. If added, treated as a neutral, ungimmicky photo.

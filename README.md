@@ -80,6 +80,10 @@ All data is synthetic. Logic lives in each feature's `engine/` folder with unit 
 
 The header's **Ask** button opens an assistant that answers questions about projects, capabilities, methods and the published profile, with links to case studies. By default it uses local portfolio search (no API key, no model). Optional AI answers use `ANTHROPIC_API_KEY` with `ASSISTANT_*` settings (see `.env.example`); the default model is `claude-haiku-5-5`. Unpublished facts (experience, employers, availability…) are answered by rule as "not published", never by a model. Design, injection defences and cost estimates: [docs/decisions/0011-portfolio-assistant.md](docs/decisions/0011-portfolio-assistant.md).
 
+## Methodology (`/approach`)
+
+The homepage's "How I work" section and `/approach` (alias `/process`) present the five-stage methodology (Vision, Blueprint, Build, Launch, Value) with an interactive visualisation, deliverables and decisions per stage, examples from the case studies, and a business challenge explorer. Content: `src/content/process.ts`; see ADR 0012.
+
 ## Design system
 
 - **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.

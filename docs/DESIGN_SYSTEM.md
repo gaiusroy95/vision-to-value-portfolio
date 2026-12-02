@@ -370,6 +370,9 @@ Shared rules: block headings are mono labels as `h3`; lists use square markers (
 ### 7.9a Portfolio assistant (ADR 0011)
 Header text button ("Ask" / "Ask the portfolio") with a small hollow square mark; never auto-opens, animates or badges. Panel is a native `<dialog>`: right sheet (`max-w-media`) on ≥640px, full screen below. Every answer carries a badge naming the mode that produced it. Links come only from server retrieval.
 
+### 7.9b Methodology (ADR 0012)
+`StageExplorer`: five stages as an ARIA tablist (arrows, Home, End) with a top hairline active rule, Fidelity glyph and index per tab; `compact` on the homepage, `full` on `/approach`. `ResolutionVisual`: 16 marks rearranged per stage (rings → crosshair nodes → blue-edged modules → solid modules on a baseline → solid block + one Value Node); moves only on selection via `transition-state`, instant under reduced motion; `role="img"` with a description. `ChallengeExplorer`: radio list of business problems grouped by capability, sticky result panel on desktop.
+
 ### 7.10 Planned components (later phases)
 
 `Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.

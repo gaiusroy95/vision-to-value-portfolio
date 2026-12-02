@@ -18,7 +18,7 @@ export const heroCopy = {
     "Illustration: a single point opens into a network of connections, snaps onto a grid, and resolves into a cut diamond whose lowest point is the lime Value Node: an idea becoming something of value.",
   meta: [
     { term: "Outcomes", detail: objectives.map((objective) => objective.shortLabel).join(" · ") },
-    { term: "Method", detail: "Vision → Structure → Build → Value" },
+    { term: "Method", detail: "Vision → Blueprint → Build → Launch → Value" },
     {
       term: "Builds",
       detail:

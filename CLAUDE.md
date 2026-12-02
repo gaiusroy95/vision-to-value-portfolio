@@ -17,7 +17,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) the Cortex (ADR 0007), FlowPilot (ADR 0008), Maison/Orbit/Finora (ADR 0009) Lab products and the engineering laboratory (`/lab` exhibition, Pulse, API Explorer, Event Stream, Procedural Geometry; ADR 0010) and the portfolio assistant (ADR 0011) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
+Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) the Cortex (ADR 0007), FlowPilot (ADR 0008), Maison/Orbit/Finora (ADR 0009) Lab products and the engineering laboratory (`/lab` exhibition, Pulse, API Explorer, Event Stream, Procedural Geometry; ADR 0010) the portfolio assistant (ADR 0011) and the five-stage methodology (homepage section + `/approach`, ADR 0012) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
 
 **Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
@@ -59,6 +59,7 @@ Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), hom
 ## Vocabulary
 
 - **Fidelity Scale:** F0 Vision (○) → F1 Structure (⊕) → F2 Build (□) → F3 Value (■).
+- **Methodology (ADR 0012):** five stages, Vision (F0) → Blueprint (F1) → Build (F2) → Launch (F2) → Value (F3); content in `src/content/process.ts`, examples only from verified projects.
 - **Vector:** signature line, loose stroke resolving into an orthogonal path ending at the Value Node. One animated Vector per page, max.
 - **Value Node:** the solid lime square. Scarce by design.
 - **Transformation headline:** `<Idea>` (Space Grotesk Light, muted) + `<Outcome>` (Medium, full ivory). Max once per page.

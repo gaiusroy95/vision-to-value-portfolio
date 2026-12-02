@@ -53,7 +53,7 @@ export const primaryNav: readonly NavItem[] = [
 
 /** Secondary pages: footer only, once they exist. */
 export const secondaryNav: readonly NavItem[] = [
-  { label: "Approach", href: routes.approach, status: "planned" },
+  { label: "Approach", href: routes.approach, status: "live" },
   { label: "Colophon", href: routes.colophon, status: "planned" },
   { label: "Notes", href: routes.notes, status: "planned" },
   { label: "Privacy", href: routes.privacy, status: "planned" },
