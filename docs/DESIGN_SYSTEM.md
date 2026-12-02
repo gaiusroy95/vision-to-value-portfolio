@@ -344,7 +344,19 @@ Rules: one hero animation per site (home only); never loop it; the diamond's onl
 
 Shared rules: block headings are mono labels as `h3`; lists use square markers (the brand shape, never bullets); every objective ends with related work (verified/published only) and a secondary CTA to `/contact?intent=<id>`. No ratings, levels, percentages or logos.
 
-### 7.9 Planned components (later phases)
+### 7.9 Work and case studies
+
+| Component | Notes |
+|---|---|
+| `ProjectPreview` | Cover image (`next/image`) when present; otherwise a **design plate**: ghosted project name (`text-border-strong`), categories, a fine per-slug grid that thickens toward the upper right, and the label "Design plate · screenshots follow". Never presented as a screenshot. Completed work gets the lime Value Node. Aspects: panorama 16:7, wide 16:10, standard 4:3, tall 4:5. |
+| `ProjectBadges` | Kind (hollow neutral) + status (completed = live, in progress = info, planned = hollow neutral), always together. |
+| `ProjectCard` | Plate + index · categories · year label + name (stretched link, one link per card) + tagline + badges + "Read the case study →". Sizes: feature / large / small. |
+| `WorkGallery` | Rotating rows: feature (panorama) → pair (7+4 cols, small offset down) → shifted single (9 cols) → reversed pair. Never a uniform grid. |
+| `CategoryFilter` | Pill links to prerendered `/work/category/<id>` pages; counts; `aria-current`; `scroll={false}`. |
+| `InDevelopment` | Compact ledger rows (no previews, no results) for verified unfinished work. |
+| `CaseStudy` | Header (badges, `display-xl` name, tagline, status banner for unfinished work, panorama preview, metadata grid, stack, links) → sticky stage index + F0 Context / F1 Approach / F2 Build / F3 Value sections (empty blocks omitted) → related projects, previous/next, CTA. Results show the Value Node and their **source**. |
+
+### 7.10 Planned components (later phases)
 
 `Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.
 

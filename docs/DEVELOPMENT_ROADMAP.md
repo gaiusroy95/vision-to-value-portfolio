@@ -43,7 +43,13 @@
 - SEO foundation: metadata, OG image generation, sitemap, robots, JSON-LD (verified fields only).
 - **Exit:** all pages complete with draft-marked copy; no layout invented outside the design system; Lighthouse ≥ 95.
 
-## Phase 4 — Case Study Engine
+## Phase 4 — Case Study Engine 🟡 *(architecture delivered as "Phase 07", ADR 0006)*
+- [x] Typed project model, visibility rules, build-time integrity checks.
+- [x] /work gallery with static category filtering, /work/[slug] case studies (Fidelity Scale structure), related + adjacent navigation, per-project metadata and JSON-LD.
+- [x] Homepage Selected Work (hidden until verified, completed work exists).
+- [x] Draft records: 6 planned demonstrations (Cortex, FlowPilot, Maison, Orbit, Finora, Pulse) + this site (in progress).
+- [ ] Owner: confirm or rewrite each concept; build the demonstrations; add screenshots; verify the first case study and set /work to `live`.
+- [ ] Optional: MDX long-form bodies, OG images per project.
 - Work index with `WorkIndexRow`s and capability filtering (works without JS).
 - Case study template with Fidelity-stage sections, scroll-linked `Vector` rail, `SpecTable`, `OutcomeStatement` (source enforced), `EngineeringNote`, `Figure`, `CodeBlock`.
 - Colophon written up as case study #0.

@@ -124,6 +124,18 @@ Everything shown on `/expertise` and in the homepage capabilities section lives 
 
 Technology lists start as `draft([...])`. They appear in development with a "Draft · verify" marker and are hidden in production until you change them to `verified([...])`. Related projects appear only once they are verified in `src/content/projects.ts`.
 
+## Adding a project
+
+Projects live in [`src/content/projects.ts`](src/content/projects.ts) as typed records. Each one declares:
+
+- `kind`: `demonstration` · `commercial` · `open-source`
+- `status`: `planned` · `in-progress` · `completed`
+- `publication`: `draft` (development only) · `verified` (public)
+
+Only **verified + completed** projects appear in the gallery and on the homepage. Verified unfinished work appears under "In development", clearly labelled. Every result needs a `source`, and links must be real `https://` URLs; the build fails otherwise. Put screenshots under `public/work/<slug>/` and reference them in `media`; until then, a labelled design plate is shown.
+
+The six planned demonstrations (Cortex, FlowPilot, Maison, Orbit, Finora, Pulse) are draft concepts. Confirm or rewrite each before building it.
+
 ## Editing personal information
 
 All personal facts live in [`src/content/profile.ts`](src/content/profile.ts). Each one is either `draft(...)` or `verified(...)`:

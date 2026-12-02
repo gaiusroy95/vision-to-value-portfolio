@@ -376,7 +376,6 @@ export const objectiveIndex = (id: ObjectiveId) =>
 /** Interface copy for the expertise sections. */
 export const expertiseCopy = {
   home: {
-    index: "01",
     eyebrow: "Expertise",
     title: "Six outcomes, one engineer.",
     lede: "Start from what your business needs. Each outcome below explains the problems it solves, what gets delivered and how.",

@@ -1,10 +1,17 @@
 import { type MetadataRoute } from "next";
 
 import { env } from "@/config/env";
-import { liveRoutes } from "@/config/navigation";
+import { getRouteStatus, liveRoutes, routes } from "@/config/navigation";
+import { getRoutableProjects, isDraft } from "@/lib/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return liveRoutes.map((path) => ({
-    url: `${env.siteUrl}${path === "/" ? "" : path}`,
-  }));
+  const pages = liveRoutes.map((path) => `${env.siteUrl}${path === "/" ? "" : path}`);
+  // Case studies join the sitemap once /work itself is live; never drafts.
+  const caseStudies =
+    getRouteStatus(routes.work) === "live"
+      ? getRoutableProjects()
+          .filter((project) => !isDraft(project))
+          .map((project) => `${env.siteUrl}${routes.work}/${project.slug}`)
+      : [];
+  return [...pages, ...caseStudies].map((url) => ({ url }));
 }

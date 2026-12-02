@@ -12,7 +12,7 @@ const copy = expertiseCopy.home;
  * objectives as an editorial index on the right. Every row links to its
  * detailed section on /expertise.
  */
-export function ExpertiseSection() {
+export function ExpertiseSection({ index }: { index: string }) {
   return (
     <Section aria-labelledby="home-expertise-title" className="border-t border-border">
       <div className="grid grid-cols-4 gap-x-4 gap-y-12 sm:grid-cols-8 sm:gap-x-5 md:grid-cols-12 md:gap-x-6">
@@ -20,7 +20,7 @@ export function ExpertiseSection() {
           <SectionHeading
             id="home-expertise-title"
             layout="stack"
-            index={copy.index}
+            index={index}
             eyebrow={copy.eyebrow}
             title={copy.title}
             lede={copy.lede}

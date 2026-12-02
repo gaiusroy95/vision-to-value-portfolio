@@ -7,7 +7,7 @@ import {
   type BusinessObjective,
   type LabExperimentMeta,
   type ObjectiveId,
-  type ProjectMeta,
+  type Project,
   type TechGroup,
 } from "@/types/content";
 
@@ -18,7 +18,7 @@ export const objectiveHref = (id: ObjectiveId) => `${routes.expertise}#${id}`;
 export const objectiveContactHref = (id: ObjectiveId) => `${routes.contact}?intent=${id}`;
 
 export interface RelatedWork {
-  projects: ProjectMeta[];
+  projects: Project[];
   lab: LabExperimentMeta[];
 }
 
@@ -30,7 +30,8 @@ export function resolveRelatedWork(objective: BusinessObjective): RelatedWork {
   return {
     projects: projects.filter(
       (project) =>
-        project.status === "verified" &&
+        project.publication === "verified" &&
+        project.status !== "planned" &&
         (objective.relatedProjects.includes(project.slug) ||
           project.objectives.includes(objective.id)),
     ),

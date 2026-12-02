@@ -11,6 +11,10 @@ import {
 import { DesktopNav } from "@/components/layout/Navigation";
 import { ObjectiveIndex } from "@/components/sections/expertise/ObjectiveIndex";
 import { TechGroupRow } from "@/components/sections/expertise/TechExpertise";
+import { CategoryFilter } from "@/components/sections/work/CategoryFilter";
+import { ProjectBadges } from "@/components/sections/work/ProjectBadges";
+import { ProjectPreview } from "@/components/sections/work/ProjectPreview";
+import { projects } from "@/content/projects";
 import { objectives, techGroups } from "@/content/expertise";
 import { COMPACT_LAYOUT, DESKTOP_LAYOUT } from "@/features/hero/geometry";
 import { HeroProvider, HeroStageCaption } from "@/features/hero/HeroArt";
@@ -228,7 +232,15 @@ const sections = [
   ["navigation", "Navigation"],
   ["hero-art", "Hero artwork"],
   ["expertise", "Expertise"],
+  ["work", "Work"],
 ] as const;
+
+/** Preview-only: one existing record shown in each kind/status combination (never published). */
+const previewProjects = [
+  { ...projects[1]!, kind: "demonstration" as const, status: "planned" as const },
+  { ...projects[1]!, kind: "open-source" as const, status: "in-progress" as const },
+  { ...projects[1]!, kind: "commercial" as const, status: "completed" as const },
+];
 
 /** Preview-only sample input — demonstrates filtering. Never real profile data. */
 const sampleLinks: Field<ProfileLink>[] = [
@@ -925,6 +937,31 @@ export default function DesignSystemPreviewPage() {
           <ol role="list">
             <TechGroupRow group={techGroups[0]!} index={0} />
           </ol>
+        </Specimen>
+      </PreviewSection>
+      {/* ── Work ─────────────────────────────────────────────────── */}
+      <PreviewSection
+        id="work"
+        index="19"
+        title="Work components"
+        description="Design plates stand in for screenshots until real ones exist, and are labelled as such. Kind and status badges always appear together, so a demonstration never reads as client work and unfinished work never reads as complete."
+      >
+        <Specimen label="ProjectBadges · every kind × status">
+          <div className="flex flex-col gap-3">
+            {previewProjects.map((project) => (
+              <ProjectBadges key={project.slug + project.kind + project.status} project={project} />
+            ))}
+          </div>
+        </Specimen>
+        <Specimen label="ProjectPreview · design plates (panorama / wide / standard / tall)">
+          <div className="grid gap-6 md:grid-cols-2">
+            <ProjectPreview project={previewProjects[2]!} aspect="wide" />
+            <ProjectPreview project={previewProjects[0]!} aspect="standard" />
+            <ProjectPreview project={previewProjects[1]!} aspect="tall" className="max-w-figure" />
+          </div>
+        </Specimen>
+        <Specimen label="CategoryFilter · static links, aria-current on the active filter">
+          <CategoryFilter active="ai" />
         </Specimen>
       </PreviewSection>
     </Container>

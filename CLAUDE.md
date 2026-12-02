@@ -17,7 +17,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) and expertise (ADR 0005) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
+Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) and the work/case-study architecture (ADR 0006) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
 
 **Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
@@ -38,7 +38,7 @@ Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), hom
 
 - Stack (ADR 0001): Next.js 16 App Router + TypeScript strict + Tailwind CSS v4 (system-only `@theme`) + Zod, **npm**. MDX content arrives in Phase 4.
 - Source layout: see `SITE_ARCHITECTURE.md §4.1`. Import via `@/*` → `src/*`.
-- Single sources of truth: brand → `src/config/site.ts`; routes & nav → `src/config/navigation.ts` (route status `planned` → `preview` → `live`; only `live` routes enter the sitemap; never hard-code nav links); shared UI copy → `src/content/copy.ts`; personal facts, links, availability → `src/content/profile.ts`; capabilities (business objectives + technical disciplines) → `src/content/expertise.ts`; projects → `src/content/projects.ts`; Lab → `src/content/lab.ts`; env → `src/config/env.ts` / `env.server.ts` (add new vars to `.env.example` too).
+- Single sources of truth: brand → `src/config/site.ts`; routes & nav → `src/config/navigation.ts` (route status `planned` → `preview` → `live`; only `live` routes enter the sitemap; never hard-code nav links); shared UI copy → `src/content/copy.ts`; personal facts, links, availability → `src/content/profile.ts`; capabilities (business objectives + technical disciplines) → `src/content/expertise.ts`; projects → `src/content/projects.ts` (read them only through `src/lib/content/projects.ts`; never show unfinished or draft work as completed); Lab → `src/content/lab.ts`; env → `src/config/env.ts` / `env.server.ts` (add new vars to `.env.example` too).
 - Copy lives in `src/content/`, not inside components.
 - Global layout (header, mobile menu, footer, skip link, page-enter) is complete. Don’t rebuild it per page. Pages render inside `<main>` and start with their own `<h1>`. Professional links and availability are configuration only (`src/content/profile.ts`); components must use `resolveProfessionalLinks()` / `resolveAvailability()`, never raw profile data.
 - The brand mark (`BrandMark`, V/V.) is fixed: don’t recolor, redraw or animate it.

@@ -134,7 +134,7 @@ type Status = 'draft' | 'verified';
 type Field<T> = { value: T; status: Status; note?: string };
 ```
 
-### 3.2 Case study frontmatter (schema)
+### 3.2 Case study frontmatter (schema) — *superseded by ADR 0006: typed `Project` records in `src/content/projects.ts` (kind · status · publication, full case-study fields, build-time integrity checks). Routes: `/work`, `/work/category/[category]`, `/work/[slug]`. The original schema below is kept for history.*
 
 ```yaml
 title: string

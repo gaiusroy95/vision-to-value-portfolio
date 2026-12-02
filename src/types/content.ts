@@ -136,24 +136,89 @@ export interface ProjectOutcome {
   source: string;
 }
 
-/** Case-study metadata (SITE_ARCHITECTURE.md §3.2). Body content arrives in Phase 4. */
-export interface ProjectMeta {
+/* ── Projects (src/content/projects.ts, ADR 0006) ────────────────────── */
+
+export type ProjectCategory =
+  "ai" | "automation" | "saas" | "ecommerce" | "mobile" | "infrastructure" | "interactive";
+
+/** What kind of work this is — always shown, never blurred together. */
+export type ProjectKind = "demonstration" | "commercial" | "open-source";
+
+/** Lifecycle. Only `completed` work appears in the main gallery. */
+export type ProjectStatus = "planned" | "in-progress" | "completed";
+
+export interface ProjectMedia {
+  kind: "image" | "video";
+  /** Path under /public, e.g. /work/cortex/overview.avif */
+  src: string;
+  /** Describe what the screenshot demonstrates, not how it looks. */
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+  /** Poster frame for videos. */
+  poster?: string;
+}
+
+export interface ArchitectureComponent {
+  name: string;
+  responsibility: string;
+}
+
+export interface EngineeringDecision {
+  decision: string;
+  rationale: string;
+  tradeOff: string;
+}
+
+export interface ChallengeSolution {
+  challenge: string;
+  solution: string;
+}
+
+export interface Project {
   slug: string;
-  title: string;
-  summary: string;
-  /** Gates the whole project. Only "verified" projects are publicly listed. */
-  status: FieldStatus;
+  name: string;
+  /** Short description — one sentence. */
+  tagline: string;
+  kind: ProjectKind;
+  status: ProjectStatus;
+  /**
+   * Content gate. `draft` records render in development only (marked) and
+   * never in production. Flip to `verified` only when every fact is true.
+   */
+  publication: FieldStatus;
+  categories: ProjectCategory[];
+  /** Business objectives this project demonstrates (src/content/expertise.ts). */
+  objectives: ObjectiveId[];
+  /** Gallery ordering (ascending). */
   order: number;
   year: number | null;
-  role: string | null;
-  team: string | null;
-  timeline: string | null;
-  /** Business objectives this project demonstrates. */
-  objectives: ObjectiveId[];
+  /** Commercial work only. Confidential clients are described, never named. */
+  client?: { name: string; confidential: boolean } | null;
+
+  problem: string;
+  users: string[];
+  contribution: {
+    /** e.g. "Sole designer and engineer" — exactly what I did. */
+    role: string;
+    /** e.g. "Solo" or "2 engineers + designer". */
+    team: string;
+    responsibilities: string[];
+  };
+  solution: string;
+  architecture: { summary: string; components: ArchitectureComponent[] };
+  features: string[];
   stack: string[];
-  links: { live?: string; repo?: string };
-  confidential: boolean;
-  outcomes: ProjectOutcome[];
+  decisions: EngineeringDecision[];
+  challenges: ChallengeSolution[];
+  /** Measured results only, each with a source. Empty until measured. */
+  results: ProjectOutcome[];
+  media: { cover?: ProjectMedia; gallery: ProjectMedia[] };
+  links: { repo?: string; live?: string; demo?: string };
+  lessons: string[];
+  /** Owner-facing note. Never rendered. */
+  note?: string;
 }
 
 export interface LabExperimentMeta {

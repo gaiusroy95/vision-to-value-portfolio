@@ -120,7 +120,7 @@ function RelatedAndAction({ objective }: { objective: BusinessObjective }) {
           <ul role="list" className="flex flex-col gap-3">
             {related.projects.map((project) => (
               <li key={project.slug}>
-                <TextLink href={`${routes.work}/${project.slug}`}>{project.title}</TextLink>
+                <TextLink href={`${routes.work}/${project.slug}`}>{project.name}</TextLink>
               </li>
             ))}
             {related.lab.map((experiment) => (

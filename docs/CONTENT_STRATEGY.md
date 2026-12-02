@@ -71,6 +71,8 @@ All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the t
 
 ## 5. Case Study Content Standard
 
+> **Implemented in ADR 0006.** Every project declares its `kind` (personal demonstration · commercial · open-source) and `status` (planned · in progress · completed); both are always displayed. Only verified, completed work enters the gallery. Unfinished work is listed separately and never shows results. Records live in `src/content/projects.ts`; the build rejects results without sources, and invalid links.
+
 1. **Only verified projects.** Each needs `status: verified`, with the owner confirming the facts, role, and permission to publish.
 2. **Confidential work** is anonymized ("A logistics SME in Europe") and marked `confidential: true`. No client logos without written permission.
 3. **Every metric has a source** (`source:` field). No source means no metric; describe the outcome qualitatively instead.
