@@ -14,14 +14,9 @@ import { type Project } from "@/types/content";
  * - `publication: "draft"` renders in development only (marked). Change to
  *   "verified" only when every statement is true and approved.
  *
- * Cortex, FlowPilot, Maison, Orbit and Finora are built and verified. Pulse,
- * below, is still a PLANNED CONCEPT drafted in
- * Phase 07 from their names only. Confirm or rewrite each concept before
- * building it; nothing about them is complete.
+ * Every demonstration project below is built and verified (Phases 08–11).
+ * The colophon (this site) is still in progress and stays a draft.
  */
-
-const CONCEPT_NOTE =
-  "Concept drafted in Phase 07 from the project name only. Confirm problem, scope and stack before building; keep status `planned` until work starts.";
 
 export const projects: readonly Project[] = [
   {
@@ -897,42 +892,135 @@ export const projects: readonly Project[] = [
   {
     slug: "pulse",
     name: "Pulse",
-    tagline: "An observability dashboard that shows whether a system is healthy at a glance.",
+    tagline:
+      "An infrastructure monitoring demonstration: simulated services, health and latency, failures you can inject, and incidents that open and resolve.",
     kind: "demonstration",
-    status: "planned",
-    publication: "draft",
+    status: "completed",
+    publication: "verified",
     categories: ["infrastructure"],
     objectives: ["scale-my-systems", "improve-my-software"],
     order: 6,
-    year: null,
+    year: 2026,
     client: null,
     problem:
-      "Teams find out about outages from users because metrics and logs are scattered and hard to read.",
-    users: ["Engineering teams", "Technical founders"],
+      "When a service slows down, the first questions are always the same: what is broken, since when, and what else does it affect? A monitoring view is only useful if it answers those quickly, without paging people for a single noisy second.",
+    users: ["Engineers on call", "Teams learning how failures propagate between services"],
     contribution: {
-      role: "Sole designer and engineer",
-      team: "Solo",
-      responsibilities: ["Metrics pipeline", "Dashboard", "Alerting rules"],
-    },
-    solution:
-      "Collect uptime, latency and error signals from services and present them as a single health view with clear alerts.",
-    architecture: {
-      summary: "Proposed: collectors → time-series storage → health model → dashboard and alerts.",
-      components: [
-        { name: "Collectors", responsibility: "Gather uptime, latency and error metrics." },
-        { name: "Health model", responsibility: "Turn raw signals into service status." },
-        { name: "Dashboard", responsibility: "One view of every service's health." },
-        { name: "Alerts", responsibility: "Notify the right person when thresholds are crossed." },
+      role: "Design and engineering",
+      team: "Solo, with AI-assisted implementation",
+      responsibilities: [
+        "Deterministic telemetry simulation with dependency propagation",
+        "Incident detection with hysteresis, and an event log",
+        "Dashboard, latency chart and failure controls",
+        "Real measurements kept separate from simulated ones",
+        "Unit and end-to-end tests, including accessibility checks",
       ],
     },
-    features: ["Service health overview", "Latency and error trends", "Threshold alerts"],
-    stack: ["TypeScript", "Time-series database", "Docker"],
-    decisions: [],
-    challenges: [],
-    results: [],
+    solution:
+      "Pulse simulates six services (gateway, auth, orders, payments, search, database) with dependencies between them. Each simulated second produces request rate, median and tail latency and error rate; health is derived from thresholds. You can inject a latency spike, error burst or outage into any service and watch it spread to its callers, open incidents after three unhealthy seconds, and resolve them after five healthy ones. Beside the simulation, a clearly marked panel shows two real measurements: the round-trip time to this site's server and the time your browser spends per simulated tick.",
+    architecture: {
+      summary:
+        "A pure simulation engine with no randomness carried in state: every tick's values derive from the seed, the tick number and the service, so any moment can be reproduced exactly. The dashboard only advances ticks, applies actions and renders.",
+      components: [
+        {
+          name: "Simulation",
+          responsibility:
+            "Six services computed dependencies-first; faults applied per service and propagated by call share.",
+        },
+        {
+          name: "Health and incidents",
+          responsibility:
+            "Threshold-based health; incidents open after 3 unhealthy ticks and resolve after 5 healthy ones.",
+        },
+        {
+          name: "Event log",
+          responsibility: "Faults, status changes and incidents, newest first, bounded in size.",
+        },
+        {
+          name: "Dashboard",
+          responsibility:
+            "Service table with trend lines, a latency chart with tooltip and table view, incidents, controls.",
+        },
+        {
+          name: "Actual measurements",
+          responsibility:
+            "GET /api/lab/ping round trips and per-tick CPU time, labelled and styled apart from simulated values.",
+        },
+      ],
+    },
+    features: [
+      "Service health indicators with thresholds stated on screen",
+      "Simulated p50 and p95 latency per service, charted over 90 seconds",
+      "Latency spike, error burst and outage injection; recover one or all",
+      "Incidents with severity and duration; an event log",
+      "Pause, 1× / 4× speed and reset",
+      "Real round-trip and compute measurements, clearly separated",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "SVG", "Vitest", "Playwright", "axe-core"],
+    decisions: [
+      {
+        decision: "Derive each tick's randomness from (seed, tick, service)",
+        rationale:
+          "Every run is reproducible, tests can assert exact behaviour, and the state stays small.",
+        tradeOff:
+          "The noise has no memory between ticks, so slow drifts have to be modelled explicitly (a gentle wave in traffic).",
+      },
+      {
+        decision: "Hysteresis for incidents",
+        rationale:
+          "Opening after 3 bad seconds and resolving after 5 good ones avoids flapping incidents from single noisy samples.",
+        tradeOff: "Short real outages under 3 seconds never become incidents.",
+      },
+      {
+        decision: "Show simulated and real numbers side by side, never mixed",
+        rationale:
+          "A demonstration loses credibility the moment a reader can't tell modelled data from measured data.",
+        tradeOff:
+          "The real measurements are modest: a ping and compute time, not infrastructure metrics.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "On phones the page scrolled sideways although every visible element fitted.",
+        solution:
+          "A visually hidden table header was absolutely positioned outside its scroll container; scroll containers are now positioned, and an end-to-end test checks for horizontal overflow on every Lab page.",
+      },
+      {
+        challenge: "The latency chart kept its initial 600 px width inside a narrow grid column.",
+        solution:
+          "Grid items holding measured content get min-width: 0, so the chart's resize observer sees the real width.",
+      },
+    ],
+    results: [
+      {
+        statement:
+          "unit tests passing: determinism, health, propagation, incident hysteresis and reset",
+        metric: "10 / 10",
+        source: "Vitest 5.1.2, tests/unit/pulse/simulation.test.ts, 2026-12-02.",
+      },
+      {
+        statement: "end-to-end runs passing, with no automatic accessibility violations",
+        metric: "4 / 4",
+        source:
+          "Playwright, 2 scenarios (outage → incidents → recovery; pause, real measurements, reset) on desktop and mobile Chrome against a production build, with axe-core 4.14.1, 2026-12-02.",
+      },
+      {
+        statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
+        metric: "153 KB",
+        source:
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads, 2026-12-02.",
+      },
+    ],
     media: { gallery: [] },
-    links: {},
-    lessons: [],
-    note: CONCEPT_NOTE,
+    links: { lab: "/lab/pulse" },
+    lessons: [
+      "Deterministic simulations make monitoring logic testable to the exact tick.",
+      "A single honest real measurement next to simulated ones makes the simulation easier to trust.",
+    ],
+    limitations: [
+      "All service metrics are simulated; no real infrastructure is monitored.",
+      "Percentiles are modelled per tick rather than computed from individual requests.",
+      "No alerting, on-call, runbooks or long-term history.",
+    ],
   },
 ];

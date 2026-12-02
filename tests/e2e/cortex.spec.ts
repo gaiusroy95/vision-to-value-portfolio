@@ -8,6 +8,7 @@ test.use({ reducedMotion: "reduce" });
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/lab/cortex");
+  await page.locator("[data-ready]").waitFor(); // hydrated: clicks are handled
 });
 
 test("labels demo mode as a simulation and disables unconfigured live mode", async ({ page }) => {

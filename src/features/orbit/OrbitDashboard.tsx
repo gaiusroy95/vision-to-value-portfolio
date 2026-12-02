@@ -317,7 +317,7 @@ export function OrbitDashboard() {
             <p className="px-4 py-8 text-body-s text-fg-muted">No accounts match these filters.</p>
           ) : (
             <div
-              className="overflow-x-auto"
+              className="relative overflow-x-auto"
               tabIndex={0}
               role="region"
               aria-label="Accounts table, scrolls sideways"

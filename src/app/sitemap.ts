@@ -2,6 +2,7 @@ import { type MetadataRoute } from "next";
 
 import { env } from "@/config/env";
 import { getRouteStatus, liveRoutes, routes } from "@/config/navigation";
+import { getPublishedExperiments } from "@/content/lab";
 import { getRoutableProjects, isDraft } from "@/lib/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,5 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
           .filter((project) => !isDraft(project))
           .map((project) => `${env.siteUrl}${routes.work}/${project.slug}`)
       : [];
-  return [...pages, ...caseStudies].map((url) => ({ url }));
+  // Published Lab exhibits join once /lab itself is live.
+  const exhibits =
+    getRouteStatus(routes.lab) === "live"
+      ? getPublishedExperiments().map((e) => `${env.siteUrl}${routes.lab}/${e.slug}`)
+      : [];
+  return [...pages, ...caseStudies, ...exhibits].map((url) => ({ url }));
 }

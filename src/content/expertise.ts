@@ -61,7 +61,7 @@ export const objectives: readonly BusinessObjective[] = [
       "Backlog for the next iteration",
     ],
     relatedProjects: [],
-    relatedLab: ["brief-to-blueprint"],
+    relatedLab: ["orbit", "finora", "procedural-geometry", "brief-to-blueprint"],
     cta: "Discuss your product",
   },
   {
@@ -198,7 +198,7 @@ export const objectives: readonly BusinessObjective[] = [
       "Before-and-after performance measurements",
     ],
     relatedProjects: [],
-    relatedLab: [],
+    relatedLab: ["maison"],
     cta: "Discuss your store",
   },
   {
@@ -244,7 +244,7 @@ export const objectives: readonly BusinessObjective[] = [
       "Maintenance plan",
     ],
     relatedProjects: [],
-    relatedLab: ["site-telemetry"],
+    relatedLab: ["api-explorer", "site-telemetry"],
     cta: "Discuss your system",
   },
   {
@@ -290,7 +290,7 @@ export const objectives: readonly BusinessObjective[] = [
       "Monitoring dashboards and alerts",
     ],
     relatedProjects: [],
-    relatedLab: ["schema-studio", "site-telemetry"],
+    relatedLab: ["pulse", "event-stream", "schema-studio", "site-telemetry"],
     cta: "Discuss your architecture",
   },
 ];

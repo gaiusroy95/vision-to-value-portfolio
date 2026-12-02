@@ -345,7 +345,7 @@ export function CortexWorkspace({ liveAvailable, liveModel }: CortexWorkspacePro
     );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6" data-ready={hydrated || undefined}>
       <ModeBar
         mode={mode}
         onChange={setMode}

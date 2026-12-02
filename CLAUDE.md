@@ -17,7 +17,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) the Cortex (ADR 0007), FlowPilot (ADR 0008) and Maison/Orbit/Finora (ADR 0009) Lab experiments delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
+Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) the Cortex (ADR 0007), FlowPilot (ADR 0008), Maison/Orbit/Finora (ADR 0009) Lab products and the engineering laboratory (`/lab` exhibition, Pulse, API Explorer, Event Stream, Procedural Geometry; ADR 0010) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
 
 **Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
@@ -42,7 +42,8 @@ Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), hom
 - Copy lives in `src/content/`, not inside components.
 - Global layout (header, mobile menu, footer, skip link, page-enter) is complete. Don’t rebuild it per page. Pages render inside `<main>` and start with their own `<h1>`. Professional links and availability are configuration only (`src/content/profile.ts`); components must use `resolveProfessionalLinks()` / `resolveAvailability()`, never raw profile data.
 - The brand mark (`BrandMark`, V/V.) is fixed: don’t recolor, redraw or animate it.
-- The hero artwork (`src/features/hero/`) is the site's only choreographed animation. Don't add other canvas/WebGL effects, and keep the geometry module the single source for both renderers.
+- The hero artwork (`src/features/hero/`) is the site's only choreographed animation. Don't add other canvas/WebGL effects, and keep the geometry module the single source for both renderers. Exception (ADR 0010): Lab experiments may draw on Canvas 2D when the drawing *is* the demonstration: user-controlled, lazy-loaded, paused when not visible, no auto-play, reduced-motion aware.
+- Lab exhibits: register in `src/content/lab.ts` (index, group, status, notes); wrap experiments in `ExperimentShell`, give them Pause/Reset, and render `ExperimentNotes`. Label every number as simulated or measured.
 - Build UI only from `@/components/ui` and `@/components/layout` primitives and the state variants in `globals.css` (`is-hover`, `is-active`, `is-disabled`). Every new or changed component must be added to the dev-only preview `/dev/design-system` with all its states.
 - Motion: use `transition-feedback` / `transition-state`, the `animate-*` signature tokens, `<Reveal>`, and `useReducedMotion()` for any JS motion. Nothing may animate under reduced motion.
 - Secrets only in `env.server.ts` (guarded by `server-only`); never read `process.env` directly in components.

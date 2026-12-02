@@ -236,6 +236,17 @@ export interface Project {
   note?: string;
 }
 
+export interface ExperimentNotes {
+  /** What it demonstrates, in one or two sentences. */
+  demonstrates: string;
+  /** How it works: the mechanism, step by step. */
+  how: string[];
+  /** Relevant technical concepts, short phrases. */
+  concepts: string[];
+  /** Current limitations, stated plainly. */
+  limitations: string[];
+}
+
 export interface LabExperimentMeta {
   slug: string;
   name: string;
@@ -243,4 +254,15 @@ export interface LabExperimentMeta {
   statusLabel: LabStatusLabel;
   /** false until the experiment is built and passes QUALITY_STANDARDS. */
   published: boolean;
+  /** Exhibit number on /lab, e.g. "06". Published exhibits only. */
+  index?: string;
+  /** Products are full demonstrations; experiments are focused studies. */
+  group?: "product" | "experiment";
+  /** One sentence for the exhibition label. */
+  summary?: string;
+  /** The main technique, e.g. "Canvas 2D · seeded simulation". */
+  medium?: string;
+  /** Case study slug (src/content/projects.ts), when one exists. */
+  caseStudy?: string;
+  notes?: ExperimentNotes;
 }

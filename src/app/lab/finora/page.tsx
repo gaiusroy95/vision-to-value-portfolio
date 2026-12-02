@@ -23,11 +23,8 @@ export default function FinoraLabPage() {
   return (
     <div className="pt-12 pb-section-s md:pt-16">
       <LabIntro
-        index="05"
-        status="SAMPLE DATA"
-        name="Finora"
+        slug="finora"
         description="A mobile-first personal finance app: three months of invented transactions, spending by category, budgets you can edit and charts that show whether the month is on track."
-        caseStudy="finora"
       />
       <Container>
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-center md:gap-16">

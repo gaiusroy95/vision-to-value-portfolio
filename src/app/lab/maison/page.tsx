@@ -15,11 +15,8 @@ export default function MaisonLabPage() {
   return (
     <div className="pt-12 pb-section-s md:pt-16">
       <LabIntro
-        index="03"
-        status="SIMULATION"
-        name="Maison"
+        slug="maison"
         description="A home-goods storefront: browse, choose a finish and size, build a cart and check out. The products are invented and the checkout is simulated: there are no payment fields."
-        caseStudy="maison"
       />
       <Container>
         <MaisonStore />

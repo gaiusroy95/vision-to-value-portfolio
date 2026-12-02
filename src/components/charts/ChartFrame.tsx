@@ -63,7 +63,7 @@ export function ChartFrame<Row>({
       {legend && !table && <div className="flex flex-wrap gap-x-5 gap-y-2">{legend}</div>}
       {table ? (
         <div
-          className="max-h-80 overflow-auto"
+          className="relative max-h-80 overflow-auto"
           tabIndex={0}
           role="region"
           aria-label={`${title}, table`}

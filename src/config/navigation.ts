@@ -41,7 +41,7 @@ export const primaryNav: readonly NavItem[] = [
     status: "live",
     description: "What I build",
   },
-  { label: "Lab", href: routes.lab, status: "preview", description: "Working experiments" },
+  { label: "Lab", href: routes.lab, status: "live", description: "Working exhibits" },
   { label: "About", href: routes.about, status: "preview", description: "How I work" },
   {
     label: "Contact",

@@ -62,7 +62,7 @@ Fixed narrative structure mapped to the Fidelity Scale:
 A vertical `Vector` rail tracks reading progress through the four stages (sticky on `lg`, inline labels on mobile).
 
 ### 2.4 Lab index `/lab` and experiment `/lab/[slug]`
-Each experiment is a working mini-product presented in `LabFrame` and documented like a case study: *Problem → How it works → Try it → Engineering notes → Source.*
+*Updated by ADR 0010.* `/lab` is a live exhibition page: one numbered sequence of "wall labels" in two rooms, **Products** (01–06) and **Experiments** (07–09), generated from `src/content/lab.ts` (index, group, summary, medium, status, case study, notes). Each exhibit page starts with `LabIntro`; experiments render inside `ExperimentShell` (error boundary, restart, pause when hidden) and end with `ExperimentNotes` (*What it demonstrates · How it works · Concepts · Limitations*). Published exhibits are in the sitemap.
 
 Launch experiments (see Roadmap for order):
 
@@ -73,6 +73,10 @@ Launch experiments (see Roadmap for order):
 | `maison` | **Maison** (built, ADR 0009) | E-commerce: catalog, variants, cart and pricing, checkout flow | `SIMULATION` |
 | `orbit` | **Orbit** (built, ADR 0009) | Business dashboards: data modelling, filtering, analytics, charts | `SAMPLE DATA` |
 | `finora` | **Finora** (built, ADR 0009) | Mobile-first product design: budgets, transactions, financial charts | `SAMPLE DATA` |
+| `pulse` | **Pulse** (built, ADR 0010) | Infrastructure monitoring, observability, incident response | `SIMULATION` (+ labelled real measurements) |
+| `api-explorer` | **API Explorer** (built, ADR 0010) | API design, validation, error handling, latency; real local endpoints under `/api/lab/demo/*` | `LIVE` |
+| `event-stream` | **Event Stream** (built, ADR 0010) | Real-time processing and visualisation; lazy-loaded canvas | `SIMULATION` |
+| `procedural-geometry` | **Procedural Geometry** (built, ADR 0010) | Graphics programming, linear algebra; lazy-loaded canvas | `LIVE` |
 | `brief-to-blueprint` | **Brief → Blueprint** | AI apps, agents, product scoping | `LIVE AI` |
 | `schema-studio` | **Schema Studio** | Database architecture | `LIVE` (deterministic) + optional AI assist |
 | `integration-pipeline` | **Pipeline Under Pressure** | APIs, webhooks, retries, idempotency, observability | `SIMULATION` |

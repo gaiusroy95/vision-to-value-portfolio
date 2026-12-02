@@ -248,6 +248,8 @@ Interface transitions (not choreographed, but part of the system):
 | **Header tuck** | `data-hidden` → `-translate-y-full` (`transition-chrome`) | Header while reading downward |
 | **Nav rule** | `scale-x-0 → 100`, origin left (`transition-state`) | Hovered nav item |
 
+**Lab experiments (ADR 0010).** Canvas drawing is allowed inside Lab experiments because the drawing is the content being demonstrated, never decoration. Rules: user-controlled (pause/reset), paused when the tab is hidden or the experiment is off-screen (`usePageActive`), lazy-loaded with a static placeholder, no auto-play of motion (Procedural Geometry's "Spin" is off by default and disabled under reduced motion), and data-driven redraws at most once per second under reduced motion. The `/lab` index is an exhibition of numbered wall labels, not a card grid.
+
 ### 6.3 Rules
 
 - Animate only `transform`, `opacity`, `stroke-dashoffset`, `clip-path`.

@@ -15,11 +15,8 @@ export default function OrbitLabPage() {
   return (
     <div className="pt-12 pb-section-s md:pt-16">
       <LabIntro
-        index="04"
-        status="SAMPLE DATA"
-        name="Orbit"
+        slug="orbit"
         description="A lightweight business dashboard: filter 24 synthetic accounts, read the pipeline and won revenue, open a customer and move their deals. Every figure recalculates as you go."
-        caseStudy="orbit"
       />
       <Container>
         <OrbitDashboard />

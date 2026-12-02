@@ -72,6 +72,10 @@ Three focused product demonstrations, each with its own scoped visual identity i
 
 All data is synthetic. Logic lives in each feature's `engine/` folder with unit tests; `tests/e2e/products.spec.ts` covers key interactions and runs axe accessibility checks.
 
+## Engineering laboratory (`/lab`)
+
+`/lab` presents nine numbered exhibits: the five products above, **Pulse** (synthetic service telemetry with failure injection and incidents, next to two real measurements), and three experiments: **API Explorer** (real requests to local demo endpoints under `/api/lab/demo/*`: validation, 404, 409, 413, 415, 429, timeouts), **Event Stream** (Poisson event stream, ring-buffer aggregation, canvas chart) and **Procedural Geometry** (parametric meshes, rotation matrices, perspective projection). Experiments are lazy-loaded where expensive, pause when not visible, and explain what they demonstrate, how they work, the concepts involved and their limits. See ADR 0010.
+
 ## Design system
 
 - **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.
