@@ -39,6 +39,8 @@ describe("project visibility in production", () => {
   it("filters the gallery by category", async () => {
     const { getGalleryProjects } = await loadProduction();
     expect(getGalleryProjects("ai").every((p) => p.categories.includes("ai"))).toBe(true);
-    expect(getGalleryProjects("mobile")).toEqual([]);
+    expect(getGalleryProjects("mobile").map((p) => p.slug)).toEqual(["finora"]);
+    // Pulse is still planned, so no completed infrastructure work is shown.
+    expect(getGalleryProjects("infrastructure")).toEqual([]);
   });
 });

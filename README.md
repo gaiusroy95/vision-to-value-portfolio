@@ -62,6 +62,16 @@ The architecture, protections and test results are documented in [docs/decisions
 
 The engine (`src/features/flowpilot/engine/`) has no framework imports and is tested directly. Data model, execution strategy and validation rules: [docs/decisions/0008-flowpilot-workflow-editor.md](docs/decisions/0008-flowpilot-workflow-editor.md) and the case study at `/work/flowpilot`.
 
+## Maison, Orbit, Finora (Lab)
+
+Three focused product demonstrations, each with its own scoped visual identity inside the portfolio frame (ADR 0009):
+
+- `/lab/maison`: storefront with filters, variants, cart, pricing and a simulated checkout (no payment fields).
+- `/lab/orbit`: business dashboard over synthetic accounts and deals, with filters, analytics, charts and local updates.
+- `/lab/finora`: mobile-first personal finance app with budgets, transaction filters and charts.
+
+All data is synthetic. Logic lives in each feature's `engine/` folder with unit tests; `tests/e2e/products.spec.ts` covers key interactions and runs axe accessibility checks.
+
 ## Design system
 
 - **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.
@@ -159,7 +169,7 @@ Projects live in [`src/content/projects.ts`](src/content/projects.ts) as typed r
 
 Only **verified + completed** projects appear in the gallery and on the homepage. Verified unfinished work appears under "In development", clearly labelled. Every result needs a `source`, and links must be real `https://` URLs; the build fails otherwise. Put screenshots under `public/work/<slug>/` and reference them in `media`; until then, a labelled design plate is shown.
 
-Cortex and FlowPilot are built. The remaining planned demonstrations (Maison, Orbit, Finora, Pulse) are draft concepts. Confirm or rewrite each before building it.
+Cortex, FlowPilot, Maison, Orbit and Finora are built. Pulse is still a draft concept. Confirm or rewrite each before building it.
 
 ## Editing personal information
 

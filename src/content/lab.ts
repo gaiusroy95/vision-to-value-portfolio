@@ -17,6 +17,27 @@ export const labExperiments: readonly LabExperimentMeta[] = [
     published: true,
   },
   {
+    slug: "maison",
+    name: "Maison",
+    proves: "E-commerce: catalog, variants, cart and pricing logic, checkout flow",
+    statusLabel: "SIMULATION",
+    published: true,
+  },
+  {
+    slug: "orbit",
+    name: "Orbit",
+    proves: "Business dashboards: data modelling, filtering, analytics, visualisation",
+    statusLabel: "SAMPLE DATA",
+    published: true,
+  },
+  {
+    slug: "finora",
+    name: "Finora",
+    proves: "Mobile-first product design: budgets, transactions, financial charts",
+    statusLabel: "SAMPLE DATA",
+    published: true,
+  },
+  {
     slug: "site-telemetry",
     name: "This Page, Measured",
     proves: "Performance engineering, DevOps",

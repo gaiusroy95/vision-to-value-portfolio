@@ -77,6 +77,15 @@ Anchors supplied by the owner are marked ●.
 
 `data-surface="paper"` (or `<Section surface="paper">`) re-maps every semantic token to the inverse ivory surface for long-form reading. **Lime is never used on ivory (1.15:1)**: value accents become obsidian there.
 
+### 2.3a Product identities (ADR 0009)
+
+`data-product="maison" | "orbit" | "finora"` re-maps the semantic tokens inside a Lab product frame, the same mechanism as Paper. It also sets `--chart-1/2` (`fill-chart-1`, `stroke-chart-2`) and `--product-font` (`font-product`). Rules:
+
+- Product palettes exist **only** inside a product frame; the portfolio chrome (header, footer, Lab page heading) is never themed.
+- Components still use semantic utilities only (`bg-bg`, `text-fg`, `bg-accent-value`…); no product hex in components.
+- Chart hues are validated with the dataviz palette validator; charts are single-hue, with tooltips and a table view.
+- `rounded-3` (12px) is for product frames only.
+
 ### 2.4 Contrast rules
 
 - Body text ≥ 7:1 (AAA). Achieved by `fg` and `fg-muted` on every dark surface.

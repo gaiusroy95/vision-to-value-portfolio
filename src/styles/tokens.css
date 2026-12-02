@@ -91,6 +91,7 @@
   --radius-0: 0;
   --radius-1: 2px;
   --radius-2: 4px;
+  --radius-3: 12px; /* product frames only (ADR 0009) */
   --radius-pill: 999px; /* tags only */
 
   /* No shadows, glows or glassmorphism. Depth = surface tone + hairlines. */
@@ -165,6 +166,9 @@
 
   --focus-ring: var(--color-blue-400);
   --focus-ring-width: 2px;
+  --chart-1: var(--color-blue-400);
+  --chart-2: var(--color-ivory-500);
+  --product-font: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --focus-ring-offset: 3px;
 
   /* Border widths */
@@ -210,6 +214,107 @@
   color-scheme: light;
 }
 
+/*
+ * Product identities (ADR 0009). Lab product demonstrations render inside a
+ * frame with data-product; these re-map the semantic tokens INSIDE that
+ * frame only. The portfolio chrome around it keeps the brand system.
+ * Every pair below was contrast-checked (text ≥ 4.5:1, controls/marks ≥ 3:1).
+ */
+[data-product] {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Maison — warm linen, espresso ink, terracotta. Serif display (system stack, no download). */
+[data-product="maison"] {
+  --bg: #f6f2ea;
+  --surface-1: #efe8dc;
+  --surface-2: #e6dccb;
+  --border: #dcd1bf;
+  --border-strong: #c2b5a0;
+  --border-control: #7f735f;
+  --fg: #2a211b;
+  --fg-muted: #5b4f44;
+  --fg-subtle: #6b5f52;
+  --accent-value: #8a3b22;
+  --accent-value-hover: #73301b;
+  --accent-value-pressed: #5f2715;
+  --on-value: #fbf7f0;
+  --accent-signal: #355c4d;
+  --accent-signal-hover: #2a211b;
+  --on-signal: #fbf7f0;
+  --status-live: #2f6b3a;
+  --status-info: #2f5d7a;
+  --status-warning: #7d5100;
+  --status-danger: #a8321f;
+  --status-neutral: #6b5f52;
+  --focus-ring: #355c4d;
+  --chart-1: #8a3b22;
+  --chart-2: #355c4d;
+  --product-font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+
+/* Orbit — cool, dense, light SaaS surfaces; teal for value, blue for interaction. */
+[data-product="orbit"] {
+  --bg: #f3f5f8;
+  --surface-1: #ffffff;
+  --surface-2: #e9edf2;
+  --border: #dde3ea;
+  --border-strong: #c2cbd5;
+  --border-control: #7c8794;
+  --fg: #141b22;
+  --fg-muted: #46515d;
+  --fg-subtle: #56616d;
+  --accent-value: #0e6b66;
+  --accent-value-hover: #0b5753;
+  --accent-value-pressed: #094743;
+  --on-value: #ffffff;
+  --accent-signal: #1d5cba;
+  --accent-signal-hover: #144a99;
+  --on-signal: #ffffff;
+  --status-live: #1f7a3d;
+  --status-info: #1d5cba;
+  --status-warning: #8a5a00;
+  --status-danger: #b3261e;
+  --status-neutral: #56616d;
+  --focus-ring: #1d5cba;
+  --chart-1: #0b8f86;
+  --chart-2: #1d5cba;
+  --product-font: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* Finora — deep night navy, mint for money in hand, blue for the plan. */
+[data-product="finora"] {
+  --bg: #0d1620;
+  --surface-1: #132030;
+  --surface-2: #1a2a3b;
+  --border: #243648;
+  --border-strong: #33485e;
+  --border-control: #62798f;
+  --fg: #eef3f7;
+  --fg-muted: #b7c5d2;
+  --fg-subtle: #91a4b6;
+  --accent-value: #5fd4b0;
+  --accent-value-hover: #7fe0c2;
+  --accent-value-pressed: #45bf9a;
+  --on-value: #0d1620;
+  --accent-signal: #86b6ff;
+  --accent-signal-hover: #a9cbff;
+  --on-signal: #0d1620;
+  --status-live: #5fd4b0;
+  --status-info: #86b6ff;
+  --status-warning: #f2c14e;
+  --status-danger: #ff8a78;
+  --status-neutral: #91a4b6;
+  --focus-ring: #86b6ff;
+  --chart-1: #28b089;
+  --chart-2: #6e9cf2;
+  --product-font: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
 @media (prefers-contrast: more) {
   :root {
     --fg-muted: var(--color-ivory-100);
@@ -243,8 +348,11 @@
   --color-status-danger: var(--status-danger);
   --color-status-neutral: var(--status-neutral);
   --color-focus: var(--focus-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-product: var(--product-font);
 }

@@ -14,8 +14,8 @@ import { type Project } from "@/types/content";
  * - `publication: "draft"` renders in development only (marked). Change to
  *   "verified" only when every statement is true and approved.
  *
- * Cortex and FlowPilot are built and verified. The remaining demonstration
- * projects below are PLANNED CONCEPTS drafted in
+ * Cortex, FlowPilot, Maison, Orbit and Finora are built and verified. Pulse,
+ * below, is still a PLANNED CONCEPT drafted in
  * Phase 07 from their names only. Confirm or rewrite each concept before
  * building it; nothing about them is complete.
  */
@@ -496,141 +496,403 @@ export const projects: readonly Project[] = [
     slug: "maison",
     name: "Maison",
     tagline:
-      "A fast, editorial storefront for a home-goods brand, connected to the systems behind it.",
+      "A storefront demonstration for a home-goods brand: catalog, variants, cart and pricing, with a simulated checkout.",
     kind: "demonstration",
-    status: "planned",
-    publication: "draft",
+    status: "completed",
+    publication: "verified",
     categories: ["ecommerce"],
     objectives: ["grow-my-store"],
     order: 3,
-    year: null,
+    year: 2026,
     client: null,
-    problem: "Theme-based stores look interchangeable and slow down as catalogues grow.",
-    users: ["Shoppers on mobile", "Store operators managing catalogue and orders"],
+    problem:
+      "A storefront has to be calm to browse and exact underneath: variants with their own prices and stock, a cart that never sells what isn't there, and totals that add up to the cent, including discounts, shipping thresholds and VAT.",
+    users: [
+      "Shoppers browsing on phone or desktop",
+      "Store teams who need pricing rules they can trust",
+    ],
     contribution: {
-      role: "Sole designer and engineer",
-      team: "Solo",
-      responsibilities: ["Storefront", "Checkout flow", "Inventory integration"],
+      role: "Design and engineering",
+      team: "Solo, with AI-assisted implementation",
+      responsibilities: [
+        "Storefront identity and responsive layout",
+        "Catalog, filter, cart and pricing logic with unit tests",
+        "Checkout flow with validation and an accessible error summary",
+        "End-to-end and automated accessibility tests",
+      ],
     },
     solution:
-      "A custom storefront with editorial product pages, a short mobile checkout and order events flowing to inventory and fulfilment.",
+      "Maison is a storefront for a fictional home-goods brand. You can filter the catalog by category, colour family, price and stock, open a product, choose its finish and size (each with its own price and stock), and build a cart. Totals are calculated live: line totals, one promotion code, free standard shipping from €150, and the VAT contained in the price. Checkout collects delivery details, validates them per country, and confirms a simulated order. There are no payment fields, and nothing is charged, stored or sent.",
     architecture: {
       summary:
-        "Proposed: headless commerce backend → statically generated storefront → event-driven order integrations.",
+        "Pure TypeScript for everything that decides a price or a quantity, used by a single client component for the storefront. Amounts are integer cents throughout.",
       components: [
         {
-          name: "Storefront",
-          responsibility: "Product and collection pages with performance budgets.",
+          name: "Catalog",
+          responsibility:
+            "9 synthetic products with variants (finish, size), price adjustments and stock.",
         },
-        { name: "Cart and checkout", responsibility: "Accessible, mobile-first purchase flow." },
         {
-          name: "Integrations",
-          responsibility: "Send order and stock events to business systems.",
+          name: "Shop engine",
+          responsibility:
+            "Filtering and sorting, variant resolution, cart reducer with stock limits, totals and checkout validation.",
+        },
+        {
+          name: "Storefront",
+          responsibility:
+            "Catalog, product view, cart drawer (native dialog) and a three-step checkout.",
+        },
+        {
+          name: "Identity",
+          responsibility:
+            "A scoped product theme: linen, espresso ink, terracotta and a system serif, with contrast checked for every pair.",
         },
       ],
     },
     features: [
-      "Editorial product pages",
-      "Mobile-first checkout",
-      "Structured product data",
-      "Order event integrations",
+      "Category navigation, colour, price and stock filters, four sort orders",
+      "Product views with finish and size variants, price adjustments and stock states",
+      "Cart with quantity limits and a promotion code",
+      "Live totals: subtotal, discount, shipping threshold, VAT included",
+      "Three-step simulated checkout with per-country postal validation",
+      "Flat product drawings instead of photography",
     ],
-    stack: ["Next.js", "TypeScript", "Shopify Storefront API"],
-    decisions: [],
-    challenges: [],
-    results: [],
+    stack: ["Next.js", "React", "TypeScript", "Vitest", "Playwright", "axe-core"],
+    decisions: [
+      {
+        decision: "Integer cents and one pricing function",
+        rationale:
+          "Every total on screen comes from calculateTotals, so the cart, review and confirmation can't disagree, and rounding is tested.",
+        tradeOff:
+          "A real store would compute prices on the server as well, against live stock and tax rules.",
+      },
+      {
+        decision: "Free shipping decided after the discount",
+        rationale:
+          "A promotion shouldn't quietly unlock free shipping it doesn't pay for; the rule is explicit and tested.",
+        tradeOff:
+          "Some stores choose the opposite rule for conversion reasons; it's one line to change.",
+      },
+      {
+        decision: "No payment fields at all",
+        rationale:
+          "A demonstration must never look like it collects card details. The flow stops at a clearly simulated confirmation.",
+        tradeOff:
+          "Payment-provider integration (redirects, 3-D Secure, webhooks) is not demonstrated here.",
+      },
+      {
+        decision: "A scoped product theme instead of the portfolio's colours",
+        rationale:
+          "A believable shop needs its own identity, and the portfolio's lime means value, not add-to-cart. The theme only re-maps tokens inside the store frame (ADR 0009).",
+        tradeOff: "Three more palettes to keep contrast-checked.",
+      },
+    ],
+    challenges: [
+      {
+        challenge:
+          "On phones, the store's “All” link was narrower than the 24 px minimum target in WCAG 2.2 (found by axe).",
+        solution: "Category links now have a 44 px minimum width and height.",
+      },
+      {
+        challenge:
+          "Moving focus to a new view's heading scrolled it under the site's sticky header.",
+        solution:
+          "Headings and the error summary carry a scroll margin, so focused content is never hidden.",
+      },
+    ],
+    results: [
+      {
+        statement:
+          "unit tests passing: catalog data, filters, variants, cart limits, totals and checkout validation",
+        metric: "18 / 18",
+        source: "Vitest 5.1.2, tests/unit/maison/shop.test.ts, 2026-12-02.",
+      },
+      {
+        statement:
+          "end-to-end runs passing, with no automatic accessibility violations in four states",
+        metric: "10 / 10",
+        source:
+          "Playwright, 5 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the catalog, a product, the open cart and checkout errors, 2026-12-02. Automated checks find only part of all accessibility issues.",
+      },
+      {
+        statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
+        metric: "155 KB",
+        source:
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
+      },
+    ],
     media: { gallery: [] },
-    links: {},
-    lessons: [],
-    note: CONCEPT_NOTE,
+    links: { lab: "/lab/maison" },
+    lessons: [
+      "Putting every price decision in one tested function made the UI simple: it only displays numbers.",
+      "Automated accessibility checks are worth running in each state, not just on page load; the target-size issue only appeared on a phone.",
+    ],
+    limitations: [
+      "Nine invented products; no product search, accounts or order history.",
+      "The cart lives in the page and is lost on reload.",
+      "Checkout is simulated: no payment, no stock reservation, no emails.",
+      "Product images are flat drawings, not photography.",
+    ],
   },
   {
     slug: "orbit",
     name: "Orbit",
     tagline:
-      "A client portal SaaS where agencies share progress, files and approvals in one place.",
+      "A lightweight business dashboard: customers, a sales pipeline and analytics that recalculate as you filter and update.",
     kind: "demonstration",
-    status: "planned",
-    publication: "draft",
+    status: "completed",
+    publication: "verified",
     categories: ["saas"],
     objectives: ["build-my-product"],
     order: 4,
-    year: null,
+    year: 2026,
     client: null,
     problem:
-      "Client updates, files and approvals are spread across email threads, so nobody knows the current state of a project.",
-    users: ["Agencies and freelancers", "Their clients"],
+      "Small sales teams keep customers in one place and the numbers about them in another. A useful dashboard keeps both together: change a filter or a deal, and every figure, chart and table agrees immediately.",
+    users: ["Sales and account managers", "Founders who review the pipeline weekly"],
     contribution: {
-      role: "Sole designer and engineer",
-      team: "Solo",
-      responsibilities: ["Product scope", "Multi-tenant application", "Billing and roles"],
+      role: "Design and engineering",
+      team: "Solo, with AI-assisted implementation",
+      responsibilities: [
+        "Synthetic data model and analytics with unit tests",
+        "Dashboard interface, charts and table views",
+        "Customer detail with local updates",
+        "End-to-end and automated accessibility tests",
+      ],
     },
     solution:
-      "A multi-tenant portal with workspaces per client, milestone updates, file sharing and one-click approvals.",
+      "Orbit shows 24 synthetic B2B accounts and their deals. Filters for search, owner, segment and deal stage apply to everything at once: the account table, four headline figures (open pipeline, weighted forecast, win rate, won revenue) and two charts. Selecting a stage bar filters by that stage. Opening an account shows its contact, deals and notes; moving a deal to another stage or adding a note updates the dashboard straight away.",
     architecture: {
       summary:
-        "Proposed: multi-tenant web application with role-based access, subscription billing and an audit trail.",
+        "A seeded data generator, pure analytics and a reducer for updates; the dashboard derives every number from the current data and filter on each render, so nothing can drift out of sync.",
       components: [
-        { name: "Workspaces", responsibility: "Isolate each client's data and members." },
-        { name: "Approvals", responsibility: "Record who approved what, and when." },
-        { name: "Billing", responsibility: "Subscription plans per agency." },
+        {
+          name: "Sample data",
+          responsibility:
+            "24 accounts and 38 deals generated from a fixed seed; invented names, example.com addresses, a fixed “today”.",
+        },
+        {
+          name: "Analytics",
+          responsibility:
+            "Filtering, pipeline by stage, weighted forecast, 180-day win rate, won revenue by month.",
+        },
+        {
+          name: "Updates",
+          responsibility:
+            "Reducer for moving deals between stages (setting or clearing close dates) and adding validated notes.",
+        },
+        {
+          name: "Charts",
+          responsibility:
+            "Shared single-hue bar and column charts with hover and focus tooltips and a table view.",
+        },
       ],
     },
     features: [
-      "Client workspaces",
-      "Milestone updates",
-      "File sharing",
-      "Approvals with audit trail",
+      "Search, owner, segment and stage filters applied to every figure",
+      "Headline figures: open pipeline, weighted forecast, win rate, won revenue",
+      "Deal value by stage (selectable) and won revenue by month",
+      "Sortable account table",
+      "Customer detail with deals, contact and notes",
+      "Local updates with live recalculation, and a reset",
     ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL"],
-    decisions: [],
-    challenges: [],
-    results: [],
+    stack: ["Next.js", "React", "TypeScript", "SVG", "Vitest", "Playwright", "axe-core"],
+    decisions: [
+      {
+        decision: "Derive, don't store, every figure",
+        rationale:
+          "Analytics are recomputed from the deals each time, so an update can't leave a stale total behind.",
+        tradeOff:
+          "Fine for hundreds of records; thousands would need memoisation or server-side aggregation.",
+      },
+      {
+        decision: "Seeded synthetic data",
+        rationale:
+          "The dataset is identical on every visit, so tests can check exact behaviour and the demo always tells the same story.",
+        tradeOff: "The data is plausible, not realistic in its quirks.",
+      },
+      {
+        decision: "Hand-built charts instead of a chart library",
+        rationale:
+          "Two simple chart forms don't justify a library's JavaScript on a page with a 180 KB budget; the shared components follow one set of mark, tooltip and table rules.",
+        tradeOff: "More complex chart types would need more work or a library.",
+      },
+    ],
+    challenges: [
+      {
+        challenge:
+          "The first generated dataset had won revenue in only three of the six charted months, so the chart told little.",
+        solution:
+          "Close dates are spread deterministically across the period, and a test fails if fewer than four months have activity.",
+      },
+      {
+        challenge:
+          "The account table scrolls sideways on phones, which keyboard users couldn't reach.",
+        solution: "Scrolling regions are focusable and labelled.",
+      },
+    ],
+    results: [
+      {
+        statement:
+          "unit tests passing: data consistency, analytics reconciliation, filters and updates",
+        metric: "13 / 13",
+        source: "Vitest 5.1.2, tests/unit/orbit/analytics.test.ts, 2026-12-02.",
+      },
+      {
+        statement:
+          "end-to-end runs passing, with no automatic accessibility violations in three states",
+        metric: "8 / 8",
+        source:
+          "Playwright, 4 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the dashboard, a chart's table view and the open account drawer, 2026-12-02.",
+      },
+      {
+        statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
+        metric: "153 KB",
+        source:
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
+      },
+    ],
     media: { gallery: [] },
-    links: {},
-    lessons: [],
-    note: CONCEPT_NOTE,
+    links: { lab: "/lab/orbit" },
+    lessons: [
+      "Tests that check a demo is useful (every stage populated, months with activity) are as valuable as tests that check it is correct.",
+      "A table view for every chart is cheap to build and makes the numbers accessible and checkable.",
+    ],
+    limitations: [
+      "Synthetic data only; there is no import, export or real CRM connection.",
+      "Updates live in the page and are lost on reload.",
+      "No users, permissions or activity history beyond notes.",
+    ],
   },
   {
     slug: "finora",
     name: "Finora",
-    tagline: "A mobile app that turns personal spending into a clear monthly picture.",
+    tagline:
+      "A mobile-first personal finance app: spending by category, editable budgets and charts that show whether the month is on track.",
     kind: "demonstration",
-    status: "planned",
-    publication: "draft",
-    categories: ["mobile", "ai"],
-    objectives: ["build-my-product", "make-it-intelligent"],
+    status: "completed",
+    publication: "verified",
+    categories: ["mobile"],
+    objectives: ["build-my-product"],
     order: 5,
-    year: null,
+    year: 2026,
     client: null,
     problem:
-      "Spending is easy to record and hard to understand; most budgeting apps show numbers without meaning.",
-    users: ["Individuals managing personal budgets"],
+      "Spending is easy to record and hard to read. A budgeting app is useful when it answers one question at a glance (am I on track this month?) and lets you change the plan without a spreadsheet.",
+    users: ["People managing a personal monthly budget, mostly on their phone"],
     contribution: {
-      role: "Sole designer and engineer",
-      team: "Solo",
-      responsibilities: ["Mobile application", "Categorisation", "Monthly summaries"],
-    },
-    solution:
-      "A mobile app that categorises transactions and explains each month in plain language, using sample data in the demonstration.",
-    architecture: {
-      summary:
-        "Proposed: mobile client with offline storage, a sync API and a categorisation service.",
-      components: [
-        { name: "Mobile client", responsibility: "Record and review spending, offline first." },
-        { name: "Sync API", responsibility: "Keep devices consistent." },
-        { name: "Insights", responsibility: "Categorise transactions and summarise each month." },
+      role: "Design and engineering",
+      team: "Solo, with AI-assisted implementation",
+      responsibilities: [
+        "Synthetic ledger and budget calculations with unit tests",
+        "Mobile-first interface and chart design",
+        "Budget editing with validation",
+        "End-to-end and automated accessibility tests",
       ],
     },
-    features: ["Offline-first entry", "Automatic categorisation", "Plain-language monthly summary"],
-    stack: ["React Native", "TypeScript"],
-    decisions: [],
-    challenges: [],
-    results: [],
+    solution:
+      "Finora is a phone-width web app over three months of invented transactions. The overview shows what was spent against the month's budget, a chart of cumulative spending against an even budget pace, spending by category with each budget marked, and recent transactions. You can move between months, filter transactions by category, direction or merchant, and edit any category's budget; every figure follows.",
+    architecture: {
+      summary:
+        "A pure finance engine (seeded ledger, summaries, budget status, pace, filters, budget validation) under a single client component. Amounts are integer cents.",
+      components: [
+        {
+          name: "Ledger",
+          responsibility:
+            "Three months of synthetic transactions from a fixed seed, ending at a fixed sample date.",
+        },
+        {
+          name: "Finance engine",
+          responsibility:
+            "Month summaries, budget status (ok, close, over), cumulative pace, filters and budget validation.",
+        },
+        {
+          name: "App",
+          responsibility:
+            "Overview, transactions and budgets views with a bottom navigation, phone width on every screen.",
+        },
+        {
+          name: "Charts",
+          responsibility:
+            "Shared line chart with a keyboard-readable crosshair, bars with budget markers, meters with severity.",
+        },
+      ],
+    },
+    features: [
+      "Month switcher across three months of sample data",
+      "Spent vs budget with remaining amount and day of month",
+      "Cumulative spending against an even budget pace",
+      "Spending by category with budget markers",
+      "Transaction filters: category, money in or out, merchant search",
+      "Editable budgets with validation and live recalculation",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "SVG", "Vitest", "Playwright", "axe-core"],
+    decisions: [
+      {
+        decision: "A responsive web app, not a native one",
+        rationale:
+          "The demonstration runs in any browser with no install; it is designed phone-first and keeps a phone-width layout on large screens.",
+        tradeOff:
+          "No offline storage, notifications or bank connections, which a native app would offer.",
+      },
+      {
+        decision: "Compare spending with an even pace, not only the total",
+        rationale:
+          "“€1,979 of €2,435” says little on the 20th; “€355 ahead of an even pace” says whether to slow down.",
+        tradeOff:
+          "Fixed costs early in the month (rent) put you ahead of pace by design; the chart shows that rather than hiding it.",
+      },
+      {
+        decision: "Chart colours run through a palette validator",
+        rationale:
+          "The two line colours were adjusted until they passed lightness, chroma, colour-blind separation and contrast checks on the dark surface.",
+        tradeOff: "The colours are slightly less bright than the first choice.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "On a phone-width chart the date labels overlapped.",
+        solution:
+          "Label density now follows the chart's measured width, and a label never crowds the last one.",
+      },
+      {
+        challenge:
+          "The current month's actual line stops at the sample date, while the pace line runs to month end.",
+        solution:
+          "The tooltip and table show “—” for days without data instead of a misleading zero.",
+      },
+    ],
+    results: [
+      {
+        statement: "unit tests passing: ledger consistency, budgets, pace, filters and validation",
+        metric: "11 / 11",
+        source: "Vitest 5.1.2, tests/unit/finora/finance.test.ts, 2026-12-02.",
+      },
+      {
+        statement:
+          "end-to-end runs passing, with no automatic accessibility violations in two states",
+        metric: "8 / 8",
+        source:
+          "Playwright, 4 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the overview and a budget validation error, 2026-12-02.",
+      },
+      {
+        statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
+        metric: "153 KB",
+        source:
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
+      },
+    ],
     media: { gallery: [] },
-    links: {},
-    lessons: [],
-    note: `${CONCEPT_NOTE} Use sample data only; never real financial data.`,
+    links: { lab: "/lab/finora" },
+    lessons: [
+      "One honest comparison (spending against pace) is more useful than several charts of the same total.",
+      "Validating chart colours with a tool caught a pair that looked fine but was hard to separate.",
+    ],
+    limitations: [
+      "Synthetic transactions only; no bank connection, import or manual entry.",
+      "Budgets apply to every month and reset on reload.",
+      "Categories are fixed; there are no rules for recategorising transactions.",
+    ],
   },
   {
     slug: "pulse",

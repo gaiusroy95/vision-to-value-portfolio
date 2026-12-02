@@ -70,6 +70,9 @@ Launch experiments (see Roadmap for order):
 |---|---|---|---|
 | `cortex` | **Cortex** (built, ADR 0007) | AI apps, retrieval with citations, streaming, abuse protection | `SIMULATION` by default; `LIVE AI` when configured |
 | `flowpilot` | **FlowPilot** (built, ADR 0008) | Workflow automation, execution engines, state management, complex interactive UI | `SIMULATION` |
+| `maison` | **Maison** (built, ADR 0009) | E-commerce: catalog, variants, cart and pricing, checkout flow | `SIMULATION` |
+| `orbit` | **Orbit** (built, ADR 0009) | Business dashboards: data modelling, filtering, analytics, charts | `SAMPLE DATA` |
+| `finora` | **Finora** (built, ADR 0009) | Mobile-first product design: budgets, transactions, financial charts | `SAMPLE DATA` |
 | `brief-to-blueprint` | **Brief → Blueprint** | AI apps, agents, product scoping | `LIVE AI` |
 | `schema-studio` | **Schema Studio** | Database architecture | `LIVE` (deterministic) + optional AI assist |
 | `integration-pipeline` | **Pipeline Under Pressure** | APIs, webhooks, retries, idempotency, observability | `SIMULATION` |

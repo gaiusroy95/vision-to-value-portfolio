@@ -43,6 +43,7 @@ import {
   ValueNode,
   Vector,
 } from "@/components/ui";
+import { ChartSpecimens } from "@/features/design-system-preview/charts";
 import { MotionLab, ReducedMotionStatus, Swatch } from "@/features/design-system-preview/client";
 import { PreviewSection, Specimen } from "@/features/design-system-preview/Specimen";
 import { linkable, primaryNav } from "@/config/navigation";
@@ -962,6 +963,26 @@ export default function DesignSystemPreviewPage() {
         </Specimen>
         <Specimen label="CategoryFilter · static links, aria-current on the active filter">
           <CategoryFilter active="ai" />
+        </Specimen>
+      </PreviewSection>
+      {/* ── Charts & product frames (ADR 0009) ───────────────────── */}
+      <PreviewSection
+        id="charts"
+        index="20"
+        title="Charts and product frames"
+        description="Single-hue charts with tooltips and a table view. Inside a data-product frame they take that product's palette; outside, the brand default."
+      >
+        <Specimen label="Default (portfolio) theme">
+          <ChartSpecimens />
+        </Specimen>
+        <Specimen label='data-product="maison"'>
+          <ChartSpecimens product="maison" />
+        </Specimen>
+        <Specimen label='data-product="orbit"'>
+          <ChartSpecimens product="orbit" />
+        </Specimen>
+        <Specimen label='data-product="finora"'>
+          <ChartSpecimens product="finora" />
         </Specimen>
       </PreviewSection>
     </Container>
