@@ -91,7 +91,7 @@ All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the t
 
 **No other personal facts are verified.** Everything else is draft.
 
-### 6.2 Draft fields (configurable in `content/profile.config.ts`)
+### 6.2 Draft fields (configurable in `src/content/profile.ts`; contact email via the `CONTACT_EMAIL` env var)
 
 | Field | Status | Notes |
 |---|---|---|

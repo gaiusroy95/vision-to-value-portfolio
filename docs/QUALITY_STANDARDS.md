@@ -6,7 +6,8 @@
 
 ## 1. Definition of Done (every change)
 
-- [ ] Follows `DESIGN_SYSTEM.md`: uses tokens only (no raw hex, px font sizes, or ad-hoc spacing/durations).
+- [ ] Follows `DESIGN_SYSTEM.md`: uses tokens only (no raw hex, px font sizes, or ad-hoc spacing/durations). No Tailwind arbitrary values (`[…]`) for color, type, radius or duration; reference tokens with `(--token)` syntax.
+- [ ] `npm run verify` passes (format check, lint, typecheck, production build).
 - [ ] Uses an existing composition pattern and component, or the new one is added to the design system docs.
 - [ ] TypeScript strict passes; no `any` without justification comment; ESLint/Stylelint clean.
 - [ ] Unit tests for logic; component tests for interactive behavior; axe check passes.

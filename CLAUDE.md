@@ -15,16 +15,19 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/CONTENT_STRATEGY.md](docs/CONTENT_STRATEGY.md) | Voice, messaging, page copy, case study rules, **draft field config** |
 | [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Phases, scope and exit criteria |
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
+| [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 0 complete. Next: Phase 1 (Scaffold & Tokens).** Update this line when a phase completes.
+Current phase: **Phase 1 (scaffold & architecture) complete. Next: Phase 2 (component system + Phase 1 carry-overs).** Update this line when a phase completes.
+
+**Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
 ## Non-negotiable rules
 
 1. **Follow the established creative direction.** Do not introduce new visual concepts, fonts, colors, layouts or animation styles outside `DESIGN_SYSTEM.md`. If something genuinely needs to change, write a decision record in `docs/decisions/NNNN-short-title.md` (context, options, decision, consequences), update the affected doc, and only then implement.
-2. **Tokens only.** No raw hex values, font sizes, spacing, radii or durations in components. Use the CSS custom properties from `src/styles/tokens.css`.
+2. **Tokens only.** No raw hex values, font sizes, spacing, radii or durations in components. Use the Tailwind token utilities generated from `src/styles/tokens.css` (`bg-bg`, `text-fg-muted`, `text-display-l`, `font-display`…). Never use arbitrary values (`text-[37px]`, `bg-[#abc]`); reference a token with `(--token)` syntax if needed. Tailwind's default palette/scales are intentionally removed. Don't re-add them.
 3. **Accent scarcity.** Lime (`--accent-value`) means *value*: the Value Node, the primary CTA, active state. Blue (`--accent-signal`) means *signal/structure*: links, focus, interaction. Never decorative. Never lime on ivory.
 4. **Strictly avoid:** purple/multi-stop gradients, glassmorphism, glows, bento/equal-tile card grids, skill percentage bars, generic developer illustrations, stock imagery, logo walls, fake testimonials, decorative/looping animation, scroll-jacking, cursor followers.
-5. **Truthful content only.** Never invent employers, clients, projects, testimonials, metrics, years of experience, awards, or contact details. Verified facts are listed in `CONTENT_STRATEGY.md §6.1`; everything else is a **draft field** in `content/profile.config.ts` (`status: 'draft'`) or a `[[DRAFT: ...]]` marker in prose. Drafts render with `DraftMarker` in development and must never render in production.
+5. **Truthful content only.** Never invent employers, clients, projects, testimonials, metrics, years of experience, awards, or contact details. Verified facts are listed in `CONTENT_STRATEGY.md §6.1`; everything else is a **draft field** in `src/content/profile.ts` (`draft(...)`) or a `[[DRAFT: ...]]` marker in prose. Read fields through `resolveField()` / `verifiedValue()` from `@/lib/content/fields`. Drafts render with `DraftMarker` in development and must never render in production.
 6. **Accessibility is a requirement, not a phase.** WCAG 2.2 AA, keyboard operability, visible focus, reduced-motion fallbacks, semantic HTML, in every change.
 7. **Performance budgets** in `QUALITY_STANDARDS.md §3` are hard limits.
 8. **Proof over claims.** New capability copy must link to evidence (case study, Lab experiment, or Colophon).
@@ -33,11 +36,13 @@ Current phase: **Phase 0 complete. Next: Phase 1 (Scaffold & Tokens).** Update t
 
 ## Working conventions
 
-- Stack baseline: Next.js (App Router) + TypeScript strict + CSS Modules + tokens, MDX content with Zod schemas, pnpm. Confirm/alter only via decision record `0001-stack`.
-- Source layout: see `SITE_ARCHITECTURE.md §4.1`. Components in `src/components/<Name>/` with styles, tests, and a gallery entry.
-- Copy lives in `content/`, not inside components.
+- Stack (ADR 0001): Next.js 16 App Router + TypeScript strict + Tailwind CSS v4 (system-only `@theme`) + Zod, **npm**. MDX content arrives in Phase 4.
+- Source layout: see `SITE_ARCHITECTURE.md §4.1`. Import via `@/*` → `src/*`.
+- Single sources of truth: brand → `src/config/site.ts`; routes & nav → `src/config/navigation.ts` (set `ready: true` only when a page ships); personal facts, links, availability → `src/content/profile.ts`; projects → `src/content/projects.ts`; Lab → `src/content/lab.ts`; env → `src/config/env.ts` / `env.server.ts` (add new vars to `.env.example` too).
+- Copy lives in `src/content/`, not inside components.
+- Secrets only in `env.server.ts` (guarded by `server-only`); never read `process.env` directly in components.
 - Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`, `chore:`…). Small PRs.
-- Before finishing a task, run the Definition of Done checklist (`QUALITY_STANDARDS.md §1`) and the Design Fidelity Review (§6) for UI changes.
+- Before finishing a task, run `npm run verify` (format check, lint, typecheck, build), the Definition of Done checklist (`QUALITY_STANDARDS.md §1`) and the Design Fidelity Review (§6) for UI changes.
 
 ## Vocabulary
 

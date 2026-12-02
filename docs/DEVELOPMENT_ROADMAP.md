@@ -9,17 +9,19 @@
 - Brand strategy, design system, site architecture, content strategy, roadmap, quality standards, `CLAUDE.md`.
 - **No application code.**
 
-## Phase 1 — Project Scaffold & Tokens
-- Confirm stack via `docs/decisions/0001-stack.md` (baseline: Next.js App Router, TS strict, CSS Modules, pnpm).
-- Repo tooling: ESLint, Prettier, Stylelint, TypeScript strict, Husky + lint-staged, Conventional Commits.
-- `src/styles/tokens.css` implementing **every** token from `DESIGN_SYSTEM.md` (color, type, space, radius, motion), plus `reset.css`, `typography.css`.
-- Self-hosted fonts (Newsreader, Schibsted Grotesk, IBM Plex Mono) with subsetting and preload.
-- Contrast test suite for token pairs.
-- CI: typecheck, lint, unit tests, build on every PR. Vercel preview deployments.
-- `content/profile.config.ts` with all draft fields from `CONTENT_STRATEGY.md §6.2`; draft report script.
-- **Exit:** blank styled page passes Lighthouse ≥ 95 in all categories; tokens documented in a `/dev/tokens` page (dev only).
+## Phase 1 — Project Scaffold & Architecture ✅ *(delivered as "Phase 02")*
+- [x] Stack confirmed in `docs/decisions/0001-stack.md`: Next.js 16 App Router, TS strict, **Tailwind CSS v4**, **npm**.
+- [x] ESLint + Prettier (Tailwind class sorting), TypeScript strict, `.editorconfig`, scripts: `lint`, `format`, `typecheck`, `check`, `verify`.
+- [x] `src/styles/tokens.css` implementing every token from `DESIGN_SYSTEM.md` as Tailwind `@theme` (defaults cleared).
+- [x] Self-hosted fonts via `next/font` (Newsreader, Schibsted Grotesk, IBM Plex Mono).
+- [x] Zod-validated env (`src/config/env.ts`, `env.server.ts`), `.env.example`.
+- [x] Centralized config/content: `src/config/{site,navigation}.ts`, `src/content/{profile,capabilities,projects,lab}.ts` with draft/verified fields.
+- [x] Root metadata, robots (noindex until `NEXT_PUBLIC_ALLOW_INDEXING=true`), sitemap, icon, `error`, `global-error`, `not-found`.
+- [x] Temporary homepage (dev-only draft report).
+- **Carried into Phase 2:** contrast test suite (Vitest), Husky + lint-staged, Conventional Commit linting, GitHub Actions CI, Vercel previews, `/dev/tokens` page, Lighthouse baseline.
 
 ## Phase 2 — Signature Elements & Component System
+- First: the Phase 1 carry-overs above (test runner, CI, hooks, contrast tests).
 - `StageGlyph`, `StageLabel`, `ValueNode`, `Vector` (hero, divider, rail) with reduced-motion handling.
 - Typography primitives incl. `Display` transformation split.
 - Layout primitives implementing the five named composition patterns.

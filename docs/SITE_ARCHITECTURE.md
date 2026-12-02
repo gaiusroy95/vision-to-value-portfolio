@@ -1,6 +1,6 @@
 # Site Architecture
 
-> Defines information architecture, page hierarchy, content model, and the recommended technical architecture. The stack below is the **recommended baseline**. Phase 1 confirms it via `docs/decisions/0001-stack.md` before scaffolding.
+> Defines information architecture, page hierarchy, content model, and technical architecture. The stack is **confirmed** in `docs/decisions/0001-stack.md` (Tailwind CSS v4, npm, `src/content/`), which supersedes the original recommendations where they differ.
 
 ---
 
@@ -110,14 +110,20 @@ The site as case study #0: stack, architecture diagram, design system summary, p
 All content lives in-repo as typed data and MDX, validated at build time (schema validation fails the build).
 
 ```
-content/
-  profile.config.ts          # Personal facts: every field is Draft<T> | Verified<T>
-  site.config.ts             # Nav, SEO defaults, feature flags
-  capabilities.ts            # Clusters & capability descriptions
-  work/<slug>/index.mdx      # Case studies + frontmatter
-  work/<slug>/assets/*       # Images (AVIF/WebP generated at build)
-  lab/<slug>/index.mdx       # Experiment write-ups
+src/config/
+  site.ts                    # Brand name, identity, description, URL, locale
+  navigation.ts              # Routes, primary/footer nav, `ready` flags, live routes
+  env.ts / env.server.ts     # Zod-validated public / server-only environment
+src/content/
+  profile.ts                 # Personal facts: every field is Field<T> (draft | verified)
+  capabilities.ts            # Clusters & capabilities
+  projects.ts                # Case-study metadata registry
+  lab.ts                     # Lab experiment registry
+  work/<slug>/index.mdx      # Case study bodies (Phase 4)
+  lab/<slug>/index.mdx       # Experiment write-ups (Phase 5)
   notes/<slug>.mdx           # Articles (later)
+src/types/content.ts         # Field<T>, ProjectMeta, LabExperimentMeta, …
+src/lib/content/fields.ts    # draft()/verified()/resolveField()/collectDrafts()
 ```
 
 ### 3.1 Draft/verified field type
@@ -154,7 +160,7 @@ cover: { src, alt }
 | Concern | Choice | Rationale |
 |---|---|---|
 | Framework | **Next.js (App Router) + React + TypeScript (strict)** | Static generation for content, server routes for Lab AI and contact; widely recognized by target employers |
-| Styling | **CSS Modules + CSS custom-property tokens** | Full control of the editorial system; zero runtime; no utility-class sameness |
+| Styling | **Tailwind CSS v4 with system-only `@theme` tokens** (defaults cleared) | Zero runtime; owner-requested; token enforcement at compile time (ADR 0001) |
 | Content | MDX + a typed content layer (e.g. Velite) with Zod schemas | Build-time validation, type-safe content |
 | Motion | Native CSS (incl. scroll-driven animations) + a small motion library only where CSS can't (e.g. Motion One) | Minimal JS |
 | AI (Lab) | Anthropic Claude API via server route; streaming; structured output validated with Zod | Real, inspectable AI engineering |
@@ -165,21 +171,30 @@ cover: { src, alt }
 | Analytics | Privacy-friendly, cookieless (e.g. Plausible or Vercel Web Analytics) | No consent banner required; respects audience |
 | Testing | Vitest + Testing Library, Playwright, axe-core, Lighthouse CI | See Quality Standards |
 | CI/CD | GitHub Actions → Vercel (preview per PR, production on `main`) | |
-| Package manager | pnpm | |
+| Package manager | npm | Owner-requested (ADR 0001) |
 
 ### 4.1 Source layout
 
 ```
 src/
-  app/                  # Routes (see Sitemap)
-  components/           # Design-system components (see DESIGN_SYSTEM §7)
-  features/lab/<slug>/  # Each experiment: UI, server logic, schema, tests
-  lib/                  # Utilities: content loaders, rate limit, email, seo
-  styles/               # tokens.css, reset.css, typography.css, globals.css
-content/                # See §3
-docs/                   # Strategy & decisions (this folder)
-tests/e2e/              # Playwright
+  app/                  # Routes, metadata routes (robots, sitemap, icon), error/not-found
+  components/
+    ui/                 # Primitives: Button, Link, Tag, DraftMarker, form fields…
+    layout/             # SiteHeader, SiteFooter, SkipLink, Grid/Container
+    sections/           # Page-level compositions (Hero, Proof index…)
+    motion/             # Signature motion components (Vector Resolve…)
+  features/<name>/      # Self-contained features (lab/<slug>, contact): UI, server, engine, tests
+  lib/                  # Utilities: content fields, metadata, server helpers, utils
+  content/              # Typed content registries + MDX (see §3)
+  config/               # Site, navigation, environment
+  types/                # Shared types
+  styles/               # tokens.css (Tailwind @theme), globals.css
+public/                 # Static assets
+tests/                  # E2E / cross-cutting tests (Playwright + axe)
+docs/                   # Strategy & decisions
 ```
+
+Import alias: `@/*` → `src/*` (e.g. `@/config/site`, `@/components/ui/DraftMarker`).
 
 ### 4.2 Rendering strategy
 

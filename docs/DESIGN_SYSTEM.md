@@ -1,6 +1,6 @@
 # Design System — "Resolution"
 
-> The single source of truth for visual and interaction design. Tokens defined here must be implemented as CSS custom properties in `src/styles/tokens.css` (Phase 1) and never bypassed with hard-coded values.
+> The single source of truth for visual and interaction design. Tokens defined here are implemented in `src/styles/tokens.css` as Tailwind v4 `@theme` tokens + CSS custom properties (see `docs/decisions/0001-stack.md`) and are never bypassed with hard-coded or arbitrary values.
 
 ---
 
@@ -150,12 +150,12 @@ Ratios computed with the WCAG 2.x relative-luminance formula (Phase 0). They mus
 
 ### 4.2 Grid
 
-| Viewport | Columns | Gutter | Outer margin |
-|---|---|---|---|
-| < 640px (`sm`) | 4 | 16px | 20px |
-| 640–1023px (`md`) | 8 | 20px | 32px |
-| 1024–1439px (`lg`) | 12 | 24px | 48px |
-| ≥ 1440px (`xl`) | 12 | 24px | auto (max content width 1440px) |
+| Viewport | Tailwind prefix | Columns | Gutter | Outer margin |
+|---|---|---|---|---|
+| < 640px | *(base)* | 4 | 16px | 20px |
+| 640–1023px | `sm:` | 8 | 20px | 32px |
+| 1024–1439px | `md:` | 12 | 24px | 48px |
+| ≥ 1440px | `lg:` | 12 | 24px | auto (max content width 1440px) |
 
 ### 4.3 Asymmetric composition patterns
 
@@ -221,7 +221,7 @@ Reuse these named layouts instead of inventing new ones per page:
 
 ## 7. Components
 
-Each component lives in `src/components/<Name>/` with: implementation, CSS module, story/demo page, unit tests, and an a11y test.
+Each component lives in `src/components/{ui|layout|sections|motion}/` with: implementation (Tailwind token utilities; a co-located CSS file only where utilities hurt readability), gallery entry, unit tests, and an a11y test.
 
 ### 7.1 Foundations
 | Component | Notes |
