@@ -43,7 +43,7 @@ Measured on Lighthouse mobile (simulated slow 4G, mid-tier device) and real-user
 | CLS | ≤ 0.05 |
 | INP | ≤ 150ms |
 | TTFB (static pages) | ≤ 400ms |
-| JS (gzip) per content route, first load | ≤ 90 KB |
+| JS (gzip) per content route, first load | ≤ 90 KB ⚠️ *Framework floor is ~130 KB (Next 16 + React 19); measured 146 KB. Budget revision pending owner decision, see ADR 0004.* |
 | JS per Lab route, first load | ≤ 180 KB |
 | CSS total (gzip) | ≤ 30 KB |
 | Fonts (critical, preloaded) | ≤ 2 files, ≤ 80 KB total |

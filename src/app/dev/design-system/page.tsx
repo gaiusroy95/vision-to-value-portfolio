@@ -9,6 +9,9 @@ import {
   ProfessionalLinks,
 } from "@/components/layout";
 import { DesktopNav } from "@/components/layout/Navigation";
+import { COMPACT_LAYOUT, DESKTOP_LAYOUT } from "@/features/hero/geometry";
+import { HeroProvider, HeroStageCaption } from "@/features/hero/HeroArt";
+import { HeroArtStatic } from "@/features/hero/HeroArtStatic";
 import { Reveal } from "@/components/motion/Reveal";
 import {
   Button,
@@ -220,6 +223,7 @@ const sections = [
   ["motion", "Motion"],
   ["brand", "Brand mark"],
   ["navigation", "Navigation"],
+  ["hero-art", "Hero artwork"],
 ] as const;
 
 /** Preview-only sample input — demonstrates filtering. Never real profile data. */
@@ -879,6 +883,25 @@ export default function DesignSystemPreviewPage() {
               ))}
             </ul>
           </div>
+        </Specimen>
+      </PreviewSection>
+      {/* ── Hero artwork ─────────────────────────────────────────── */}
+      <PreviewSection
+        id="hero-art"
+        index="17"
+        title="Hero artwork"
+        description="The Resolution metaphor as an object. A single point opens into connections, snaps onto a grid and resolves into a cut diamond whose culet is the Value Node. Canvas on desktop with motion allowed; this static long exposure everywhere else."
+      >
+        <Specimen label="Static long exposure · desktop layout (fallback for reduced motion / no canvas)">
+          <HeroArtStatic width={560} height={420} layout={DESKTOP_LAYOUT} className="max-w-media" />
+        </Specimen>
+        <Specimen label="Static long exposure · compact layout (phones & tablets)">
+          <HeroArtStatic width={360} height={220} layout={COMPACT_LAYOUT} className="max-w-media" />
+        </Specimen>
+        <Specimen label="Stage caption · Fidelity Scale readout (static = F3 reached)">
+          <HeroProvider>
+            <HeroStageCaption className="max-w-media" />
+          </HeroProvider>
         </Specimen>
       </PreviewSection>
     </Container>

@@ -46,7 +46,8 @@ export function createPageMetadata({
   noIndex = false,
 }: PageMetadataInput): Metadata {
   return {
-    title,
+    // Only set when provided: an explicit `undefined` would erase the root default title.
+    ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
     openGraph: { title: title ?? siteConfig.name, description, url: path },

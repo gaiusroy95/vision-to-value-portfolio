@@ -17,12 +17,21 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+const JS_FLAG_SCRIPT = "document.documentElement.dataset.js='';";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.lang}
       className={cn(spaceGrotesk.variable, inter.variable, jetbrainsMono.variable)}
+      // `data-js` is set by the inline script below before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Marks JS availability before first paint, so progressive-enhancement
+            styles (e.g. hero art) never flash. Keep in sync with the CSP hash. */}
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-bg text-fg">
         <SkipLink />
         <SiteHeader />

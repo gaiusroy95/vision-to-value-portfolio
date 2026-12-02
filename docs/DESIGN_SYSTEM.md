@@ -318,7 +318,22 @@ Favicon: `src/app/icon.svg` (the mark on obsidian, scaled 0.8). Clear space arou
 
 Navigation items and statuses come from `src/config/navigation.ts` (`live` / `preview` / `planned`, ADR 0003). Never hard-code links in components.
 
-### 7.6 Planned components (later phases)
+### 7.7 Homepage hero
+
+**Concept.** The full stop of *"From vision."* is the seed. Next to it, a single point opens into a network (F1), snaps onto a grid in signal blue (F2) and resolves into a cut diamond in ivory, whose culet carries the lime Value Node (F3). Dust fragments fade out on the way: not every part of an idea survives into the product. The animation *is* the brand metaphor.
+
+| Part | Implementation | Notes |
+|---|---|---|
+| `Hero` (server) | `src/components/sections/home/Hero.tsx` | Identity label → transformation headline (`display-xl`, `<Idea>` / `<Outcome>`) → statement → primary "Explore my work" + secondary "Let's connect" → stage caption → metadata strip (verified capability facts only). All text is readable before any animation. |
+| Art box (md+) | Inside the `h1` grid (`[auto_1fr]`); sized in headline ems: `h-[3.4em]`, `-bottom-[0.95em]` | Fills the space right of line one and extends into line two's empty right side, so it scales exactly with the type. Arbitrary *layout* values are permitted here; arbitrary color, type, radius and duration values are still not. |
+| `HeroCanvas` (client, lazy) | Canvas 2D, ~3 KB gz | Desktop (`min-width: 64rem`) with motion allowed only. Plays once in 3.65 s (hold 650 → 950 → 950 → 1100 ms, ease-in-out-cubic), then rests. Fine-pointer tilt (±0.55 yaw, ±0.22 pitch, smoothed). No idle loop; pauses offscreen; colors from tokens. |
+| `HeroArtStatic` (server) | Procedural SVG "long exposure" | All stages in one frame: ghosted F1 network, faint F2 nodes, crisp F3 diamond, seed point. Used on phones and tablets (compact layout band), under reduced motion and without canvas. Zero JS. |
+| `HeroStageCaption` | Fidelity Scale readout | Follows the animation (`aria-current="step"`); "Replay transformation" appears in canvas mode. |
+| Handoff | `data-js` (inline script) + `data-mode` | Static art is hidden on eligible desktops before first paint, and the canvas starts at the almost-empty F0, so nothing swaps visibly. |
+
+Rules: one hero animation per site (home only); never loop it; the diamond's only color accents are blue at F2 and the lime node at F3; the art is `aria-hidden` and described once (`aria-describedby`).
+
+### 7.8 Planned components (later phases)
 
 `Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.
 

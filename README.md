@@ -2,7 +2,7 @@
 
 Portfolio website of a Software, AI & Digital Product Engineer. It is built to demonstrate engineering through working functionality, not just marketing claims.
 
-> **Status:** Design system and global layout are implemented: brand mark, header, mobile menu and footer. Primary pages are honest “in preparation” previews until their content lands; the homepage is still a temporary verification page. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
+> **Status:** Design system and global layout are implemented: brand mark, header, mobile menu and footer. The homepage hero is live: Canvas 2D on desktop, static SVG elsewhere. Other primary pages are honest “in preparation” previews until their content lands. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Tech stack
 

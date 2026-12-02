@@ -35,7 +35,9 @@
 ## Phase 3 — Global Layout, Core Pages & Content Layer 🟡
 - [x] **Global layout & navigation** *(delivered as "Phase 04", ADR 0003)*: V/V. brand mark, wordmark and favicon; sticky editorial header with indexed nav and Value Node active state; accessible mobile menu (native `<dialog>`); skip link; page-enter transition; closing-statement footer; configurable availability, email and professional links (invalid destinations hidden); route status `live`/`preview`/`planned`; honest preview pages for all primary routes; token guard (`npm run lint:tokens`).
 - [ ] Typed content layer (MDX + Zod schemas), draft gating, build-time validation.
-- [ ] Pages: Home, Expertise, Approach, About, Contact (UI only), Colophon, Privacy, 404. Flip each route to `live` when complete.
+- [x] **Homepage hero** *(delivered as "Phase 05", ADR 0004)*: transformation headline, Canvas 2D Resolution artwork with static SVG fallback, pointer tilt, stage caption, metadata strip. Desktop Lighthouse 100; mobile 92–94 (site-wide framework baseline, see ADR 0004).
+- [ ] Remaining home sections (proof index, Fidelity Scale, expertise, Lab feature, closing CTA).
+- [ ] Pages: Expertise, Approach, About, Contact (UI only), Colophon, Privacy. Flip each route to `live` when complete.
 - SEO foundation: metadata, OG image generation, sitemap, robots, JSON-LD (verified fields only).
 - **Exit:** all pages complete with draft-marked copy; no layout invented outside the design system; Lighthouse ≥ 95.
 
