@@ -37,7 +37,7 @@ export default function HomePage() {
       {drafts.length > 0 && (
         <section aria-labelledby="drafts-heading" className="mt-16 max-w-(--container-measure)">
           <h2 id="drafts-heading" className="text-heading-m font-medium">
-            Draft profile fields <span className="text-warning">({drafts.length})</span>
+            Draft profile fields <span className="text-status-warning">({drafts.length})</span>
           </h2>
           <p className="mt-2 text-body-s text-fg-muted">
             Development only. Edit <code className="font-mono">src/content/profile.ts</code> to

@@ -2,7 +2,7 @@
 
 Portfolio website of a Software, AI & Digital Product Engineer. It is built to demonstrate engineering through working functionality, not just marketing claims.
 
-> **Status:** Phase 1 (scaffold & architecture) complete. The current homepage is a temporary verification page; the final visual design arrives in later phases. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
+> **Status:** Design system implemented (Phase 2). The homepage is still a temporary verification page; real pages arrive in Phase 3. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Tech stack
 
@@ -35,7 +35,34 @@ npm run dev
 
 Open <http://localhost:3000>. In development, the temporary homepage lists every personal profile field still marked **draft**.
 
-> The first build downloads the brand fonts from Google Fonts via `next/font` (they are then self-hosted), so it needs network access.
+Fonts (Space Grotesk, Inter, JetBrains Mono) are installed as npm packages and self-hosted, so builds work offline.
+
+## Design system
+
+- **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.
+- **Reference:** [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) covers tokens, usage and rules. Palette and typography rationale is in [docs/decisions/0002-palette-and-typography.md](docs/decisions/0002-palette-and-typography.md).
+- **Code:** tokens in `src/styles/tokens.css`, motion in `src/styles/motion.css`, components in `src/components/ui` and `src/components/layout`.
+
+```tsx
+import { Section } from "@/components/layout";
+import { ButtonLink, Idea, Outcome, SectionHeading } from "@/components/ui";
+
+<Section aria-labelledby="intro-title">
+  <SectionHeading
+    id="intro-title"
+    index="01"
+    eyebrow="Approach"
+    title={
+      <>
+        <Idea>A rough idea</Idea> <Outcome>becomes a running product.</Outcome>
+      </>
+    }
+  />
+  <ButtonLink href="/contact">Start a project</ButtonLink>
+</Section>;
+```
+
+Tailwind's default palette and scales are removed: only design tokens (`bg-bg`, `text-fg-muted`, `text-display-l`, `font-display`, `bg-accent-value` …) are available.
 
 ## Scripts
 
@@ -70,8 +97,8 @@ Never commit `.env.local` or any real secret.
 src/
   app/            Routes, metadata routes, error & not-found pages
   components/
-    ui/           Primitives (DraftMarker, …)
-    layout/       Page chrome (SkipLink, …)
+    ui/           Design-system components (Button, TextLink, Tag, StatusIndicator, Vector, …)
+    layout/       Container, Grid/Col, Section, SkipLink
     sections/     Page-level compositions
     motion/       Signature motion components
   features/       Self-contained features (Lab experiments, contact)
@@ -79,7 +106,7 @@ src/
   content/        Profile, capabilities, projects, Lab registries
   config/         Site, navigation, environment
   types/          Shared types
-  styles/         Design tokens (Tailwind @theme) and global styles
+  styles/         Tokens (Tailwind @theme), motion, globals, fonts
 public/           Static assets
 tests/            End-to-end / cross-cutting tests
 docs/             Brand, design system, architecture, content, roadmap, quality, decisions

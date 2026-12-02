@@ -14,8 +14,8 @@ export function DraftMarker({ children, label = "Draft" }: DraftMarkerProps) {
   if (process.env.NODE_ENV === "production") return null;
 
   return (
-    <span className="relative inline-block border border-dashed border-warning px-1">
-      <span className="absolute -top-2.5 left-1 bg-warning px-1 font-mono text-label text-obsidian uppercase">
+    <span className="relative inline-block border border-dashed border-status-warning px-1">
+      <span className="absolute -top-2.5 left-1 bg-status-warning px-1 font-mono text-label text-obsidian-950 uppercase">
         {label}
       </span>
       {children}

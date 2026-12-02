@@ -15,7 +15,7 @@ export const siteConfig = {
   url: env.siteUrl,
   locale: "en_US",
   lang: "en",
-  themeColor: "#0b0c0e",
+  themeColor: "#101114",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

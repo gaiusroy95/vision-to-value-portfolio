@@ -1,0 +1,845 @@
+import { notFound } from "next/navigation";
+
+import { Col, Container, Grid } from "@/components/layout";
+import { Reveal } from "@/components/motion/Reveal";
+import {
+  Button,
+  ButtonLink,
+  type ButtonVariant,
+  Divider,
+  Heading,
+  type HeadingSize,
+  Idea,
+  Label,
+  LabStatus,
+  Outcome,
+  SectionHeading,
+  StageGlyph,
+  StageLabel,
+  StatusIndicator,
+  type StatusTone,
+  Tag,
+  TagList,
+  Text,
+  TextLink,
+  ValueNode,
+  Vector,
+} from "@/components/ui";
+import { MotionLab, ReducedMotionStatus, Swatch } from "@/features/design-system-preview/client";
+import { PreviewSection, Specimen } from "@/features/design-system-preview/Specimen";
+import { createPageMetadata } from "@/lib/metadata";
+import { type LabStatusLabel, type Stage } from "@/types/content";
+
+export const metadata = createPageMetadata({
+  title: "Design system (dev)",
+  path: "/dev/design-system",
+  noIndex: true,
+});
+
+/* ── Specimen data (names only — values are read live from CSS) ─────────── */
+
+const rawPalette = [
+  {
+    group: "Obsidian & graphite",
+    tokens: [
+      ["--color-obsidian-950", "Page background · brand obsidian"],
+      ["--color-obsidian-900", "Raised surface"],
+      ["--color-graphite-800", "Secondary surface · brand graphite"],
+      ["--color-graphite-700", "Hairline border"],
+      ["--color-graphite-600", "Strong border"],
+      ["--color-graphite-500", "Control border (≥ 3:1)"],
+    ],
+  },
+  {
+    group: "Ivory",
+    tokens: [
+      ["--color-ivory-100", "Primary text · brand ivory"],
+      ["--color-ivory-200", "Paper raised surface"],
+      ["--color-ivory-300", "Secondary text"],
+      ["--color-ivory-500", "Tertiary text / metadata"],
+      ["--color-ink-700", "Muted text on paper"],
+    ],
+  },
+  {
+    group: "Accents & feedback",
+    tokens: [
+      ["--color-lime-300", "Value · hover"],
+      ["--color-lime-400", "Value · brand lime"],
+      ["--color-lime-600", "Value · pressed"],
+      ["--color-blue-300", "Signal · hover"],
+      ["--color-blue-400", "Signal · brand blue"],
+      ["--color-blue-700", "Signal on paper"],
+      ["--color-coral-400", "Danger"],
+      ["--color-amber-400", "Warning / draft"],
+    ],
+  },
+] as const;
+
+const semanticBackgrounds = [
+  ["--bg", "Page background"],
+  ["--surface-1", "Raised surface"],
+  ["--surface-2", "Secondary surface"],
+  ["--border", "Hairline"],
+  ["--border-strong", "Strong border"],
+  ["--border-control", "Form & control borders"],
+] as const;
+
+const semanticForegrounds = [
+  ["--fg", "Primary text"],
+  ["--fg-muted", "Secondary text"],
+  ["--fg-subtle", "Metadata"],
+  ["--accent-value", "Value: Value Node, primary CTA, active"],
+  ["--accent-signal", "Signal: links, focus, interaction"],
+  ["--status-live", "Status · live"],
+  ["--status-info", "Status · info"],
+  ["--status-warning", "Status · warning"],
+  ["--status-danger", "Status · danger"],
+  ["--status-neutral", "Status · neutral"],
+] as const;
+
+const typeScale: {
+  size: HeadingSize | "body-l" | "body" | "body-s" | "label" | "code";
+  range: string;
+  family: string;
+  sample: string;
+}[] = [
+  {
+    size: "display-xl",
+    range: "48 → 128px",
+    family: "Space Grotesk 500",
+    sample: "Ideas, resolved.",
+  },
+  { size: "display-l", range: "40 → 88px", family: "Space Grotesk 500", sample: "Working proof." },
+  { size: "display-m", range: "32 → 56px", family: "Space Grotesk 500", sample: "What I build." },
+  {
+    size: "heading-l",
+    range: "24 → 32px",
+    family: "Space Grotesk 500",
+    sample: "Intelligent agents & automation",
+  },
+  {
+    size: "heading-m",
+    range: "20 → 24px",
+    family: "Space Grotesk 500",
+    sample: "Database architecture",
+  },
+  {
+    size: "body-l",
+    range: "18 → 21px",
+    family: "Inter 400",
+    sample: "I turn business problems and ideas into reliable, intelligent digital products.",
+  },
+  {
+    size: "body",
+    range: "16 → 18px",
+    family: "Inter 400",
+    sample:
+      "Plain-language summary first, technical depth behind progressive disclosure. Every capability claim links to something a visitor can inspect, use, or read in depth.",
+  },
+  {
+    size: "body-s",
+    range: "14 → 15px",
+    family: "Inter 400",
+    sample: "Captions, metadata rows and secondary details.",
+  },
+  {
+    size: "label",
+    range: "12 → 13px",
+    family: "JetBrains Mono 500 · uppercase",
+    sample: "F2 · Build · 2026",
+  },
+  {
+    size: "code",
+    range: "14 → 15px",
+    family: "JetBrains Mono 400",
+    sample: "const value = resolve(vision);",
+  },
+];
+
+const spacingSteps = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24, 32, 48] as const;
+const spacingWidth: Record<(typeof spacingSteps)[number], string> = {
+  1: "w-1",
+  2: "w-2",
+  3: "w-3",
+  4: "w-4",
+  5: "w-5",
+  6: "w-6",
+  8: "w-8",
+  10: "w-10",
+  12: "w-12",
+  16: "w-16",
+  24: "w-24",
+  32: "w-32",
+  48: "w-48",
+};
+
+const buttonStates = [
+  { label: "Default", force: undefined, disabled: false },
+  { label: "Hover", force: "hover", disabled: false },
+  { label: "Active", force: "active", disabled: false },
+  { label: "Focus", force: "focus", disabled: false },
+  { label: "Disabled", force: undefined, disabled: true },
+] as const;
+
+const buttonVariants: { variant: ButtonVariant; label: string }[] = [
+  { variant: "primary", label: "Start a project" },
+  { variant: "secondary", label: "See the work" },
+  { variant: "ghost", label: "Try the Lab" },
+];
+
+const stages: Stage[] = ["F0", "F1", "F2", "F3"];
+const statusTones: StatusTone[] = ["live", "info", "warning", "danger", "neutral"];
+const labStatuses: LabStatusLabel[] = ["LIVE AI", "LIVE", "SIMULATION", "SAMPLE DATA"];
+
+const sections = [
+  ["color", "Color"],
+  ["typography", "Typography"],
+  ["space", "Spacing"],
+  ["shape", "Borders & radius"],
+  ["layout", "Layout & grid"],
+  ["focus", "Focus"],
+  ["buttons", "Buttons"],
+  ["links", "Links"],
+  ["headings", "Section headings"],
+  ["labels", "Labels & tags"],
+  ["dividers", "Dividers"],
+  ["status", "Status"],
+  ["primitives", "Primitives"],
+  ["motion", "Motion"],
+] as const;
+
+/**
+ * DEVELOPMENT-ONLY design-system preview. Returns 404 in production builds.
+ * Every specimen uses the real components and live CSS tokens.
+ */
+export default function DesignSystemPreviewPage() {
+  if (process.env.NODE_ENV === "production") notFound();
+
+  return (
+    <Container className="pb-section">
+      {/* ── Header ───────────────────────────────────────────────── */}
+      <header className="flex flex-col gap-10 pt-16 pb-12 md:pt-24">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <StatusIndicator tone="warning" label="Development only" variant="badge" />
+          <BreakpointIndicator />
+          <ReducedMotionStatus />
+        </div>
+        <Heading as="h1" size="display-l">
+          <Idea>A palette and a typeface</Idea> <Outcome>become a system.</Outcome>
+        </Heading>
+        <Text size="body-l" tone="muted" measure>
+          Every token, component and interaction state of the Resolution design system, rendered
+          with production components. Values are read live from CSS, so this page cannot drift from
+          the implementation.
+        </Text>
+        <nav aria-label="Design system sections">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2" role="list">
+            {sections.map(([id, label]) => (
+              <li key={id}>
+                <TextLink href={`#${id}`} variant="quiet" className="text-body-s">
+                  {label}
+                </TextLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      {/* ── Color ────────────────────────────────────────────────── */}
+      <PreviewSection
+        id="color"
+        index="01"
+        title="Color"
+        description="Obsidian and graphite carry structure, ivory carries content. Lime means value, blue means signal. Together the accents stay under 5% of any viewport."
+      >
+        {rawPalette.map(({ group, tokens }) => (
+          <Specimen key={group} label={`Palette · ${group}`}>
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
+              {tokens.map(([token, role]) => (
+                <Swatch key={token} token={token} role={role} />
+              ))}
+            </div>
+          </Specimen>
+        ))}
+        <Specimen label="Semantic · surfaces & borders (contrast vs --fg)">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+            {semanticBackgrounds.map(([token, role]) => (
+              <Swatch key={token} token={token} role={role} against="fg" />
+            ))}
+          </div>
+        </Specimen>
+        <Specimen label="Semantic · foregrounds & accents (contrast vs --bg)">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5">
+            {semanticForegrounds.map(([token, role]) => (
+              <Swatch key={token} token={token} role={role} />
+            ))}
+          </div>
+        </Specimen>
+        <Specimen label="Semantic · Paper surface (data-surface=paper)" surface="paper">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5">
+            {semanticForegrounds.map(([token, role]) => (
+              <Swatch key={token} token={token} role={role} />
+            ))}
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Typography ───────────────────────────────────────────── */}
+      <PreviewSection
+        id="typography"
+        index="02"
+        title="Typography"
+        description="Space Grotesk for expressive headings, Inter for reading, JetBrains Mono for technical metadata. Every size is fluid between 360px and 1440px viewports."
+      >
+        <Specimen label="Families">
+          <div className="grid gap-8 sm:grid-cols-3">
+            <div className="flex flex-col gap-2">
+              <span className="font-display text-display-m font-medium">Aa</span>
+              <Label>Space Grotesk · display & headings</Label>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="font-sans text-display-m">Aa</span>
+              <Label>Inter · body & UI</Label>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="font-mono text-display-m">Aa</span>
+              <Label>JetBrains Mono · metadata & code</Label>
+            </div>
+          </div>
+        </Specimen>
+
+        <Specimen label="Fluid scale">
+          <dl className="flex flex-col">
+            {typeScale.map(({ size, range, family, sample }) => (
+              <div
+                key={size}
+                className="grid grid-cols-4 gap-4 border-b border-border py-6 last:border-b-0 sm:grid-cols-8 md:grid-cols-12"
+              >
+                <dt className="col-span-full flex flex-col gap-1 sm:col-span-2 md:col-span-3">
+                  <code className="font-mono text-label text-fg">text-{size}</code>
+                  <Label>{range}</Label>
+                  <Label>{family}</Label>
+                </dt>
+                <dd className="col-span-full min-w-0 break-words sm:col-span-6 md:col-span-9">
+                  <TypeSample size={size}>{sample}</TypeSample>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Specimen>
+
+        <Specimen label="Transformation headline · Idea → Outcome (max once per page)">
+          <Heading as="p" size="display-l">
+            <Idea>A rough idea</Idea> <Outcome>becomes a running product.</Outcome>
+          </Heading>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Spacing ──────────────────────────────────────────────── */}
+      <PreviewSection
+        id="space"
+        index="03"
+        title="Spacing"
+        description="A 4px base. Only these steps are used, plus the fluid section rhythm and page gutter."
+      >
+        <Specimen label="Scale (Tailwind step → px)">
+          <ul className="flex flex-col gap-3" role="list">
+            {spacingSteps.map((step) => (
+              <li key={step} className="flex items-center gap-4">
+                <code className="w-10 shrink-0 font-mono text-label text-fg-muted">{step}</code>
+                <span className={`h-3 bg-accent-signal ${spacingWidth[step]}`} />
+                <span className="font-mono text-label text-fg-subtle">{step * 4}px</span>
+              </li>
+            ))}
+          </ul>
+        </Specimen>
+        <Specimen label="Rhythm tokens">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-body-s">
+            <dt>
+              <code className="font-mono text-label">py-section</code>
+            </dt>
+            <dd className="text-fg-muted">96 → 224px · between major sections</dd>
+            <dt>
+              <code className="font-mono text-label">py-section-s</code>
+            </dt>
+            <dd className="text-fg-muted">64 → 128px · compact sections</dd>
+            <dt>
+              <code className="font-mono text-label">px-gutter</code>
+            </dt>
+            <dd className="text-fg-muted">20 → 48px · page margin</dd>
+          </dl>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Borders & radius ─────────────────────────────────────── */}
+      <PreviewSection
+        id="shape"
+        index="04"
+        title="Borders & radius"
+        description="Depth comes from surface tone and hairlines, never shadows. Shapes are square by default, echoing the Value Node."
+      >
+        <Specimen label="Borders">
+          <div className="grid gap-6 sm:grid-cols-3">
+            <ShapeSample className="border border-border" label="border-border · hairline" />
+            <ShapeSample className="border border-border-strong" label="border-border-strong" />
+            <ShapeSample
+              className="border border-border-control"
+              label="border-border-control · ≥3:1"
+            />
+          </div>
+        </Specimen>
+        <Specimen label="Radius">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+            <ShapeSample
+              className="rounded-0 border border-border-strong bg-surface-1"
+              label="rounded-0 · default"
+            />
+            <ShapeSample
+              className="rounded-1 border border-border-strong bg-surface-1"
+              label="rounded-1 · 2px"
+            />
+            <ShapeSample
+              className="rounded-2 border border-border-strong bg-surface-1"
+              label="rounded-2 · 4px · media"
+            />
+            <div className="flex flex-col gap-3">
+              <div className="flex h-24 items-center">
+                <Tag>rounded-pill</Tag>
+              </div>
+              <Label>rounded-pill · tags only</Label>
+            </div>
+          </div>
+        </Specimen>
+        <Specimen label="Surfaces">
+          <div className="grid gap-6 sm:grid-cols-3">
+            <ShapeSample className="border border-border bg-bg" label="bg-bg" />
+            <ShapeSample className="border border-border bg-surface-1" label="bg-surface-1" />
+            <ShapeSample className="border border-border bg-surface-2" label="bg-surface-2" />
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Layout ───────────────────────────────────────────────── */}
+      <PreviewSection
+        id="layout"
+        index="05"
+        title="Layout & grid"
+        description="4 columns on phones, 8 on tablets, 12 on desktop. Compositions are asymmetric but always snap to the grid."
+      >
+        <Specimen label="Grid columns (resize to see 4 / 8 / 12)">
+          <Grid className="h-24">
+            {Array.from({ length: 12 }, (_, i) => (
+              <div
+                key={i}
+                className={`flex items-end justify-center border border-accent-signal/30 bg-accent-signal/10 pb-2 font-mono text-label text-fg-subtle ${i >= 8 ? "hidden md:flex" : i >= 4 ? "hidden sm:flex" : ""}`}
+              >
+                {i + 1}
+              </div>
+            ))}
+          </Grid>
+        </Specimen>
+
+        <Specimen label="rail-content · rail + content">
+          <Grid className="gap-y-4">
+            <Col area="rail">
+              <AreaBox name="rail" />
+            </Col>
+            <Col area="content">
+              <AreaBox name="content" />
+            </Col>
+          </Grid>
+        </Specimen>
+        <Specimen label="offset-hero · title + aside">
+          <Grid className="gap-y-4">
+            <Col area="title">
+              <AreaBox name="title" tall />
+            </Col>
+            <Col area="aside">
+              <AreaBox name="aside" />
+            </Col>
+          </Grid>
+        </Specimen>
+        <Specimen label="split-uneven · split-start + split-end">
+          <Grid className="gap-y-4">
+            <Col area="split-start">
+              <AreaBox name="split-start" />
+            </Col>
+            <Col area="split-end">
+              <AreaBox name="split-end" />
+            </Col>
+          </Grid>
+        </Specimen>
+        <Specimen label="marginalia · text + notes">
+          <Grid className="gap-y-4">
+            <Col area="text">
+              <AreaBox name="text" tall />
+            </Col>
+            <Col area="notes">
+              <AreaBox name="notes" />
+            </Col>
+          </Grid>
+        </Specimen>
+        <Specimen label="Containers">
+          <div className="flex flex-col gap-3">
+            {(["measure", "narrow", "wide", "page"] as const).map((size) => (
+              <div
+                key={size}
+                className={`border-l-2 border-accent-signal bg-surface-1 px-4 py-2 font-mono text-label text-fg-muted ${
+                  {
+                    measure: "max-w-(--container-measure)",
+                    narrow: "max-w-(--container-narrow)",
+                    wide: "max-w-(--container-wide)",
+                    page: "max-w-(--container-page)",
+                  }[size]
+                }`}
+              >
+                container-{size}
+              </div>
+            ))}
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Focus ────────────────────────────────────────────────── */}
+      <PreviewSection
+        id="focus"
+        index="06"
+        title="Focus"
+        description="A 2px signal-blue outline with a 3px offset on every interactive element, shown for keyboard focus only. Press Tab to walk this page."
+      >
+        <Specimen label="Forced focus (data-force=focus)">
+          <div className="flex flex-wrap items-center gap-8">
+            <Button data-force="focus">Primary</Button>
+            <Button variant="secondary" data-force="focus">
+              Secondary
+            </Button>
+            <TextLink href="#focus" data-force="focus">
+              Text link
+            </TextLink>
+          </div>
+        </Specimen>
+        <Specimen label="On Paper surface" surface="paper">
+          <div className="flex flex-wrap items-center gap-8">
+            <Button data-force="focus">Primary</Button>
+            <TextLink href="#focus" data-force="focus">
+              Text link
+            </TextLink>
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Buttons ──────────────────────────────────────────────── */}
+      <PreviewSection
+        id="buttons"
+        index="07"
+        title="Buttons"
+        description="Primary is lime with the Value Node, at most one per view. Secondary is an ivory outline that resolves to solid. Ghost is text with an arrow. Minimum target 44px."
+      >
+        {buttonVariants.map(({ variant, label }) => (
+          <Specimen key={variant} label={`${variant} · states`}>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+              {buttonStates.map((state) => (
+                <div key={state.label} className="flex flex-col items-start gap-3">
+                  <Label>{state.label}</Label>
+                  <Button variant={variant} data-force={state.force} disabled={state.disabled}>
+                    {label}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </Specimen>
+        ))}
+        <Specimen label="Sizes · md (44px) / lg (56px)">
+          <div className="flex flex-wrap items-center gap-6">
+            <Button>Medium</Button>
+            <Button size="lg">Large</Button>
+            <Button variant="secondary" size="lg">
+              Large secondary
+            </Button>
+            <Button variant="ghost" size="lg">
+              Large ghost
+            </Button>
+          </div>
+        </Specimen>
+        <Specimen label="ButtonLink (navigation) & plain">
+          <div className="flex flex-wrap items-center gap-6">
+            <ButtonLink href="/">Back to the homepage</ButtonLink>
+            <ButtonLink href="/" variant="secondary" plain>
+              Plain, no mark
+            </ButtonLink>
+            <ButtonLink href="/" variant="secondary" disabled>
+              Not available yet
+            </ButtonLink>
+          </div>
+        </Specimen>
+        <Specimen label="On Paper surface (lime becomes obsidian)" surface="paper">
+          <div className="flex flex-wrap items-center gap-6">
+            <Button>Start a project</Button>
+            <Button variant="secondary">See the work</Button>
+            <Button variant="ghost">Try the Lab</Button>
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Links ────────────────────────────────────────────────── */}
+      <PreviewSection
+        id="links"
+        index="08"
+        title="Text links"
+        description="Signal-blue in running text, ivory in navigation and metadata. Always underlined. External links are marked and announced, and open in the same tab."
+      >
+        <Specimen label="Signal · in running text">
+          <Text measure>
+            Every capability claim links to evidence, such as the{" "}
+            <TextLink href="#links">Colophon case study</TextLink>, a{" "}
+            <TextLink href="#links" data-force="hover">
+              hovered link
+            </TextLink>
+            , or an{" "}
+            <TextLink href="https://nextjs.org" external>
+              external reference
+            </TextLink>
+            .
+          </Text>
+        </Specimen>
+        <Specimen label="Quiet · navigation & metadata">
+          <div className="flex flex-wrap gap-6">
+            <TextLink href="#links" variant="quiet">
+              Default
+            </TextLink>
+            <TextLink href="#links" variant="quiet" data-force="hover">
+              Hover
+            </TextLink>
+            <TextLink href="#links" variant="quiet" data-force="focus">
+              Focus
+            </TextLink>
+          </div>
+        </Specimen>
+        <Specimen label="On Paper surface" surface="paper">
+          <Text measure>
+            Long-form reading uses the <TextLink href="#links">darker signal blue</TextLink> for
+            contrast on ivory.
+          </Text>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Section headings ─────────────────────────────────────── */}
+      <PreviewSection
+        id="headings"
+        index="09"
+        title="Section headings"
+        description="Index and eyebrow sit in the left rail, and the title starts at column four. The stack layout is for narrow contexts."
+      >
+        <Specimen label="layout=rail · index + eyebrow + lede">
+          <SectionHeading
+            index="03"
+            eyebrow="Capabilities"
+            title="What I build."
+            lede="Three areas, one goal: products that keep working after launch."
+            as="h3"
+          />
+        </Specimen>
+        <Specimen label="layout=rail · stage eyebrow">
+          <SectionHeading
+            eyebrow={<StageLabel stage="F1" />}
+            title="Approach"
+            size="heading-l"
+            as="h3"
+          />
+        </Specimen>
+        <Specimen label="layout=stack · reveal (scroll-linked, CSS only)">
+          <SectionHeading
+            layout="stack"
+            eyebrow="From the Lab"
+            title="Working proof."
+            lede="Small products built to show how I think and build."
+            reveal
+            as="h3"
+          />
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Labels & tags ────────────────────────────────────────── */}
+      <PreviewSection
+        id="labels"
+        index="10"
+        title="Labels & tags"
+        description="Mono uppercase metadata. Tags are outlined and never filled."
+      >
+        <Specimen label="Label tones">
+          <div className="flex flex-wrap gap-6">
+            <Label tone="default">Default</Label>
+            <Label tone="muted">Muted</Label>
+            <Label>Subtle (default)</Label>
+          </div>
+        </Specimen>
+        <Specimen label="Tag tones">
+          <div className="flex flex-wrap gap-3">
+            <Tag>Neutral</Tag>
+            <Tag tone="signal">Signal</Tag>
+            <Tag tone="value">Value</Tag>
+          </div>
+        </Specimen>
+        <Specimen label="TagList">
+          <TagList tags={["Next.js", "TypeScript", "PostgreSQL", "AI agents", "Stripe"]} />
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Dividers ─────────────────────────────────────────────── */}
+      <PreviewSection id="dividers" index="11" title="Dividers">
+        <Specimen label="hairline · strong · label · vector">
+          <div className="flex flex-col gap-10">
+            <Divider />
+            <Divider variant="strong" />
+            <Divider variant="label" label="F2 · Build" />
+            <Divider variant="vector" />
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Status ───────────────────────────────────────────────── */}
+      <PreviewSection
+        id="status"
+        index="12"
+        title="Status indicators"
+        description="Square marks, never animated, and always paired with text so color is never the only signal."
+      >
+        <Specimen label="Inline">
+          <div className="flex flex-wrap gap-6">
+            {statusTones.map((tone) => (
+              <StatusIndicator key={tone} tone={tone} label={tone} />
+            ))}
+            <StatusIndicator tone="neutral" label="planned" hollow />
+          </div>
+        </Specimen>
+        <Specimen label="Badge">
+          <div className="flex flex-wrap gap-3">
+            {statusTones.map((tone) => (
+              <StatusIndicator key={tone} tone={tone} label={tone} variant="badge" />
+            ))}
+          </div>
+        </Specimen>
+        <Specimen label="Lab status (honest labelling)">
+          <div className="flex flex-wrap gap-3">
+            {labStatuses.map((status) => (
+              <LabStatus key={status} status={status} />
+            ))}
+          </div>
+        </Specimen>
+        <Specimen label="On Paper surface" surface="paper">
+          <div className="flex flex-wrap gap-3">
+            {statusTones.map((tone) => (
+              <StatusIndicator key={tone} tone={tone} label={tone} variant="badge" />
+            ))}
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Primitives ───────────────────────────────────────────── */}
+      <PreviewSection
+        id="primitives"
+        index="13"
+        title="Visual primitives"
+        description="The Fidelity Scale, the Value Node and the Vector together form the brand's visual grammar."
+      >
+        <Specimen label="Fidelity Scale">
+          <ol className="grid grid-cols-2 gap-6 sm:grid-cols-4" role="list">
+            {stages.map((stage) => (
+              <li key={stage} className="flex flex-col gap-4">
+                <StageGlyph stage={stage} size={24} />
+                <StageLabel stage={stage} />
+              </li>
+            ))}
+          </ol>
+        </Specimen>
+        <Specimen label="Value Node · xs / sm / md / lg">
+          <div className="flex items-end gap-6">
+            <ValueNode size="xs" />
+            <ValueNode size="sm" />
+            <ValueNode size="md" />
+            <ValueNode size="lg" />
+          </div>
+        </Specimen>
+        <Specimen label="Vector · static">
+          <div className="max-w-2xl">
+            <Vector />
+          </div>
+        </Specimen>
+      </PreviewSection>
+
+      {/* ── Motion ───────────────────────────────────────────────── */}
+      <PreviewSection
+        id="motion"
+        index="14"
+        title="Motion"
+        description="Motion only explains a change of state. Three signature motions, five durations and three easings. Under reduced motion everything resolves instantly to its final state."
+      >
+        <Specimen label="Durations, easings & the Vector">
+          <MotionLab />
+        </Specimen>
+        <Specimen label="Fidelity Reveal · scroll-linked (Chromium / Safari 26+; static elsewhere)">
+          <Reveal>
+            <Heading as="p" size="display-m">
+              Sharpens into place as it enters.
+            </Heading>
+          </Reveal>
+        </Specimen>
+      </PreviewSection>
+    </Container>
+  );
+}
+
+/* ── Local helpers ───────────────────────────────────────────────────── */
+
+function TypeSample({
+  size,
+  children,
+}: {
+  size: (typeof typeScale)[number]["size"];
+  children: string;
+}) {
+  if (size === "label") return <Label tone="default">{children}</Label>;
+  if (size === "code") return <code className="font-mono text-code text-fg">{children}</code>;
+  if (size === "body-l" || size === "body" || size === "body-s") {
+    return (
+      <Text size={size} measure>
+        {children}
+      </Text>
+    );
+  }
+  return (
+    <Heading as="p" size={size}>
+      {children}
+    </Heading>
+  );
+}
+
+function ShapeSample({ className, label }: { className: string; label: string }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className={`h-24 ${className}`} />
+      <Label>{label}</Label>
+    </div>
+  );
+}
+
+function AreaBox({ name, tall = false }: { name: string; tall?: boolean }) {
+  return (
+    <div
+      className={`flex items-start border border-dashed border-accent-signal/50 bg-accent-signal/10 p-3 font-mono text-label text-fg-muted ${tall ? "h-28" : "h-16"}`}
+    >
+      {name}
+    </div>
+  );
+}
+
+function BreakpointIndicator() {
+  return (
+    <span className="font-mono text-label text-fg uppercase">
+      <span className="sm:hidden">Viewport: base · &lt; 640 · 4 cols</span>
+      <span className="hidden sm:inline md:hidden">Viewport: sm · 640+ · 8 cols</span>
+      <span className="hidden md:inline lg:hidden">Viewport: md · 1024+ · 12 cols</span>
+      <span className="hidden lg:inline">Viewport: lg · 1440+ · 12 cols</span>
+    </span>
+  );
+}

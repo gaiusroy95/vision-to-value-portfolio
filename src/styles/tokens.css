@@ -1,129 +1,175 @@
 /*
- * Design tokens — "Resolution" design system.
- * Source of truth: docs/DESIGN_SYSTEM.md. Change the doc first, then this file.
+ * Design tokens — "Resolution" design system (Phase 3).
+ * Source of truth: docs/DESIGN_SYSTEM.md + docs/decisions/0002-palette-and-typography.md.
+ * Change the docs first, then this file.
  *
- * Tailwind v4 reads `@theme` blocks to generate utilities. Default palettes,
- * type sizes, radii and blur are cleared (`initial`) so only system tokens
- * exist: e.g. `bg-purple-500`, `text-6xl`, `rounded-3xl`, `backdrop-blur`
- * do not compile to anything. This enforces the "tokens only" rule.
+ * Tailwind v4 reads `@theme` to generate utilities. Default palettes, type
+ * sizes, radii, shadows, blur, easings, breakpoints and containers are cleared
+ * (`initial`) so ONLY system tokens exist: `bg-purple-500`, `text-6xl`,
+ * `rounded-3xl`, `shadow-lg`, `backdrop-blur` do not compile to anything.
  */
 
 /* ── 1. Raw palette + scales ───────────────────────────────────────────── */
 @theme {
-  /* Color — clear Tailwind defaults (incl. black/white), then define the palette. */
   --color-*: initial;
 
-  --color-obsidian: #0b0c0e;
-  --color-graphite-900: #121417;
-  --color-graphite-800: #1a1d21;
-  --color-graphite-700: #252930;
-  --color-graphite-600: #363b44;
-  --color-graphite-500: #5b616b; /* decorative strokes only — 3.1:1, never text */
+  /* Obsidian & graphite — backgrounds and structure */
+  --color-obsidian-950: #101114; /* page background (brand obsidian) */
+  --color-obsidian-900: #17191d; /* raised surface */
+  --color-graphite-800: #202329; /* brand graphite — secondary surface */
+  --color-graphite-700: #2a2e35; /* hairline borders */
+  --color-graphite-600: #3b4049; /* strong borders */
+  --color-graphite-500: #6f747e; /* control borders — ≥ 3.36:1 on all dark surfaces */
 
-  --color-ivory-100: #f2ede3;
-  --color-ivory-200: #e2dccf;
-  --color-ivory-400: #b5afa3;
-  --color-ivory-600: #8e897f; /* text ≥ 14px only */
+  /* Ivory — foregrounds */
+  --color-ivory-100: #f4f3ed; /* brand ivory — primary text   17.0:1 on obsidian */
+  --color-ivory-200: #e9e7df; /* paper raised surface */
+  --color-ivory-300: #c8c6bd; /* secondary text              11.0:1 */
+  --color-ivory-500: #9a988f; /* tertiary text / metadata     6.5:1 */
+  --color-ink-700: #5c5a53; /* muted text on paper           6.2:1 on ivory */
 
-  --color-lime-400: #c8f23c; /* VALUE — never on ivory */
-  --color-lime-600: #9dc21f;
+  /* Lime — VALUE. Never on ivory (1.15:1). */
+  --color-lime-300: #cdf98f; /* hover */
+  --color-lime-400: #b9f66e; /* brand lime — 14.8:1 on obsidian */
+  --color-lime-600: #9bd45a; /* pressed */
 
-  --color-blue-300: #7baaff;
-  --color-blue-400: #4d8dff; /* SIGNAL */
-  --color-blue-700: #1f4fcc;
+  /* Blue — SIGNAL */
+  --color-blue-300: #9db4ff; /* hover on dark — 9.4:1 */
+  --color-blue-400: #7698ff; /* brand blue — 6.9:1 on obsidian */
+  --color-blue-700: #2e4fbf; /* signal on paper — 6.3:1 on ivory */
 
-  --color-danger: #ff6b5a;
-  --color-warning: #f2b33d; /* draft markers (dev only) */
+  /* Feedback */
+  --color-coral-400: #ff8473; /* danger — 7.9:1 */
+  --color-amber-400: #f2c14e; /* warning, drafts — 11.3:1 */
 
-  /* Typography — families are wired to next/font variables in layout.tsx. */
+  /* Typography — families are wired to next/font variables in @theme inline below. */
   --font-*: initial;
 
-  /* Fluid type scale: min @360px → max @1440px viewport. */
+  /* Fluid type scale: min @360px → max @1440px viewport (rem respects user zoom). */
   --text-*: initial;
   --text-display-xl: clamp(3rem, 1.3333rem + 7.4074vw, 8rem);
-  --text-display-xl--line-height: 0.95;
-  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--line-height: 0.92;
+  --text-display-xl--letter-spacing: -0.045em;
   --text-display-l: clamp(2.5rem, 1.5rem + 4.4444vw, 5.5rem);
-  --text-display-l--line-height: 1;
-  --text-display-l--letter-spacing: -0.025em;
+  --text-display-l--line-height: 0.98;
+  --text-display-l--letter-spacing: -0.04em;
   --text-display-m: clamp(2rem, 1.5rem + 2.2222vw, 3.5rem);
-  --text-display-m--line-height: 1.05;
-  --text-display-m--letter-spacing: -0.02em;
+  --text-display-m--line-height: 1.04;
+  --text-display-m--letter-spacing: -0.03em;
   --text-heading-l: clamp(1.5rem, 1.3333rem + 0.7407vw, 2rem);
-  --text-heading-l--line-height: 1.2;
-  --text-heading-l--letter-spacing: -0.01em;
+  --text-heading-l--line-height: 1.15;
+  --text-heading-l--letter-spacing: -0.02em;
   --text-heading-m: clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem);
-  --text-heading-m--line-height: 1.3;
-  --text-heading-m--letter-spacing: -0.005em;
+  --text-heading-m--line-height: 1.25;
+  --text-heading-m--letter-spacing: -0.015em;
   --text-body-l: clamp(1.125rem, 1.0625rem + 0.2778vw, 1.3125rem);
   --text-body-l--line-height: 1.55;
+  --text-body-l--letter-spacing: -0.005em;
   --text-body: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);
   --text-body--line-height: 1.6;
   --text-body-s: clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem);
   --text-body-s--line-height: 1.5;
   --text-label: clamp(0.75rem, 0.7292rem + 0.0926vw, 0.8125rem);
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.06em;
+  --text-label--letter-spacing: 0.08em;
   --text-code: clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem);
   --text-code--line-height: 1.6;
 
   /*
    * Spacing — Tailwind's 4px multiplier == the system's 4px base.
-   * Allowed steps (DESIGN_SYSTEM §4.1): s-1..s-12 map to utilities
-   *   1 2 3 4 5 6 8 12 16 24 32 48   (e.g. s-8 = 48px = `p-12`)
-   * plus `section` for major section gaps.
+   * Allowed steps (DESIGN_SYSTEM §4.1):  1 2 3 4 5 6 8 10 12 16 24 32 48
+   *   (= 4 8 12 16 20 24 32 40 48 64 96 128 192 px)
+   * Named rhythm tokens: `section`, `section-s`, `gutter`.
    */
   --spacing: 0.25rem;
-  --spacing-section: clamp(6rem, 14vw, 14rem);
+  --spacing-section: clamp(6rem, 3.5rem + 11.1111vw, 14rem); /* 96 → 224 */
+  --spacing-section-s: clamp(4rem, 2.75rem + 5.5556vw, 8rem); /* 64 → 128 */
+  --spacing-gutter: clamp(1.25rem, 0.8333rem + 1.8519vw, 3rem); /* 20 → 48 page margin */
 
-  /* Radius — predominantly square. */
+  /* Radius — predominantly square, echoing the Value Node. */
   --radius-*: initial;
   --radius-0: 0;
   --radius-1: 2px;
   --radius-2: 4px;
-  --radius-pill: 999px;
+  --radius-pill: 999px; /* tags only */
 
-  /* No glassmorphism: blur utilities removed. */
+  /* No shadows, glows or glassmorphism. Depth = surface tone + hairlines. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
   --blur-*: initial;
 
-  /* Breakpoints — mobile-first min-width (DESIGN_SYSTEM §8). */
+  /* Breakpoints — mobile-first min-width. */
   --breakpoint-*: initial;
-  --breakpoint-sm: 40rem; /* 640px  → 8 columns  */
-  --breakpoint-md: 64rem; /* 1024px → 12 columns */
-  --breakpoint-lg: 90rem; /* 1440px → max content width */
+  --breakpoint-sm: 40rem; /* 640px  tablet  → 8 columns  */
+  --breakpoint-md: 64rem; /* 1024px desktop → 12 columns */
+  --breakpoint-lg: 90rem; /* 1440px wide    → max width  */
 
-  /* Content widths */
-  --container-measure: 68ch;
-  --container-page: 90rem;
+  /* Containers — max-w-* and @container sizes. */
+  --container-*: initial;
+  --container-measure: 68ch; /* body copy */
+  --container-narrow: 48rem; /* forms, focused content */
+  --container-wide: 76rem; /* long-form with marginalia */
+  --container-page: 90rem; /* page frame */
 
-  /* Motion easings */
+  /* Motion — easing. Durations live in :root (see motion.css utilities). */
   --ease-*: initial;
-  --ease-resolve: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-resolve: cubic-bezier(0.2, 0, 0, 1); /* default: settles precisely */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entrances */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moves between states */
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Signature animations (motion.css holds the keyframes). */
+  --animate-*: initial;
+  --animate-fidelity-reveal: fidelity-reveal 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-vector-draw: vector-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) both; /* loose origin */
+  --animate-vector-resolve: vector-draw 800ms cubic-bezier(0.2, 0, 0, 1) 500ms both; /* orthogonal path */
+  --animate-node-arrive: node-arrive 320ms cubic-bezier(0.2, 0, 0, 1) 1250ms both; /* total ≤ 1.6s */
 }
 
 /* ── 2. Semantic tokens (re-themable per surface) ──────────────────────── */
 :root {
-  --bg: var(--color-obsidian);
-  --surface-1: var(--color-graphite-900);
+  --bg: var(--color-obsidian-950);
+  --surface-1: var(--color-obsidian-900);
   --surface-2: var(--color-graphite-800);
   --border: var(--color-graphite-700);
   --border-strong: var(--color-graphite-600);
-  --fg: var(--color-ivory-100);
-  --fg-muted: var(--color-ivory-400);
-  --fg-subtle: var(--color-ivory-600);
-  --accent-value: var(--color-lime-400);
-  --accent-signal: var(--color-blue-400);
-  --focus-ring: var(--color-blue-400);
-  --on-value: var(--color-obsidian);
+  --border-control: var(--color-graphite-500);
 
-  /* Motion durations (use as `duration-(--m-quick)`). */
-  --m-instant: 100ms;
-  --m-quick: 180ms;
-  --m-base: 320ms;
-  --m-slow: 560ms;
-  --m-resolve: 900ms;
+  --fg: var(--color-ivory-100);
+  --fg-muted: var(--color-ivory-300);
+  --fg-subtle: var(--color-ivory-500);
+
+  --accent-value: var(--color-lime-400);
+  --accent-value-hover: var(--color-lime-300);
+  --accent-value-pressed: var(--color-lime-600);
+  --accent-signal: var(--color-blue-400);
+  --accent-signal-hover: var(--color-blue-300);
+  --on-value: var(--color-obsidian-950);
+  --on-signal: var(--color-obsidian-950);
+
+  --status-live: var(--color-lime-400);
+  --status-info: var(--color-blue-400);
+  --status-warning: var(--color-amber-400);
+  --status-danger: var(--color-coral-400);
+  --status-neutral: var(--color-ivory-500);
+
+  --focus-ring: var(--color-blue-400);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  /* Border widths */
+  --border-hairline: 1px;
+  --border-thick: 2px;
+
+  /* Motion durations */
+  --duration-instant: 100ms;
+  --duration-quick: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 560ms;
+  --duration-resolve: 900ms;
 
   color-scheme: dark;
 }
@@ -132,20 +178,37 @@
 [data-surface="paper"] {
   --bg: var(--color-ivory-100);
   --surface-1: var(--color-ivory-200);
-  --fg: var(--color-obsidian);
-  --fg-muted: #4a4741;
-  --fg-subtle: #4a4741;
-  --border: var(--color-ivory-400);
+  --surface-2: var(--color-ivory-200);
+  --border: #d9d6cc;
+  --border-strong: #b9b5a9;
+  --border-control: #8a877f; /* 3.2:1 on ivory */
+  --fg: var(--color-obsidian-950);
+  --fg-muted: var(--color-ink-700);
+  --fg-subtle: var(--color-ink-700);
   --accent-signal: var(--color-blue-700);
-  --accent-value: var(--color-obsidian); /* lime is never used on ivory */
+  --accent-signal-hover: var(--color-obsidian-950);
+  /* Lime is never used on ivory: value accents become obsidian. */
+  --accent-value: var(--color-obsidian-950);
+  --accent-value-hover: var(--color-graphite-800);
+  --accent-value-pressed: var(--color-graphite-700);
+  --on-value: var(--color-ivory-100);
+  --status-live: #33680e; /* 6.0:1 on ivory, 5.4:1 on ivory-200 */
+  --status-info: var(--color-blue-700);
+  --status-warning: #8a5a00;
+  --status-danger: #b3261e;
+  --status-neutral: var(--color-ink-700);
   --focus-ring: var(--color-blue-700);
+  background-color: var(--bg);
+  color: var(--fg);
   color-scheme: light;
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --fg-muted: var(--color-ivory-200);
-    --border: var(--color-graphite-600);
+    --fg-muted: var(--color-ivory-100);
+    --fg-subtle: var(--color-ivory-300);
+    --border: var(--color-graphite-500);
+    --border-strong: var(--color-ivory-500);
   }
 }
 
@@ -156,15 +219,25 @@
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-fg-subtle: var(--fg-subtle);
   --color-accent-value: var(--accent-value);
+  --color-accent-value-hover: var(--accent-value-hover);
+  --color-accent-value-pressed: var(--accent-value-pressed);
   --color-accent-signal: var(--accent-signal);
-  --color-focus: var(--focus-ring);
+  --color-accent-signal-hover: var(--accent-signal-hover);
   --color-on-value: var(--on-value);
+  --color-on-signal: var(--on-signal);
+  --color-status-live: var(--status-live);
+  --color-status-info: var(--status-info);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+  --color-status-neutral: var(--status-neutral);
+  --color-focus: var(--focus-ring);
 
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }

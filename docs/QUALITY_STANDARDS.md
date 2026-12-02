@@ -79,7 +79,9 @@ Before merging any UI change, check:
 
 - [ ] Lime + blue occupy < 5% of the viewport surface; lime used only for value/primary CTA/active state.
 - [ ] No gradients, glassmorphism, glows, bento grids, skill bars, logo walls, stock illustrations.
-- [ ] Typography: only Newsreader / Schibsted Grotesk / IBM Plex Mono; scale tokens only; transformation headline device ≤ once per page.
+- [ ] Typography: only Space Grotesk / Inter / JetBrains Mono (ADR 0002); scale tokens only; transformation headline device ≤ once per page.
+- [ ] Identity check: the design reads as "Resolution" (Fidelity Scale, Vector, Value Node, square geometry, mono metadata), not as a generic Inter/Space Grotesk template.
+- [ ] New or changed components appear in `/dev/design-system` with all states.
 - [ ] Asymmetric composition uses a named pattern; generous negative space maintained.
 - [ ] Motion: max one choreographed animation in view; uses motion tokens; reduced-motion fallback.
 - [ ] Fidelity Scale glyphs/labels used consistently (F0 Vision · F1 Structure · F2 Build · F3 Value).

@@ -51,7 +51,7 @@ Each capability is described with: **problem it solves (business language) → w
 
 ## 4. Page-Level Copy Drafts
 
-All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the transformation device (italic = idea, grotesk = outcome).
+All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the transformation device (*italic in this table* = `<Idea>`, light and muted; **bold** = `<Outcome>`, medium and full ivory).
 
 | Page | Headline (draft) | Sub-line (draft) |
 |---|---|---|

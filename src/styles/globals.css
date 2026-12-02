@@ -1,14 +1,37 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./motion.css";
 
 /*
- * Global base layer — accessibility-critical defaults only.
- * Visual design (components, compositions, motion) arrives in later phases.
+ * Interaction-state variants. Each matches the real pseudo-class OR a
+ * `data-force` attribute, so the design-system preview can display every
+ * state statically: <button data-force="hover focus">.
  */
+@custom-variant is-hover {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      @slot;
+    }
+  }
+  &[data-force~="hover"] {
+    @slot;
+  }
+}
+@custom-variant is-active {
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    @slot;
+  }
+  &[data-force~="active"] {
+    @slot;
+  }
+}
+@custom-variant is-disabled (&:is(:disabled, [aria-disabled="true"]));
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--spacing) * 24);
   }
 
   body {
@@ -17,8 +40,21 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    font-feature-settings: "cv11", "ss01"; /* Inter: straight-sided digits/alternates */
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -26,31 +62,16 @@
     color: var(--on-value);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 3px;
-  }
-
-  a {
-    color: var(--accent-signal);
-    text-underline-offset: 0.2em;
+  /* Accessible focus — always visible for keyboard users (DESIGN_SYSTEM §9). */
+  :focus-visible,
+  [data-force~="focus"] {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
   }
 
   @media (forced-colors: active) {
     :focus-visible {
       outline-color: Highlight;
     }
-  }
-}
-
-/* Reduced motion: final state, near-instant transitions (DESIGN_SYSTEM §6.3). */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

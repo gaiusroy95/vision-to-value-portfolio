@@ -27,7 +27,7 @@ Most engineer portfolios list technologies. This one shows a **transformation**:
 | Editorial and considered | Template-driven |
 | Evidence-led | Buzzword-led |
 | Business-literate | Purely technical |
-| Warm (ivory, human serif) | Sterile |
+| Warm (ivory, generous space) | Sterile |
 
 ---
 
@@ -61,7 +61,7 @@ Three distinct concepts were explored and evaluated against four criteria.
 
 **Idea:** Every idea arrives in low resolution: loose, rough, uncertain. Engineering is the act of **resolving** it, step by step, into something exact, functional, and valuable. The site visualizes this through a single recurring device, **the Vector**: a line that begins as a loose, hand-drawn stroke and resolves into a precise orthogonal path that ends in a solid lime square, the **Value Node**.
 
-- **Visual language:** Fidelity increases as you move through any narrative (rough to precise, serif italic to grotesk, outline to solid, ivory to lime). A four-stage **Fidelity Scale** (Vision → Structure → Build → Value) structures case studies, the process page, and lab experiments.
+- **Visual language:** Fidelity increases as you move through any narrative (rough to precise, light to medium weight, muted to bright, outline to solid, ivory to lime). A four-stage **Fidelity Scale** (Vision → Structure → Build → Value) structures case studies, the process page, and lab experiments.
 - **Strengths:** The metaphor *is* the brand name, so it is recognizable and ownable. It works at every scale: a logo, a section marker, a case-study structure, a hover state. It speaks to business buyers (outcomes) and engineers (process) at the same time.
 - **Weaknesses:** Needs disciplined execution to avoid becoming decorative. The line must stay a quiet structural device, never a spectacle.
 
@@ -122,7 +122,7 @@ The solid lime square is the brand's most recognizable mark, and its scarcity is
 
 ### 4.4 Typographic transformation
 
-The metaphor also lives in type: **serif italic = idea; grotesk = delivered**.
+The metaphor also lives in type: **light, muted = idea; medium, full ivory = delivered** (one family, Space Grotesk; see ADR 0002).
 Example headline: *"A rough idea"* → **"a running product."**
 Use this device in at most **one headline per page**.
 

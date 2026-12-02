@@ -1,0 +1,95 @@
+/*
+ * Motion system (DESIGN_SYSTEM §6).
+ *
+ * Rules: animate only transform / opacity / stroke-dashoffset / clip-path;
+ * max one choreographed animation in view; never loop; content is readable
+ * without JS and under prefers-reduced-motion (final state, no movement).
+ */
+
+/* ── Duration utilities: `duration-quick`, `duration-base`, … ─────────── */
+@utility duration-instant {
+  transition-duration: var(--duration-instant);
+}
+@utility duration-quick {
+  transition-duration: var(--duration-quick);
+}
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+@utility duration-resolve {
+  transition-duration: var(--duration-resolve);
+}
+
+/* ── Transition presets ────────────────────────────────────────────────── */
+/* Feedback: hover/focus color changes. */
+@utility transition-feedback {
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color, opacity;
+  transition-duration: var(--duration-quick);
+  transition-timing-function: var(--ease-resolve);
+}
+/* State: movement and visibility changes (disclosures, Node Lock). */
+@utility transition-state {
+  transition-property: transform, opacity;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-resolve);
+}
+
+/* ── Signature keyframes ──────────────────────────────────────────────── */
+/* Fidelity Reveal — a heading "sharpens" into place. */
+@keyframes fidelity-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Vector Resolve — the signature line draws from idea to value. */
+@keyframes vector-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Value Node arrives once the Vector completes. */
+@keyframes node-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/*
+ * Scroll-linked reveal (zero JS). Applies only where scroll-driven animations
+ * are supported AND the user has no reduced-motion preference; everywhere
+ * else the content is simply visible.
+ */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fidelity-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+/* ── Reduced motion: final state, near-instant feedback only ──────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

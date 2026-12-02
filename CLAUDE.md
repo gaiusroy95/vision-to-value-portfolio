@@ -17,7 +17,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 1 (scaffold & architecture) complete. Next: Phase 2 (component system + Phase 1 carry-overs).** Update this line when a phase completes.
+Current phase: **Phase 2 in progress: design system delivered (tokens, motion, components, `/dev/design-system`). Remaining: test tooling + CI (see roadmap). Next: Phase 3 (core pages).** Update this line when a phase completes.
 
 **Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
@@ -40,6 +40,8 @@ Current phase: **Phase 1 (scaffold & architecture) complete. Next: Phase 2 (comp
 - Source layout: see `SITE_ARCHITECTURE.md §4.1`. Import via `@/*` → `src/*`.
 - Single sources of truth: brand → `src/config/site.ts`; routes & nav → `src/config/navigation.ts` (set `ready: true` only when a page ships); personal facts, links, availability → `src/content/profile.ts`; projects → `src/content/projects.ts`; Lab → `src/content/lab.ts`; env → `src/config/env.ts` / `env.server.ts` (add new vars to `.env.example` too).
 - Copy lives in `src/content/`, not inside components.
+- Build UI only from `@/components/ui` and `@/components/layout` primitives and the state variants in `globals.css` (`is-hover`, `is-active`, `is-disabled`). Every new or changed component must be added to the dev-only preview `/dev/design-system` with all its states.
+- Motion: use `transition-feedback` / `transition-state`, the `animate-*` signature tokens, `<Reveal>`, and `useReducedMotion()` for any JS motion. Nothing may animate under reduced motion.
 - Secrets only in `env.server.ts` (guarded by `server-only`); never read `process.env` directly in components.
 - Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`, `chore:`…). Small PRs.
 - Before finishing a task, run `npm run verify` (format check, lint, typecheck, build), the Definition of Done checklist (`QUALITY_STANDARDS.md §1`) and the Design Fidelity Review (§6) for UI changes.
@@ -49,5 +51,5 @@ Current phase: **Phase 1 (scaffold & architecture) complete. Next: Phase 2 (comp
 - **Fidelity Scale:** F0 Vision (○) → F1 Structure (⊕) → F2 Build (□) → F3 Value (■).
 - **Vector:** signature line, loose stroke resolving into an orthogonal path ending at the Value Node. One animated Vector per page, max.
 - **Value Node:** the solid lime square. Scarce by design.
-- **Transformation headline:** serif italic (idea) + grotesk (outcome). Max once per page.
+- **Transformation headline:** `<Idea>` (Space Grotesk Light, muted) + `<Outcome>` (Medium, full ivory). Max once per page.
 - **Paper surface:** inverse ivory surface for long-form reading.

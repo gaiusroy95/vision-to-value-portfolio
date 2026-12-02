@@ -13,20 +13,23 @@
 - [x] Stack confirmed in `docs/decisions/0001-stack.md`: Next.js 16 App Router, TS strict, **Tailwind CSS v4**, **npm**.
 - [x] ESLint + Prettier (Tailwind class sorting), TypeScript strict, `.editorconfig`, scripts: `lint`, `format`, `typecheck`, `check`, `verify`.
 - [x] `src/styles/tokens.css` implementing every token from `DESIGN_SYSTEM.md` as Tailwind `@theme` (defaults cleared).
-- [x] Self-hosted fonts via `next/font` (Newsreader, Schibsted Grotesk, IBM Plex Mono).
+- [x] Self-hosted fonts via `next/font` (superseded in Phase 2 by ADR 0002).
 - [x] Zod-validated env (`src/config/env.ts`, `env.server.ts`), `.env.example`.
 - [x] Centralized config/content: `src/config/{site,navigation}.ts`, `src/content/{profile,capabilities,projects,lab}.ts` with draft/verified fields.
 - [x] Root metadata, robots (noindex until `NEXT_PUBLIC_ALLOW_INDEXING=true`), sitemap, icon, `error`, `global-error`, `not-found`.
 - [x] Temporary homepage (dev-only draft report).
 - **Carried into Phase 2:** contrast test suite (Vitest), Husky + lint-staged, Conventional Commit linting, GitHub Actions CI, Vercel previews, `/dev/tokens` page, Lighthouse baseline.
 
-## Phase 2 — Signature Elements & Component System
-- First: the Phase 1 carry-overs above (test runner, CI, hooks, contrast tests).
-- `StageGlyph`, `StageLabel`, `ValueNode`, `Vector` (hero, divider, rail) with reduced-motion handling.
-- Typography primitives incl. `Display` transformation split.
-- Layout primitives implementing the five named composition patterns.
-- Navigation (header, mobile nav, skip link, footer), Button, Link, Tag, Form fields, StatusMessage, DraftMarker.
-- Dev-only component gallery route (`/dev/components`) excluded from production.
+## Phase 2 — Design System & Components 🟡 *(design system delivered as "Phase 03")*
+- [x] Palette & typography revision (ADR 0002): Space Grotesk / Inter / JetBrains Mono, self-hosted via `@fontsource-variable`.
+- [x] Semantic tokens, fluid type, spacing, containers, grid, borders/radius, focus, Paper surface (`tokens.css`).
+- [x] Motion system: duration/easing tokens, transition presets, signature keyframes, CSS scroll reveal, reduced-motion handling, `useReducedMotion`.
+- [x] Interaction-state variants (`is-hover`, `is-active`, `is-disabled`, `data-force`).
+- [x] Components: Button/ButtonLink, TextLink, Heading/Text/Label/Idea/Outcome, SectionHeading, Tag/TagList, Divider, StatusIndicator/LabStatus, StageGlyph/StageLabel, ValueNode, Vector, Reveal, Container, Grid/Col, Section.
+- [x] Dev-only preview at `/dev/design-system` (404 in production).
+- [x] Responsive check at 360/390/768/1280/1440 (Playwright + local Chrome): no overflow, no console errors; skip link first Tab stop.
+- [ ] **Remaining:** Vitest + Testing Library + axe tests for every component, contrast assertions in CI, Playwright e2e suite in `tests/`, Husky + lint-staged, commit linting, GitHub Actions CI, Vercel previews, Lighthouse baseline.
+- [ ] Navigation chrome (SiteHeader, MobileNav, SiteFooter) moves to Phase 3 with the real pages.
 - **Exit:** every component has unit + axe tests; keyboard-tested; renders correctly at 320/768/1024/1440px.
 
 ## Phase 3 — Core Pages & Content Layer

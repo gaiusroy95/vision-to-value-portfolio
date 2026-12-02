@@ -1,298 +1,313 @@
 # Design System — "Resolution"
 
-> The single source of truth for visual and interaction design. Tokens defined here are implemented in `src/styles/tokens.css` as Tailwind v4 `@theme` tokens + CSS custom properties (see `docs/decisions/0001-stack.md`) and are never bypassed with hard-coded or arbitrary values.
+> The single source of truth for visual and interaction design, **as implemented** in Phase 2 (ADR 0001, ADR 0002).
+> Tokens: [src/styles/tokens.css](../src/styles/tokens.css) · Motion: [src/styles/motion.css](../src/styles/motion.css) · Variants: [src/styles/globals.css](../src/styles/globals.css) · Fonts: [src/styles/fonts.ts](../src/styles/fonts.ts)
+> Live preview (development only): **`/dev/design-system`**
+>
+> Change this document first, then the code. Never bypass tokens with raw or arbitrary values.
 
 ---
 
 ## 1. Principles
 
 1. **Resolve, don't decorate.** Every visual move expresses increasing fidelity: from loose to exact, from idea to value.
-2. **Hierarchy through type and space**, not boxes, borders, or color blocks.
-3. **Asymmetry with a grid underneath.** Compositions feel editorial but snap to a strict 12-column system.
-4. **Accent scarcity.** Lime and electric blue together occupy **< 5% of any viewport's surface**.
-5. **Motion explains.** Motion communicates state change or progression. If it explains nothing, remove it.
-6. **Accessible by construction.** Contrast, focus and reduced motion are designed in from the start, not patched later.
+2. **Hierarchy through type and space**, not boxes, shadows, or color blocks.
+3. **Asymmetry with a grid underneath.** Compositions feel editorial but snap to the 4 / 8 / 12-column system.
+4. **Accent scarcity.** Lime and blue together occupy **< 5% of any viewport**. Lime means *value*; blue means *signal*.
+5. **Motion explains.** If it explains nothing, remove it.
+6. **Accessible by construction.** Contrast, focus and reduced motion are designed in from the start.
+7. **Originality through system, not typeface.** Inter and Space Grotesk are common, so the identity comes from the Fidelity Scale, the Vector, the Value Node, square geometry, mono metadata and disciplined composition.
+
+### 1.1 Enforcement
+
+Tailwind's default theme is **cleared** in `tokens.css` (`--color-*`, `--text-*`, `--font-*`, `--radius-*`, `--shadow-*`, `--blur-*`, `--ease-*`, `--animate-*`, `--breakpoint-*`, `--container-*: initial`). Only system tokens generate utilities, so `bg-purple-500`, `bg-white`, `text-6xl`, `rounded-3xl`, `shadow-lg` and `backdrop-blur` **do not exist**. Arbitrary values (`[…]`) for color, type, radius and duration are prohibited. Reference a token with `(--token)` syntax instead.
 
 ---
 
 ## 2. Color
 
-### 2.1 Palette tokens
+### 2.1 Palette (raw tokens → `bg-*`, `text-*`, `border-*` utilities)
 
-| Token | Hex | Role |
-|---|---|---|
-| `--c-obsidian` | `#0B0C0E` | Page background (default) |
-| `--c-graphite-900` | `#121417` | Raised surface (cards, nav on scroll) |
-| `--c-graphite-800` | `#1A1D21` | Secondary surface, code blocks |
-| `--c-graphite-700` | `#252930` | Hairline borders, dividers |
-| `--c-graphite-600` | `#363B44` | Strong borders, disabled fills |
-| `--c-graphite-500` | `#5B616B` | Decorative strokes only (not text) |
-| `--c-ivory-100` | `#F2EDE3` | Primary text, primary foreground |
-| `--c-ivory-200` | `#E2DCCF` | Headline secondary tone |
-| `--c-ivory-400` | `#B5AFA3` | Secondary text |
-| `--c-ivory-600` | `#8E897F` | Tertiary text, metadata (min. size 14px) |
-| `--c-lime-400` | `#C8F23C` | **Value**: Value Node, primary CTA fill, active indicators |
-| `--c-lime-600` | `#9DC21F` | Lime hover/pressed |
-| `--c-blue-400` | `#4D8DFF` | **Signal**: links, focus, interactive structure, Build stage |
-| `--c-blue-300` | `#7BAAFF` | Link hover on dark |
-| `--c-blue-700` | `#1F4FCC` | Blue on ivory surfaces |
-| `--c-danger` | `#FF6B5A` | Errors only |
-| `--c-warning` | `#F2B33D` | Draft markers (dev only), warnings |
+Anchors supplied by the owner are marked ●.
 
-### 2.2 Semantic tokens
+| Token | Hex | Role | vs obsidian |
+|---|---|---|---|
+| `obsidian-950` ● | `#101114` | Page background | — |
+| `obsidian-900` | `#17191D` | Raised surface | — |
+| `graphite-800` ● | `#202329` | Secondary surface | — |
+| `graphite-700` | `#2A2E35` | Hairline borders | decorative |
+| `graphite-600` | `#3B4049` | Strong borders | decorative |
+| `graphite-500` | `#6F747E` | Control borders | 4.0:1 (≥ 3.36 on all dark surfaces) |
+| `ivory-100` ● | `#F4F3ED` | Primary text | 17.0:1 |
+| `ivory-200` | `#E9E7DF` | Paper raised surface | — |
+| `ivory-300` | `#C8C6BD` | Secondary text | 11.0:1 |
+| `ivory-500` | `#9A988F` | Tertiary text, metadata | 6.5:1 |
+| `ink-700` | `#5C5A53` | Muted text on paper | 6.2:1 on ivory |
+| `lime-300` | `#CDF98F` | Value hover | 15.8:1 |
+| `lime-400` ● | `#B9F66E` | **Value** | 14.8:1 |
+| `lime-600` | `#9BD45A` | Value pressed | 10.8:1 |
+| `blue-300` | `#9DB4FF` | Signal hover | 9.4:1 |
+| `blue-400` ● | `#7698FF` | **Signal** | 6.9:1 |
+| `blue-700` | `#2E4FBF` | Signal on paper | 6.3:1 on ivory |
+| `coral-400` | `#FF8473` | Danger | 7.9:1 |
+| `amber-400` | `#F2C14E` | Warning, drafts | 11.3:1 |
 
-```css
---bg:            var(--c-obsidian);
---surface-1:     var(--c-graphite-900);
---surface-2:     var(--c-graphite-800);
---border:        var(--c-graphite-700);
---border-strong: var(--c-graphite-600);
---fg:            var(--c-ivory-100);
---fg-muted:      var(--c-ivory-400);
---fg-subtle:     var(--c-ivory-600);
---accent-value:  var(--c-lime-400);
---accent-signal: var(--c-blue-400);
---focus-ring:    var(--c-blue-400);
---on-value:      var(--c-obsidian);   /* text on lime */
-```
+### 2.2 Semantic tokens (use these in components)
 
-### 2.3 Inverse "Paper" surface
+| Utility | CSS var | Dark (default) | Paper |
+|---|---|---|---|
+| `bg-bg` | `--bg` | obsidian-950 | ivory-100 |
+| `bg-surface-1` | `--surface-1` | obsidian-900 | ivory-200 |
+| `bg-surface-2` | `--surface-2` | graphite-800 | ivory-200 |
+| `border-border` | `--border` | graphite-700 | `#D9D6CC` |
+| `border-border-strong` | `--border-strong` | graphite-600 | `#B9B5A9` |
+| `border-border-control` | `--border-control` | graphite-500 | `#8A877F` (3.2:1) |
+| `text-fg` | `--fg` | ivory-100 | obsidian-950 |
+| `text-fg-muted` | `--fg-muted` | ivory-300 | ink-700 |
+| `text-fg-subtle` | `--fg-subtle` | ivory-500 | ink-700 |
+| `bg-accent-value` (+`-hover`, `-pressed`) | `--accent-value` | lime-400 | obsidian-950 |
+| `text-on-value` | `--on-value` | obsidian-950 | ivory-100 |
+| `text-accent-signal` (+`-hover`) | `--accent-signal` | blue-400 | blue-700 |
+| `*-status-live / info / warning / danger / neutral` | `--status-*` | lime / blue / amber / coral / ivory-500 | `#33680E` / blue-700 / `#8A5A00` / `#B3261E` / ink-700 |
+| `outline-focus` | `--focus-ring` | blue-400 | blue-700 |
 
-Long-form reading zones (case-study body, Notes articles) may use an **inverse ivory surface**: the idea "printed" into value. It is also the basis of the optional light theme.
+### 2.3 Paper surface
 
-```css
-[data-surface="paper"] {
-  --bg: var(--c-ivory-100);
-  --fg: var(--c-obsidian);
-  --fg-muted: #4A4741;
-  --accent-signal: var(--c-blue-700);
-  --accent-value: var(--c-obsidian); /* lime is never used on ivory */
-}
-```
+`data-surface="paper"` (or `<Section surface="paper">`) re-maps every semantic token to the inverse ivory surface for long-form reading. **Lime is never used on ivory (1.15:1)**: value accents become obsidian there.
 
-### 2.4 Contrast requirements (WCAG 2.2 AA minimum)
+### 2.4 Contrast rules
 
-| Pair | Approx. ratio | Allowed use |
-|---|---|---|
-| ivory-100 on obsidian | 16.8:1 | All text |
-| ivory-400 on obsidian | 9.0:1 | All text |
-| ivory-600 on obsidian | 5.6:1 | Text ≥ 14px |
-| blue-400 on obsidian | 6.1:1 | Links, labels |
-| obsidian on lime-400 | 15.1:1 | CTA labels |
-| lime-400 on obsidian | 15.1:1 | Short labels, glyphs |
-| blue-700 on ivory-100 | 5.9:1 | Links on Paper surface |
-| #4A4741 on ivory-100 | 7.9:1 | Muted text on Paper surface |
-| lime on ivory | 1.1:1 ✗ | **Forbidden** |
-| graphite-500 on obsidian | 3.1:1 | Decorative strokes only, **never text** |
-
-Ratios computed with the WCAG 2.x relative-luminance formula (Phase 0). They must be locked in as automated assertions in `src/styles/tokens.test.ts` in Phase 1.
+- Body text ≥ 7:1 (AAA). Achieved by `fg` and `fg-muted` on every dark surface.
+- `fg-subtle` ≥ 4.5:1 on every surface. Use it for metadata only, never for long text.
+- Control borders and focus rings ≥ 3:1 (WCAG 1.4.11).
+- `graphite-700/600` are decorative separators only.
+- `prefers-contrast: more` raises muted/subtle text and borders automatically.
+- The preview page computes and grades every swatch's contrast live from CSS.
 
 ### 2.5 Forbidden
 
-- Purple or multi-stop gradients; neon glows; glassmorphism/backdrop blur (exception: none).
-- Lime and blue adjacent to each other as large fills.
-- Pure black `#000` or pure white `#FFF`.
+Purple or multi-stop gradients; glows and shadows; glassmorphism; pure `#000`/`#FFF`; lime and blue as adjacent large fills; lime on ivory.
 
 ---
 
 ## 3. Typography
 
-### 3.1 Typefaces (all open-licensed, self-hosted)
+### 3.1 Families (self-hosted variable fonts, OFL-1.1)
 
-| Role | Family | Why |
+| Utility | Family | Role |
 |---|---|---|
-| Display / editorial (the *idea*) | **Newsreader** (Production Type, OFL; optical sizes) | Refined editorial serif with a strong italic, so the "vision" voice feels human |
-| Interface / body (the *delivered*) | **Schibsted Grotesk** (OFL) | Born from news-publishing; precise without being generic |
-| Technical / metadata | **IBM Plex Mono** (OFL) | Labels, stage codes, specs, code |
+| `font-display` | **Space Grotesk** (300–700) | Display and headings (h1–h4 by default) |
+| `font-sans` | **Inter** (100–900, `cv11` `ss01`) | Body copy and UI |
+| `font-mono` | **JetBrains Mono** (100–800) | Labels, stage codes, specs, code |
 
-- Self-host with `font-display: swap`, subset to Latin + Latin Extended. Preload only the two most critical files (display regular, sans regular).
-- **Inter, Roboto, Poppins and Space Grotesk are not to be used.**
+Loaded via `next/font/local` from `@fontsource-variable/*`. Latin subset. No other families; Roboto and Poppins are explicitly disallowed.
 
-### 3.2 Type scale (fluid, `clamp()` between 360px and 1440px viewports)
+### 3.2 Fluid scale (`text-*`; min @360px → max @1440px, rem-based)
 
-| Token | Min → Max | Family | Weight | Line height | Tracking | Use |
-|---|---|---|---|---|---|---|
-| `--t-display-xl` | 48 → 128px | Newsreader | 300 / 300 italic | 0.95 | -0.03em | Home hero only |
-| `--t-display-l` | 40 → 88px | Newsreader | 300 | 1.0 | -0.025em | Page titles |
-| `--t-display-m` | 32 → 56px | Newsreader | 400 | 1.05 | -0.02em | Section headlines |
-| `--t-heading-l` | 24 → 32px | Schibsted Grotesk | 500 | 1.2 | -0.01em | Component titles |
-| `--t-heading-m` | 20 → 24px | Schibsted Grotesk | 500 | 1.3 | -0.005em | Sub-sections |
-| `--t-body-l` | 18 → 21px | Schibsted Grotesk | 400 | 1.55 | 0 | Lead paragraphs |
-| `--t-body` | 16 → 18px | Schibsted Grotesk | 400 | 1.6 | 0 | Body copy |
-| `--t-body-s` | 14 → 15px | Schibsted Grotesk | 400 | 1.5 | 0 | Captions |
-| `--t-label` | 12 → 13px | IBM Plex Mono | 500 | 1.4 | 0.06em, UPPERCASE | Stage codes, metadata |
-| `--t-code` | 14 → 15px | IBM Plex Mono | 400 | 1.6 | 0 | Code |
+| Utility | Size | Line height | Tracking | Family / weight | Use |
+|---|---|---|---|---|---|
+| `text-display-xl` | 48 → 128px | 0.92 | −0.045em | Space Grotesk 500 | Home hero only |
+| `text-display-l` | 40 → 88px | 0.98 | −0.04em | Space Grotesk 500 | Page titles |
+| `text-display-m` | 32 → 56px | 1.04 | −0.03em | Space Grotesk 500 | Section headlines |
+| `text-heading-l` | 24 → 32px | 1.15 | −0.02em | Space Grotesk 500 | Component titles |
+| `text-heading-m` | 20 → 24px | 1.25 | −0.015em | Space Grotesk 500 | Sub-sections |
+| `text-body-l` | 18 → 21px | 1.55 | −0.005em | Inter 400 | Lead paragraphs |
+| `text-body` | 16 → 18px | 1.6 | 0 | Inter 400 | Body copy (default) |
+| `text-body-s` | 14 → 15px | 1.5 | 0 | Inter 400 | Captions, UI |
+| `text-label` | 12 → 13px | 1.4 | +0.08em, UPPERCASE | JetBrains Mono 500 | Metadata |
+| `text-code` | 14 → 15px | 1.6 | 0 | JetBrains Mono 400 | Code |
 
-### 3.3 Rules
+Line height and tracking are bundled into each `text-*` utility. Don't add `leading-*` or `tracking-*` on top.
 
-- Measure: body text 60–72 characters (`max-inline-size: 68ch`).
-- **Transformation device:** a headline may set the "idea" fragment in Newsreader italic and the "outcome" fragment in Schibsted Grotesk 500. Max one per page.
-- Never use more than **three type sizes** in a single component.
-- Never set body copy in the serif, or headlines in mono.
-- Numbers in data/spec tables: `font-variant-numeric: tabular-nums`.
-- Respect user font-size settings: all sizes in `rem`.
+### 3.3 The transformation headline
+
+```tsx
+<Heading as="h1" size="display-l">
+  <Idea>A rough idea</Idea> <Outcome>becomes a running product.</Outcome>
+</Heading>
+```
+
+`Idea` is Space Grotesk Light in `fg-muted` (still loose). `Outcome` is Medium in `fg` (resolved). **Max once per page.**
+
+### 3.4 Rules
+
+- Body measure 60–72 characters: `max-w-(--container-measure)` or `<Text measure>`.
+- Max three type sizes per component. Body copy is never set in Space Grotesk, and headlines never in mono.
+- Headings use `text-wrap: balance`; paragraphs use `pretty`.
+- Tabular data uses `tabular-nums`.
 
 ---
 
 ## 4. Space, Grid & Layout
 
-### 4.1 Spacing scale (4px base)
+### 4.1 Spacing (4px base; Tailwind step × 4px)
 
-| Token | Value | | Token | Value |
-|---|---|---|---|---|
-| `--s-1` | 4px | | `--s-8` | 48px |
-| `--s-2` | 8px | | `--s-9` | 64px |
-| `--s-3` | 12px | | `--s-10` | 96px |
-| `--s-4` | 16px | | `--s-11` | 128px |
-| `--s-5` | 20px | | `--s-12` | 192px |
-| `--s-6` | 24px | | `--s-section` | clamp(96px, 14vw, 224px) |
-| `--s-7` | 32px | | | |
+Allowed steps: **1 2 3 4 5 6 8 10 12 16 24 32 48** (= 4 8 12 16 20 24 32 40 48 64 96 128 192px). Arbitrary or off-scale spacing is not used.
 
-### 4.2 Grid
-
-| Viewport | Tailwind prefix | Columns | Gutter | Outer margin |
-|---|---|---|---|---|
-| < 640px | *(base)* | 4 | 16px | 20px |
-| 640–1023px | `sm:` | 8 | 20px | 32px |
-| 1024–1439px | `md:` | 12 | 24px | 48px |
-| ≥ 1440px | `lg:` | 12 | 24px | auto (max content width 1440px) |
-
-### 4.3 Asymmetric composition patterns
-
-Reuse these named layouts instead of inventing new ones per page:
-
-| Pattern | Columns (lg) | Description |
+| Rhythm token | Value | Use |
 |---|---|---|
-| `rail-content` | 1–3 rail / 5–11 content | Default editorial: metadata/stage rail left, content right with one column of air |
-| `offset-hero` | 1–9 title / 10–12 aside | Oversized headline breaking left, small annotation right |
-| `split-uneven` | 1–5 / 7–12 | Two-part comparisons (problem vs. solution) |
-| `full-bleed` | 1–12 + margins | Media, the Vector, lab instruments |
-| `marginalia` | 4–10 text / 11–12 notes | Long-form with side notes (collapse inline on `sm`/`md`) |
+| `py-section` | 96 → 224px | Between major page sections |
+| `py-section-s` | 64 → 128px | Compact sections |
+| `px-gutter` | 20 → 48px | Page side margin (built into `Container`) |
 
-**Anti-pattern:** card grids of equal tiles (bento). Lists of work use **editorial index rows** (see Components).
+### 4.2 Breakpoints & grid
 
-### 4.4 Negative space
+| Viewport | Prefix | Columns | Gutter |
+|---|---|---|---|
+| < 640px (phone) | *(base)* | 4 | 16px (`gap-x-4`) |
+| 640–1023px (tablet) | `sm:` | 8 | 20px (`gap-x-5`) |
+| 1024–1439px (desktop) | `md:` | 12 | 24px (`gap-x-6`) |
+| ≥ 1440px (wide) | `lg:` | 12 | 24px, max width 1440px |
 
-- Minimum vertical gap between major sections: `--s-section`.
-- At least **35% of each viewport** on desktop should be empty space.
+### 4.3 Containers (`max-w-(--container-*)` / `<Container size>`)
+
+| Size | Max width | Use |
+|---|---|---|
+| `measure` | 68ch | Running text |
+| `narrow` | 48rem | Forms, focused content |
+| `wide` | 76rem | Long-form with marginalia |
+| `page` | 90rem | Default page frame |
+
+### 4.4 Composition patterns → `<Col area>`
+
+| Pattern | Areas (desktop columns) | Below `md` |
+|---|---|---|
+| `rail-content` | `rail` (1–3) + `content` (5–11) | stacked |
+| `offset-hero` | `title` (1–9) + `aside` (10–12) | stacked |
+| `split-uneven` | `split-start` (1–5) + `split-end` (7–12) | paired on tablet, stacked on phone |
+| `marginalia` | `text` (4–10) + `notes` (11–12) | stacked |
+| `full-bleed` | `full` | full |
+| (heading-aligned) | `main` (4–12), aligned with `SectionHeading` titles | full |
+
+**Anti-pattern:** grids of equal tiles (bento). Lists of work use editorial index rows.
 
 ---
 
-## 5. Iconography & Graphic Elements
+## 5. Borders, Radius, Surfaces & Graphic Elements
 
-- **Stage glyphs** (○ ⊕ □ ■): drawn as inline SVG, 1.5px stroke, 16/24px sizes.
-- UI icons: a single consistent stroke set (Lucide, 1.5px stroke) used minimally. Never decorative.
-- **No** stock illustrations, 3D blobs, isometric devices, or generic "developer at laptop" imagery.
-- Imagery: real product screenshots in neutral device-less frames (1px graphite border, 4px radius), or diagrams drawn in the system's line language.
-- Radius scale: `--r-0: 0`, `--r-1: 2px`, `--r-2: 4px`, `--r-pill: 999px` (tags only). The system is predominantly **square**, echoing the Value Node.
+- **Border widths:** hairline `border` (1px) by default; `border-2` / `h-0.5` for strong separators.
+- **Radius:** `rounded-0` (default, square), `rounded-1` 2px, `rounded-2` 4px (media frames), `rounded-pill` (tags only).
+- **Depth:** surface tone (`bg` → `surface-1` → `surface-2`) plus hairlines. No shadows exist.
+- **Shapes:** the square is the brand shape. Status marks, the Value Node and button marks are squares; circles appear only in the F0/F1 stage glyphs.
+- **Imagery:** real screenshots and diagrams in 1px-bordered frames. No stock imagery, 3D blobs or generic developer illustrations.
 
 ---
 
 ## 6. Motion
 
-### 6.1 Tokens
+### 6.1 Tokens & utilities
 
-| Token | Value | Use |
+| Duration | Value | Utility | Easing | Curve | Utility |
+|---|---|---|---|---|---|
+| instant | 100ms | `duration-instant` | resolve (default) | `cubic-bezier(0.2,0,0,1)` | `ease-resolve` |
+| quick | 180ms | `duration-quick` | out (entrances) | `cubic-bezier(0.16,1,0.3,1)` | `ease-out` |
+| base | 320ms | `duration-base` | in-out (moves) | `cubic-bezier(0.65,0,0.35,1)` | `ease-in-out` |
+| slow | 560ms | `duration-slow` | | | |
+| resolve | 900ms | `duration-resolve` | | | |
+
+Transition presets:
+- `transition-feedback`: color, background, border, outline and decoration. Quick, resolve easing. Use for all hover/focus feedback.
+- `transition-state`: transform and opacity. Base, resolve easing. Use for disclosures and Node Lock.
+- Bare `transition` defaults to 180ms with `ease-resolve`.
+
+JS-driven motion (only when CSS can't): `duration` / `easing` from `@/lib/motion`, gated by `useReducedMotion()` from `@/components/motion/useReducedMotion`.
+
+### 6.2 Signature motions (the only choreographed animations)
+
+| Motion | Implementation | Use |
 |---|---|---|
-| `--m-instant` | 100ms | Color/opacity feedback |
-| `--m-quick` | 180ms | Hover, focus, toggles |
-| `--m-base` | 320ms | Component state changes, disclosures |
-| `--m-slow` | 560ms | Section entrance |
-| `--m-resolve` | 900ms | The Vector draw, stage transitions |
-| `--ease-resolve` | `cubic-bezier(0.2, 0, 0, 1)` | Default: settles precisely |
-| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrances |
-| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Movement between states |
-
-### 6.2 Signature motions (the only choreographed animations allowed)
-
-1. **Vector Resolve.** The hero line draws from its loose origin to the Value Node (stroke-dashoffset, once, ≤ 1.6s total). On case-study pages, the vertical stage rail fills as the reader progresses (scroll-linked, `animation-timeline: view()` with JS fallback).
-2. **Fidelity Reveal.** Section headings enter by sharpening: opacity 0 → 1 and `letter-spacing` 0.02em → final, 560ms. No blur filters, no large translations (max 12px).
-3. **Node Lock.** On primary CTA hover, the Value Node square slides 4px and fills. This is a micro-confirmation.
+| **Vector Resolve** | `<Vector motion="draw" />`: `animate-vector-draw` → `animate-vector-resolve` → `animate-node-arrive`, ≤ 1.6s total | Hero only, once per page |
+| **Fidelity Reveal** | `<Reveal>` / `reveal` utility. Scroll-driven (`animation-timeline: view()`), zero JS | Section headings only |
+| **Node Lock** | Button mark shifts 4px on hover (`group-is-hover/button:translate-x-1`) | Buttons |
 
 ### 6.3 Rules
 
-- No scroll-jacking, no smooth-scroll libraries overriding native scroll, no parallax beyond 8% offset, no cursor followers, no looping ambient animation.
-- Max **one** choreographed animation in view at a time.
 - Animate only `transform`, `opacity`, `stroke-dashoffset`, `clip-path`.
-- `prefers-reduced-motion: reduce`: all choreographed motion replaced by final state; transitions ≤ 100ms opacity only.
-- No content may be hidden until an animation completes (content must be readable without JS).
+- No scroll-jacking, parallax > 8%, cursor followers, looping or ambient animation.
+- Max one choreographed animation in view.
+- Content is never hidden waiting for JS. `reveal` only runs where supported and where motion is allowed.
+- **Reduced motion:** a global rule in `motion.css` collapses all animation and transitions to their final state. `motion-safe:` gates signature animations, and `useReducedMotion()` gates JS.
 
 ---
 
 ## 7. Components
 
-Each component lives in `src/components/{ui|layout|sections|motion}/` with: implementation (Tailwind token utilities; a co-located CSS file only where utilities hurt readability), gallery entry, unit tests, and an a11y test.
+All components live in `src/components/` and are exported from `@/components/ui` and `@/components/layout`. They accept `className` for layout adjustments only (margins, grid placement), not for restyling.
 
-### 7.1 Foundations
-| Component | Notes |
-|---|---|
-| `StageGlyph` | Props: `stage: 'F0'|'F1'|'F2'|'F3'`, `size`. `aria-hidden` unless labelled. |
-| `StageLabel` | Glyph + mono label (`F2 · BUILD`). |
-| `Vector` | SVG signature line. Variants: `hero`, `divider`, `rail` (vertical). Respects reduced motion. |
-| `ValueNode` | Lime square; the only lime fill in the system besides the primary button. |
-| `Text`, `Heading`, `Display` | Typographic primitives bound to scale tokens; `Display` supports the transformation split. |
-| `Container`, `Grid`, `Layout` | Implement named composition patterns (§4.3). |
+### 7.1 Interaction-state variants
 
-### 7.2 Navigation
-| Component | Notes |
-|---|---|
-| `SiteHeader` | Wordmark left; nav right; transparent → `surface-1` on scroll; active item marked by a 6px Value Node. |
-| `MobileNav` | Full-screen sheet; focus-trapped; ESC closes; nav items in `display-m`. |
-| `SkipLink` | First focusable element, visible on focus. |
-| `SiteFooter` | Contact CTA line, secondary nav, colophon link, build info (commit, date). |
-| `Breadcrumbs` | Case studies and Lab only. |
+Defined in `globals.css`. Each matches the real pseudo-class **or** a `data-force` attribute, so the preview can render states statically:
 
-### 7.3 Content
-| Component | Notes |
+| Variant | Matches |
 |---|---|
-| `WorkIndexRow` | Editorial list row: index number (mono), title (display-m), sector + stage tags, year. Hover reveals a single preview image to the side (desktop only). Replaces card grids. |
-| `CaseStudyHeader` | Title, one-sentence outcome, metadata rail (role, timeline, stack, links). |
-| `StageSection` | Case-study section bound to a Fidelity stage; registers with the stage rail. |
-| `SpecTable` | Two-column definition table for technical facts. Tabular numerals. |
-| `OutcomeStatement` | The outcome with a Value Node; requires `source` prop for any metric. |
-| `EngineeringNote` | Collapsible (`<details>`) deep-dive for technical readers. |
-| `Figure` | Image/diagram with mandatory caption + alt text. |
-| `CodeBlock` | Syntax-highlighted at build time (Shiki), copy button, language label. |
-| `Callout` | Neutral info only; no emoji. |
-| `Tag` | Mono uppercase, pill, outline only. |
-| `CapabilityCluster` | Heading + plain-language description + list of capabilities + link to proof. Not cards. |
-| `ProcessStep` | Stage glyph + name + what you get + typical artifacts. |
+| `is-hover:` | `:hover` on hover-capable devices, excluding disabled · `[data-force~="hover"]` |
+| `is-active:` | `:active`, excluding disabled · `[data-force~="active"]` |
+| `is-disabled:` | `:disabled` · `[aria-disabled="true"]` |
+| `group-is-hover/name:` | the same, from a named group parent |
 
-### 7.4 Interactive
-| Component | Notes |
-|---|---|
-| `Button` | Variants: `primary` (lime fill, obsidian text, Value Node), `secondary` (ivory outline), `ghost` (text + arrow). Min target 44×44. |
-| `Link` | Blue, underline offset 0.2em; external links get a visually-hidden "(opens in new tab)" only if `target=_blank` (avoid where possible). |
-| `LabFrame` | Container for experiments: title, honest status label (`LIVE AI` / `SIMULATION` / `SAMPLE DATA`), instrument area, "How it works" disclosure, source link. |
-| `Form`, `Field`, `TextArea`, `Select`, `Checkbox` | Visible labels always; errors linked via `aria-describedby`; inline validation on blur, not on keypress. |
-| `StatusMessage` | `role="status"` / `alert`; used by forms and lab streaming output. |
-| `ThemeToggle` | Dark (default) / Paper. Persists to `localStorage` with try/catch. |
+**Focus** is global: every `:focus-visible` element (and `[data-force~="focus"]`) gets a 2px `--focus-ring` outline with a 3px offset. Never remove it without an equivalent replacement.
 
-### 7.5 Development-only
-| Component | Notes |
-|---|---|
-| `DraftMarker` | Amber dashed outline + `DRAFT` label around any content backed by a draft field. Never rendered in production; production build fails if draft content reaches a public route (see `QUALITY_STANDARDS.md`). |
+### 7.2 Usage reference
+
+| Component | Usage | Notes |
+|---|---|---|
+| `Button` | `<Button variant="primary" size="md">Start a project</Button>` | Variants: `primary` (lime + Value Node; one per view), `secondary` (ivory outline that fills on hover), `ghost` (underlined label + arrow). Sizes `md` 44px / `lg` 56px. `plain` hides the mark. |
+| `ButtonLink` | `<ButtonLink href="/contact">Start a project</ButtonLink>` | Navigation with button styling. `disabled` renders a non-link `aria-disabled` span. |
+| `TextLink` | `<TextLink href="/work">See the work</TextLink>` | `variant="signal"` (blue, running text) or `"quiet"` (ivory, nav and metadata). `external` adds ↗ and an SR-only "(external site)". Same-tab by design. |
+| `Heading` | `<Heading as="h2" size="display-m">…</Heading>` | `as` sets semantics; `size` sets hierarchy. |
+| `Idea` / `Outcome` | inside `Heading` | Transformation headline. Max once per page. |
+| `Text` | `<Text size="body-l" tone="muted" measure>…</Text>` | Inter body. Tones: `default`, `muted`, `subtle`. |
+| `Label` | `<Label>F2 · Build</Label>` | Mono uppercase metadata. Tones as `Text`. |
+| `SectionHeading` | `<SectionHeading id="cap-title" index="03" eyebrow="Capabilities" title="What I build." lede="…" />` | `layout="rail"` (metadata in columns 1–3, title from column 4) or `"stack"`. `reveal` adds Fidelity Reveal. Pair with `<section aria-labelledby>`. |
+| `Tag` / `TagList` | `<TagList tags={stack} />` | Outline pill, mono. Tones: `neutral`, `signal`, `value` (sparingly). Never interactive. |
+| `Divider` | `<Divider variant="label" label="F2 · Build" />` | `hairline`, `strong`, `label`, `vector` (static Vector, 1–2 per page max). |
+| `StatusIndicator` | `<StatusIndicator tone="live" label="Available" />` | Square mark + text (never color alone). Tones: `live`, `info`, `warning`, `danger`, `neutral`. `variant="badge"`, `hollow` for planned states. Never animated. |
+| `LabStatus` | `<LabStatus status="SIMULATION" />` | Honest Lab labels: LIVE AI, LIVE → live; SIMULATION → info; SAMPLE DATA → neutral. |
+| `StageGlyph` / `StageLabel` | `<StageLabel stage="F1" />` | F0 ○ · F1 ⊕ · F2 □ · F3 ■. Glyphs are decorative; the label carries the meaning. |
+| `ValueNode` | `<ValueNode size="sm" />` | Lime square. Only for outcomes, the primary CTA, the active nav item and the Vector's end. |
+| `Vector` | `<Vector />` / `<Vector motion="draw" />` | Signature line. Decorative (`aria-hidden`). |
+| `Reveal` | `<Reveal as="div"><Heading/></Reveal>` | CSS-only scroll reveal for headings. |
+| `DraftMarker` | `<DraftMarker>{value}</DraftMarker>` | Dev-only outline for draft content. Renders nothing in production. |
+| `Container` | `<Container size="page">` | Max width + fluid gutter. |
+| `Grid` / `Col` | `<Grid><Col area="rail"/><Col area="content"/></Grid>` | 4/8/12 columns; areas per §4.4. |
+| `Section` | `<Section aria-labelledby="x" surface="paper" spacing="compact">` | Vertical rhythm + container + optional Paper surface. |
+| `SkipLink` | in root layout | First focusable element. Targets `#main-content`. |
+
+### 7.3 Planned components (later phases)
+
+`SiteHeader`, `MobileNav`, `SiteFooter`, `Breadcrumbs` (Phase 3) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.
 
 ---
 
 ## 8. Responsive Behavior
 
-- **Mobile-first CSS**; breakpoints `sm 640`, `md 1024`, `lg 1440` as `min-width` queries. Prefer container queries for components.
-- Asymmetric patterns collapse to a single column with the **rail becoming an inline header strip** (stage label + metadata above content).
-- The hero Vector becomes **vertical** on `< md`, running down the left margin.
-- `WorkIndexRow` hover preview is disabled on touch; the image is shown inline beneath the title instead.
-- Lab instruments must be fully usable at 360px width; complex visualizations offer a text/table alternative.
-- No horizontal page scroll at any width ≥ 320px. Touch targets ≥ 44×44px. Body text never below 16px.
+- Mobile-first, `min-width` breakpoints: `sm` 640 · `md` 1024 · `lg` 1440.
+- Asymmetric patterns collapse to one column below `md`; the rail becomes an inline strip above the content.
+- The Vector scales fluidly (`preserveAspectRatio="xMinYMid meet"`).
+- Hover-only affordances are never required: `is-hover` only applies on `(hover: hover)` devices.
+- No horizontal scroll at ≥ 320px. Touch targets ≥ 44px. Body text ≥ 16px.
+- **Verified in Phase 2** at 360, 390, 768, 1280 and 1440px (Chrome via Playwright): no overflow, no console errors.
 
 ---
 
 ## 9. Accessibility Specification
 
-- Target **WCAG 2.2 AA** throughout; AAA contrast for body text where palette allows (achieved).
-- Semantic landmarks on every page: `header`, `nav`, `main`, `footer`; one `h1` per page; no skipped heading levels.
-- **Focus:** 2px solid `--focus-ring` with 3px offset, always visible on `:focus-visible`; on blue/lime elements use an ivory ring. Never `outline: none` without a replacement.
-- All Vector/glyph SVGs are decorative (`aria-hidden="true"`) unless they convey stage meaning, in which case the text label is present.
-- Full keyboard operability including lab experiments; logical tab order; no keyboard traps except intentional modals with ESC.
-- Streaming AI output announced politely (`aria-live="polite"`, chunked by sentence, not by token).
-- Respect `prefers-reduced-motion`, `prefers-contrast: more` (raise `--fg-muted` to ivory-200 and borders to graphite-500→600), and `forced-colors`.
-- Language attribute set; link text meaningful out of context; no "click here".
+- WCAG 2.2 AA mandatory; AAA contrast for body text (achieved).
+- Landmarks on every page; one `h1`; no skipped heading levels; `SectionHeading` + `aria-labelledby`.
+- Focus: §7.1. Forced-colors mode maps the ring to `Highlight`.
+- Decorative SVGs are `aria-hidden`. Status is always text plus a mark.
+- Full keyboard operability; the skip link is the first Tab stop (verified).
+- Live regions are polite and chunked. `ReducedMotionStatus` uses `role="status"`.
+- `prefers-reduced-motion`, `prefers-contrast: more` and `forced-colors` are all handled in CSS.
+
+---
+
+## 10. Design-System Preview
+
+`/dev/design-system` ([page](../src/app/dev/design-system/page.tsx), helpers in [src/features/design-system-preview/](../src/features/design-system-preview/)):
+
+- Renders every token, component and interaction state with production components.
+- Swatches read **computed** CSS values and grade contrast live, so the page cannot drift from `tokens.css`.
+- Shows the current breakpoint, the reduced-motion preference, a motion lab with duration/easing tracks and Vector replay, and Paper-surface variants.
+- **Development only:** calls `notFound()` in production (verified 404) and is `noindex`.
+- Every new component must be added to the preview in the same change.
