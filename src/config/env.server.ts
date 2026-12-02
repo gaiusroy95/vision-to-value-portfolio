@@ -22,6 +22,18 @@ const serverSchema = z.object({
   CORTEX_MAX_TOKENS: intInRange(256, 4096, 2048),
   CORTEX_RATE_LIMIT: intInRange(1, 60, 8),
   CORTEX_DAILY_LIMIT: intInRange(1, 5000, 200),
+
+  // Portfolio assistant AI mode (ADR 0011). Off unless a key is set; can be
+  // switched off independently. Defaults favour a low-cost, fast model.
+  ASSISTANT_AI: z.preprocess(emptyToUndefined, z.enum(["on", "off"]).default("on")),
+  ASSISTANT_MODEL: z.preprocess(emptyToUndefined, z.string().min(1).default("claude-haiku-5-5")),
+  ASSISTANT_EFFORT: z.preprocess(
+    emptyToUndefined,
+    z.enum(["low", "medium", "high"]).default("low"),
+  ),
+  ASSISTANT_MAX_TOKENS: intInRange(256, 2048, 1024),
+  ASSISTANT_RATE_LIMIT: intInRange(1, 60, 8),
+  ASSISTANT_DAILY_LIMIT: intInRange(1, 5000, 300),
 });
 
 const parsed = serverSchema.safeParse({
@@ -33,6 +45,12 @@ const parsed = serverSchema.safeParse({
   CORTEX_MAX_TOKENS: process.env.CORTEX_MAX_TOKENS,
   CORTEX_RATE_LIMIT: process.env.CORTEX_RATE_LIMIT,
   CORTEX_DAILY_LIMIT: process.env.CORTEX_DAILY_LIMIT,
+  ASSISTANT_AI: process.env.ASSISTANT_AI,
+  ASSISTANT_MODEL: process.env.ASSISTANT_MODEL,
+  ASSISTANT_EFFORT: process.env.ASSISTANT_EFFORT,
+  ASSISTANT_MAX_TOKENS: process.env.ASSISTANT_MAX_TOKENS,
+  ASSISTANT_RATE_LIMIT: process.env.ASSISTANT_RATE_LIMIT,
+  ASSISTANT_DAILY_LIMIT: process.env.ASSISTANT_DAILY_LIMIT,
 });
 
 if (!parsed.success) {
@@ -52,10 +70,18 @@ export const serverEnv = {
     ratePerTenMinutes: parsed.data.CORTEX_RATE_LIMIT,
     dailyLimit: parsed.data.CORTEX_DAILY_LIMIT,
   },
+  assistant: {
+    model: parsed.data.ASSISTANT_MODEL,
+    effort: parsed.data.ASSISTANT_EFFORT,
+    maxTokens: parsed.data.ASSISTANT_MAX_TOKENS,
+    ratePerTenMinutes: parsed.data.ASSISTANT_RATE_LIMIT,
+    dailyLimit: parsed.data.ASSISTANT_DAILY_LIMIT,
+  },
 } as const;
 
 /** Feature availability derived from configuration — safe to pass to the client. */
 export const serverFeatures = {
   labAi: Boolean(parsed.data.ANTHROPIC_API_KEY),
+  assistantAi: Boolean(parsed.data.ANTHROPIC_API_KEY) && parsed.data.ASSISTANT_AI === "on",
   contactDelivery: Boolean(parsed.data.RESEND_API_KEY && parsed.data.CONTACT_EMAIL),
 } as const;

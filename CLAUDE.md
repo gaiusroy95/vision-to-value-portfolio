@@ -17,7 +17,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
-Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) the Cortex (ADR 0007), FlowPilot (ADR 0008), Maison/Orbit/Finora (ADR 0009) Lab products and the engineering laboratory (`/lab` exhibition, Pulse, API Explorer, Event Stream, Procedural Geometry; ADR 0010) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
+Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) the Cortex (ADR 0007), FlowPilot (ADR 0008), Maison/Orbit/Finora (ADR 0009) Lab products and the engineering laboratory (`/lab` exhibition, Pulse, API Explorer, Event Stream, Procedural Geometry; ADR 0010) and the portfolio assistant (ADR 0011) delivered. Next: remaining home sections, page content (About, Contact) and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.
 
 **Next.js 16 has breaking API changes.** Before using any framework API, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
@@ -52,6 +52,7 @@ Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), hom
 - Lab product frames: a demo may carry its own identity only inside a `data-product` frame (`tokens.css`, ADR 0009); the portfolio chrome around it is never themed. Charts come from `src/components/charts/` (single hue, tooltip, table view).
 - Accessibility tests: e2e specs run axe (`@axe-core/playwright`) in each important UI state.
 - Client bundles: don't import `zod` (or other heavy libraries) into client components; Lab pages have a 180 KB budget (ADR 0008). Keep schemas server-side or in separate modules from shared constants.
+- Portfolio assistant (ADR 0011): answers only from `buildKnowledge()` (verified content only, never drafts). Personal facts, availability, contact and injection attempts are answered by rule and never reach a model. New content becomes answerable automatically; add method claims only to `src/content/assistant.ts` and only if verifiable.
 - AI features: never present simulated output as AI; keys only via `env.server.ts`; validate and size-limit every request; keep rate/cost limits (see `src/app/api/cortex/route.ts`).
 - Before finishing a task, run `npm run verify` (format check, lint, typecheck, build), the Definition of Done checklist (`QUALITY_STANDARDS.md §1`) and the Design Fidelity Review (§6) for UI changes.
 

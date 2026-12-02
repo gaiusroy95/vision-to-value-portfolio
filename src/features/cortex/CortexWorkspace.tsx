@@ -392,23 +392,20 @@ export function CortexWorkspace({ liveAvailable, liveModel }: CortexWorkspacePro
                 }}
               />
             ) : (
-              <ol
-                ref={logRef}
-                role="log"
-                aria-label="Questions and answers"
-                className="flex flex-col gap-10"
-              >
-                {visibleTurns.map((turn) => (
-                  <TurnView
-                    key={turn.id}
-                    turn={turn}
-                    active={turn.id === activeTurn?.id}
-                    onCite={(n) => showCitation(turn.id, n)}
-                    onSelect={() => setActiveTurnId(turn.id)}
-                    onRetry={() => retry(turn)}
-                  />
-                ))}
-              </ol>
+              <div role="log" aria-label="Questions and answers">
+                <ol ref={logRef} role="list" className="flex flex-col gap-10">
+                  {visibleTurns.map((turn) => (
+                    <TurnView
+                      key={turn.id}
+                      turn={turn}
+                      active={turn.id === activeTurn?.id}
+                      onCite={(n) => showCitation(turn.id, n)}
+                      onSelect={() => setActiveTurnId(turn.id)}
+                      onRetry={() => retry(turn)}
+                    />
+                  ))}
+                </ol>
+              </div>
             )}
           </div>
 

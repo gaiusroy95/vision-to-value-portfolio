@@ -8,7 +8,7 @@
 
 - [ ] Follows `DESIGN_SYSTEM.md`: uses tokens only (no raw hex, px font sizes, or ad-hoc spacing/durations). No Tailwind arbitrary values (`[…]`) for color, type, radius or duration; reference tokens with `(--token)` syntax.
 - [ ] `npm run verify` passes (format check, lint, token guard, typecheck, unit + integration tests, production build); `npm run test:e2e` passes for user-facing flows.
-- [ ] AI features: simulated output is labelled as simulation; live output names the model; keys stay server-side; inputs validated and size-limited; rate and cost limits in place; reported metrics come from recorded test runs (ADR 0007).
+- [ ] AI features: simulated output is labelled as simulation; live output names the model; keys stay server-side; inputs validated and size-limited; rate and cost limits in place; reported metrics come from recorded test runs (ADR 0007). Assistants answer only from verified content, route personal facts and injection attempts to fixed rules, and are tested with ordinary, unavailable and adversarial questions (ADR 0011).
 - [ ] Uses an existing composition pattern and component, or the new one is added to the design system docs.
 - [ ] TypeScript strict passes; no `any` without justification comment; ESLint/Stylelint clean.
 - [ ] Unit tests for logic; component tests for interactive behavior; axe check passes.

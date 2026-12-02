@@ -367,6 +367,9 @@ Shared rules: block headings are mono labels as `h3`; lists use square markers (
 | `InDevelopment` | Compact ledger rows (no previews, no results) for verified unfinished work. |
 | `CaseStudy` | Header (badges, `display-xl` name, tagline, status banner for unfinished work, panorama preview, metadata grid, stack, links) → sticky stage index + F0 Context / F1 Approach / F2 Build / F3 Value sections (empty blocks omitted) → related projects, previous/next, CTA. Results show the Value Node and their **source**. |
 
+### 7.9a Portfolio assistant (ADR 0011)
+Header text button ("Ask" / "Ask the portfolio") with a small hollow square mark; never auto-opens, animates or badges. Panel is a native `<dialog>`: right sheet (`max-w-media`) on ≥640px, full screen below. Every answer carries a badge naming the mode that produced it. Links come only from server retrieval.
+
 ### 7.10 Planned components (later phases)
 
 `Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.

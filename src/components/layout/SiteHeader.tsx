@@ -11,7 +11,9 @@ import {
   MobileMenu,
 } from "@/components/layout/Navigation";
 import { AvailabilityIndicator } from "@/components/layout/ProfileMeta";
+import { serverEnv, serverFeatures } from "@/config/env.server";
 import { linkable, primaryNav } from "@/config/navigation";
+import { AssistantLauncher } from "@/features/assistant/AssistantLauncher";
 import { resolveAvailability } from "@/lib/content/availability";
 import { resolveProfessionalLinks, toMailto } from "@/lib/content/links";
 import { getContactEmail } from "@/lib/server/contact";
@@ -38,10 +40,14 @@ export function SiteHeader() {
           <HeaderBrand />
         </Suspense>
 
-        <div className="flex items-center gap-10">
+        <div className="flex items-center gap-6 lg:gap-10">
           <Suspense fallback={<DesktopNav items={items} />}>
             <ActiveDesktopNav items={items} />
           </Suspense>
+          <AssistantLauncher
+            aiAvailable={serverFeatures.assistantAi}
+            aiModel={serverFeatures.assistantAi ? serverEnv.assistant.model : null}
+          />
           <AvailabilityIndicator
             availability={availability}
             showDate={false}

@@ -114,6 +114,9 @@ The site as case study #0: stack, architecture diagram, design system summary, p
 
 ---
 
+### 2.9 Portfolio assistant (global, ADR 0011)
+Header launcher → lazy-loaded dialog → `POST /api/assistant`. Knowledge base built from verified content in `src/content/*` (projects, expertise, lab, profile, `assistant.ts` method passages). Local search mode by default; optional grounded AI mode.
+
 ## 3. Content Model
 
 All content lives in-repo as typed data and MDX, validated at build time (schema validation fails the build).

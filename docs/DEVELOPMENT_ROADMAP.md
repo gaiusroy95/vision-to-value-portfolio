@@ -62,6 +62,7 @@
 - [x] **FlowPilot** *(delivered as "Phase 09", ADR 0008)*: visual workflow editor at /lab/flowpilot over a framework-free deterministic engine; three workflows with synthetic scenarios; case study at /work/flowpilot.
 - [x] **Maison, Orbit, Finora** *(delivered as "Phase 10", ADR 0009)*: storefront, business dashboard and mobile-first finance demonstrations with scoped product identities, shared chart components, axe accessibility checks in Playwright, and case studies.
 - [x] **Engineering laboratory** *(delivered as "Phase 11", ADR 0010)*: `/lab` exhibition page (live), Pulse (synthetic telemetry, failure injection, incidents, real measurements), API Explorer (real local demo endpoints), Event Stream and Procedural Geometry (lazy-loaded canvas), experiment shell and notes.
+- [x] **Portfolio assistant** *(delivered as "Phase 12", ADR 0011)*: header launcher and dialog, local portfolio search by default, optional grounded AI answers, rule-guarded personal facts, injection defences, rate and cost limits.
 Build in this order (highest proof per effort first):
 1. **This Page, Measured:** web-vitals + build metadata from CI.
 2. **Brief → Blueprint:** Claude API server route, streaming, Zod-validated structured output, rate limiting (per-IP + global daily cap), input length limits, prompt-injection-aware system prompt, sample output fallback, no input persistence by default.
