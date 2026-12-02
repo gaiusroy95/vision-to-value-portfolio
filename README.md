@@ -84,6 +84,10 @@ The header's **Ask** button opens an assistant that answers questions about proj
 
 The homepage's "How I work" section and `/approach` (alias `/process`) present the five-stage methodology (Vision, Blueprint, Build, Launch, Value) with an interactive visualisation, deliverables and decisions per stage, examples from the case studies, and a business challenge explorer. Content: `src/content/process.ts`; see ADR 0012.
 
+## About and personal content
+
+`/about` and the homepage introduction read every personal fact from `src/content/profile.ts`. Sections stay hidden in production until their fields are `verified(...)`: name, introduction, location, years of experience, the experience timeline, education, collaboration, career direction and availability. To add a résumé, put the PDF in `/public` and set `cvFile: verified("/resume.pdf")`; to add a photo, place an authentic image in `/public` and set `portrait: verified({ src, alt, width, height })`. Both render only when the file exists. See ADR 0013.
+
 ## Design system
 
 - **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.

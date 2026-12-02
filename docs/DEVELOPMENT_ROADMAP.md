@@ -64,6 +64,7 @@
 - [x] **Engineering laboratory** *(delivered as "Phase 11", ADR 0010)*: `/lab` exhibition page (live), Pulse (synthetic telemetry, failure injection, incidents, real measurements), API Explorer (real local demo endpoints), Event Stream and Procedural Geometry (lazy-loaded canvas), experiment shell and notes.
 - [x] **Portfolio assistant** *(delivered as "Phase 12", ADR 0011)*: header launcher and dialog, local portfolio search by default, optional grounded AI answers, rule-guarded personal facts, injection defences, rate and cost limits.
 - [x] **Methodology** *(delivered as "Phase 13", ADR 0012)*: homepage "How I work" section, `/approach` (live; `/process` redirects), five stages with the Resolution visualisation, real examples, business challenge explorer.
+- [x] **About** *(delivered as "Phase 14", ADR 0013)*: `/about` (live) with evidenced strengths and content-gated personal sections, editorial career timeline, résumé/portrait gated on verified fields and real files, homepage introduction.
 Build in this order (highest proof per effort first):
 1. **This Page, Measured:** web-vitals + build metadata from CI.
 2. **Brief → Blueprint:** Claude API server route, streaming, Zod-validated structured output, rate limiting (per-IP + global daily cap), input length limits, prompt-injection-aware system prompt, sample output fallback, no input persistence by default.

@@ -35,10 +35,11 @@ describe("knowledge base", () => {
   it("never includes unverified profile facts, and lists them as unpublished", () => {
     const { passages } = getKnowledge();
     const ids = passages.filter((p) => p.kind === "profile").map((p) => p.id);
-    expect(ids).toEqual(["profile:identity"]); // the only verified personal fact today
+    expect(ids).toEqual(["profile:identity", "profile:philosophy"]); // the only verified personal facts today
     expect(unpublishedFacts()).toEqual(
       expect.arrayContaining([
         "current availability",
+        "years of experience",
         "employment history, employers and years of experience",
         "education, degrees and certifications",
         "client testimonials and references",

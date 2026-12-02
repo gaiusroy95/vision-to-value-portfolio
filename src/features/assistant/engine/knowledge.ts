@@ -125,6 +125,22 @@ function profilePassages(): KnowledgePassage[] {
       `Works as a ${identity}, under the name ${verifiedValue(profile.brandName) ?? "From Vision to Value"}.`,
       "/",
     );
+  const philosophy = verifiedValue(profile.philosophy);
+  if (philosophy)
+    add(
+      "philosophy",
+      "Engineering philosophy",
+      `Core philosophy: ${philosophy} In practice: the problem is written down before the code, decisions are recorded with their trade-offs, quality is tested, and results are reported only when measured.`,
+      "/about",
+    );
+  const years = verifiedValue(profile.yearsOfExperience);
+  if (years)
+    add("years", "Years of experience", `${years} years of professional software experience.`);
+  const direction = verifiedValue(profile.careerDirection);
+  if (direction) add("direction", "Career direction", direction);
+  const collaboration = verifiedValue(profile.collaboration);
+  if (collaboration?.length)
+    add("collaboration", "Communication and collaboration", list(collaboration));
   const bio = verifiedValue(profile.shortBio);
   if (bio) add("bio", "About", bio);
   const location = verifiedValue(profile.location);
@@ -188,6 +204,7 @@ export function unpublishedFacts(): string[] {
   if (!verifiedValue(profile.location)) missing.push("location");
   if (!verifiedValue(profile.availability)) missing.push("current availability");
   if (!verifiedValue(profile.engagementTypes)?.length) missing.push("engagement types and rates");
+  if (!verifiedValue(profile.yearsOfExperience)) missing.push("years of experience");
   if (!profile.experience.some((e) => verifiedValue(e)))
     missing.push("employment history, employers and years of experience");
   if (!profile.education.some((e) => verifiedValue(e)))

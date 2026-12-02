@@ -91,6 +91,7 @@ All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the t
 |---|---|
 | Brand name | From Vision to Value |
 | Professional identity | Software, AI & Digital Product Engineer |
+| Core philosophy (Phase 14) | Great ideas deserve great execution. |
 | Capability areas | Software engineering; web & mobile application development; AI-powered applications; intelligent agents & automation; API integrations; SaaS & MVP development; e-commerce; database architecture & DevOps |
 | Target audience | International employers & recruiters; startup founders; digital agencies; SMBs; companies seeking long-term technical partners |
 

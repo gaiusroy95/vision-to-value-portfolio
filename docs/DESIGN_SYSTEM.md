@@ -373,6 +373,9 @@ Header text button ("Ask" / "Ask the portfolio") with a small hollow square mark
 ### 7.9b Methodology (ADR 0012)
 `StageExplorer`: five stages as an ARIA tablist (arrows, Home, End) with a top hairline active rule, Fidelity glyph and index per tab; `compact` on the homepage, `full` on `/approach`. `ResolutionVisual`: 16 marks rearranged per stage (rings → crosshair nodes → blue-edged modules → solid modules on a baseline → solid block + one Value Node); moves only on selection via `transition-state`, instant under reduced motion; `role="img"` with a description. `ChallengeExplorer`: radio list of business problems grouped by capability, sticky result panel on desktop.
 
+### 7.9c About (ADR 0013)
+`CareerTimeline`: period rail (mono label) + content column whose left hairline is the spine; square markers centred on it (solid = current role, hollow = past; never lime); role in display heading-m, organisation with optional verified external link, kind/location, summary, highlights. Most recent first. About sections use a 4/8 split (header left, content right) and only render with genuine content.
+
 ### 7.10 Planned components (later phases)
 
 `Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.

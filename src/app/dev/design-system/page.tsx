@@ -43,6 +43,7 @@ import {
   ValueNode,
   Vector,
 } from "@/components/ui";
+import { CareerTimeline } from "@/components/sections/about/CareerTimeline";
 import { ChartSpecimens } from "@/features/design-system-preview/charts";
 import { MotionLab, ReducedMotionStatus, Swatch } from "@/features/design-system-preview/client";
 import { PreviewSection, Specimen } from "@/features/design-system-preview/Specimen";
@@ -963,6 +964,50 @@ export default function DesignSystemPreviewPage() {
         </Specimen>
         <Specimen label="CategoryFilter · static links, aria-current on the active filter">
           <CategoryFilter active="ai" />
+        </Specimen>
+      </PreviewSection>
+      {/* ── About (Phase 14) ─────────────────────────────────────── */}
+      <PreviewSection
+        id="about"
+        index="21"
+        title="Career timeline"
+        description="Layout specimen with placeholder text only. Real entries come exclusively from verified fields in src/content/profile.ts; the public section stays hidden until one exists."
+      >
+        <Specimen label="CareerTimeline · current role (solid marker), past role, draft entry (development only)">
+          <CareerTimeline
+            entries={[
+              {
+                organization: "Organisation",
+                role: "Role title",
+                start: "2023-01",
+                kind: "employment",
+                location: "City",
+                summary:
+                  "Specimen summary: one or two sentences about the work, in the owner's words.",
+                highlights: ["Specimen highlight one", "Specimen highlight two"],
+                isDraft: false,
+                period: "Jan 2023 – Present",
+              },
+              {
+                organization: "Organisation",
+                role: "Role title",
+                start: "2020-05",
+                end: "2022-12",
+                kind: "freelance",
+                summary: "Specimen summary for a past role.",
+                isDraft: false,
+                period: "May 2020 – Dec 2022",
+              },
+              {
+                organization: "Organisation",
+                role: "Role title",
+                start: "2018-09",
+                end: "2020-04",
+                isDraft: true,
+                period: "Sep 2018 – Apr 2020",
+              },
+            ]}
+          />
         </Specimen>
       </PreviewSection>
       {/* ── Charts & product frames (ADR 0009) ───────────────────── */}

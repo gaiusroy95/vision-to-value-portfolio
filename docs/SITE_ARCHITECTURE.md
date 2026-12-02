@@ -104,7 +104,9 @@ No skill bars, ratings, or logo walls. Technologies appear only as plain text li
 *Original specification:* The Fidelity Scale as an engagement model: for each stage, *what happens, what you receive, how decisions are made, typical duration (draft)*. Plus working principles (communication cadence, documentation, handover, maintenance) and engagement types (project, MVP sprint, ongoing partnership, employment). All engagement terms draft-gated.
 
 ### 2.7 About `/about`
-Short narrative (draft), working principles, location/timezone & languages (draft), education/experience **only from verified fields**, CV download (draft-gated file), profile links. No portrait required. If added, treated as a neutral, ungimmicky photo.
+*Updated by ADR 0013.* Live. Sections render only with genuine content (computed numbering): philosophy, evidenced technical strengths, approach, experience timeline and education (verified entries only), working principles, collaboration, career direction, availability; résumé and portrait only when verified and the file exists. Homepage section 01 introduces it.
+
+*Original specification:* Short narrative (draft), working principles, location/timezone & languages (draft), education/experience **only from verified fields**, CV download (draft-gated file), profile links. No portrait required. If added, treated as a neutral, ungimmicky photo.
 
 ### 2.8 Contact `/contact`
 - Structured enquiry form: name, email, enquiry type (Project · MVP · Partnership · Employment · Other), budget range (optional, draft options), timeline (optional), message.

@@ -43,12 +43,22 @@ export interface ProfileLink {
   handle?: string;
 }
 
+export type EngagementKind =
+  "employment" | "freelance" | "contract" | "founder" | "internship" | "volunteer";
+
 export interface ExperienceEntry {
   organization: string;
   role: string;
   start: string; // ISO yyyy-mm
   end?: string; // ISO yyyy-mm; omitted = current
   summary?: string;
+  /** How the work was done. Shown next to the dates. */
+  kind?: EngagementKind;
+  location?: string;
+  /** Two or three concrete things done or shipped, in your words. */
+  highlights?: string[];
+  /** Optional https link to the organisation or the work. */
+  href?: string;
 }
 
 export interface EducationEntry {
