@@ -36,8 +36,10 @@
 - [x] **Global layout & navigation** *(delivered as "Phase 04", ADR 0003)*: V/V. brand mark, wordmark and favicon; sticky editorial header with indexed nav and Value Node active state; accessible mobile menu (native `<dialog>`); skip link; page-enter transition; closing-statement footer; configurable availability, email and professional links (invalid destinations hidden); route status `live`/`preview`/`planned`; honest preview pages for all primary routes; token guard (`npm run lint:tokens`).
 - [ ] Typed content layer (MDX + Zod schemas), draft gating, build-time validation.
 - [x] **Homepage hero** *(delivered as "Phase 05", ADR 0004)*: transformation headline, Canvas 2D Resolution artwork with static SVG fallback, pointer tilt, stage caption, metadata strip. Desktop Lighthouse 100; mobile 92–94 (site-wide framework baseline, see ADR 0004).
-- [ ] Remaining home sections (proof index, Fidelity Scale, expertise, Lab feature, closing CTA).
-- [ ] Pages: Expertise, Approach, About, Contact (UI only), Colophon, Privacy. Flip each route to `live` when complete.
+- [x] **Business capabilities & expertise** *(delivered as "Phase 06", ADR 0005)*: six business objectives + eight technical disciplines in typed content; homepage expertise index; live `/expertise` page with rotating editorial layouts and per-objective CTAs.
+- [ ] Remaining home sections (proof index, Fidelity Scale, Lab feature).
+- [ ] Owner: verify technology lists in `src/content/expertise.ts`.
+- [ ] Pages: Approach, About, Contact (UI only), Colophon, Privacy. Flip each route to `live` when complete. (Expertise is live.)
 - SEO foundation: metadata, OG image generation, sitemap, robots, JSON-LD (verified fields only).
 - **Exit:** all pages complete with draft-marked copy; no layout invented outside the design system; Lighthouse ≥ 95.
 

@@ -115,6 +115,15 @@ docs/             Brand, design system, architecture, content, roadmap, quality,
 
 Imports use the `@/` alias, e.g. `import { siteConfig } from "@/config/site"`.
 
+## Editing expertise
+
+Everything shown on `/expertise` and in the homepage capabilities section lives in [`src/content/expertise.ts`](src/content/expertise.ts). No component changes are needed:
+
+- **Business objectives:** title, scope, promise, problems, offers, approaches, deliverables, related project / Lab slugs and CTA label.
+- **Technical disciplines:** focus, scope, supported objectives and technologies.
+
+Technology lists start as `draft([...])`. They appear in development with a "Draft · verify" marker and are hidden in production until you change them to `verified([...])`. Related projects appear only once they are verified in `src/content/projects.ts`.
+
 ## Editing personal information
 
 All personal facts live in [`src/content/profile.ts`](src/content/profile.ts). Each one is either `draft(...)` or `verified(...)`:

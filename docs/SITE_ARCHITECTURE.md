@@ -78,7 +78,7 @@ Launch experiments (see Roadmap for order):
 - **Pipeline Under Pressure:** visualizes webhook → queue → worker → destination; visitor injects failures (timeouts, duplicates, rate limits) and watches retries with backoff, dead-letter handling and idempotency keys. Clearly labelled simulation; table view alternative.
 - **This Page, Measured:** reads real LCP/CLS/INP from the visitor's own session (web-vitals), shows bundle sizes, commit hash and build time from CI.
 
-### 2.5 Expertise `/expertise` (formerly "Capabilities")
+### 2.5 Expertise `/expertise` (formerly "Capabilities") — *superseded by ADR 0005: six business objectives (Build my product · Make it intelligent · Automate my business · Grow my store · Improve my software · Scale my systems) plus eight technical disciplines; content in `src/content/expertise.ts`. The original cluster description below is kept for history.*
 Three clusters, each: plain-language promise → typical problems solved → capabilities → typical deliverables → linked proof (case study/lab).
 
 | Cluster | Capabilities |

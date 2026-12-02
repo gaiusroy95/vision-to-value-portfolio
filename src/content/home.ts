@@ -1,4 +1,4 @@
-import { capabilityClusters } from "@/content/capabilities";
+import { objectives } from "@/content/expertise";
 import { routes } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 
@@ -17,7 +17,7 @@ export const heroCopy = {
   artDescription:
     "Illustration: a single point opens into a network of connections, snaps onto a grid, and resolves into a cut diamond whose lowest point is the lime Value Node: an idea becoming something of value.",
   meta: [
-    { term: "Practice", detail: capabilityClusters.map((cluster) => cluster.name).join(" · ") },
+    { term: "Outcomes", detail: objectives.map((objective) => objective.shortLabel).join(" · ") },
     { term: "Method", detail: "Vision → Structure → Build → Value" },
     {
       term: "Builds",

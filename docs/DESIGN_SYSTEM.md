@@ -333,7 +333,18 @@ Navigation items and statuses come from `src/config/navigation.ts` (`live` / `pr
 
 Rules: one hero animation per site (home only); never loop it; the diamond's only color accents are blue at F2 and the lime node at F3; the art is `aria-hidden` and described once (`aria-describedby`).
 
-### 7.8 Planned components (later phases)
+### 7.8 Expertise
+
+| Component | Usage | Notes |
+|---|---|---|
+| `ExpertiseSection` (home) | after the hero | Sticky statement (cols 1–4) beside the six objectives as an `ObjectiveIndex` (cols 6–12). A ghost link leads to /expertise. |
+| `ObjectiveIndex` | `<ObjectiveIndex objectives={objectives} variant="feature" \| "contents" />` | Editorial rows: mono index · title + scope · arrow. `feature` = large single column (home); `contents` = compact two-column table of contents. Links to `/expertise#<id>`. Never cards. |
+| `ObjectiveSection` | `layout` from `OBJECTIVE_LAYOUTS[i % 3]` | **statement**: rail title + heading-size promise, then offers/approaches side by side, numbered deliverables row. **split**: sticky summary + CTA left, stacked detail blocks right, deliverables as tags. **ledger**: display-l title + promise, four-column spec sheet, on the Paper surface. Neighbors never share a layout. |
+| `TechExpertise` / `TechGroupRow` | /expertise, after the objectives | Ledger rows: name · focus + scope · "Supports" (links to objectives, in objective order) · technologies (verified only; drafts show with `DraftMarker block` in development). |
+
+Shared rules: block headings are mono labels as `h3`; lists use square markers (the brand shape, never bullets); every objective ends with related work (verified/published only) and a secondary CTA to `/contact?intent=<id>`. No ratings, levels, percentages or logos.
+
+### 7.9 Planned components (later phases)
 
 `Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.
 

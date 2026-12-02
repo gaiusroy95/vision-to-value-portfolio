@@ -45,12 +45,6 @@ export const previewPageCopy: Partial<
     title: "Ideas, resolved.",
     lede: "Selected projects, from the first question to the running system. Case studies are being prepared and will only include verified work.",
   },
-  [routes.expertise]: {
-    index: "02",
-    eyebrow: "Expertise",
-    title: "What I build.",
-    lede: "Three areas, one goal: products that keep working after launch.",
-  },
   [routes.lab]: {
     index: "03",
     eyebrow: "Lab",

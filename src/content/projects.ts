@@ -18,7 +18,7 @@ export const projects: readonly ProjectMeta[] = [
     role: null,
     team: null,
     timeline: null,
-    capabilities: ["web-applications", "software-engineering", "devops"],
+    objectives: ["build-my-product"],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     links: {},
     confidential: false,

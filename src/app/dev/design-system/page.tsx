@@ -9,6 +9,9 @@ import {
   ProfessionalLinks,
 } from "@/components/layout";
 import { DesktopNav } from "@/components/layout/Navigation";
+import { ObjectiveIndex } from "@/components/sections/expertise/ObjectiveIndex";
+import { TechGroupRow } from "@/components/sections/expertise/TechExpertise";
+import { objectives, techGroups } from "@/content/expertise";
 import { COMPACT_LAYOUT, DESKTOP_LAYOUT } from "@/features/hero/geometry";
 import { HeroProvider, HeroStageCaption } from "@/features/hero/HeroArt";
 import { HeroArtStatic } from "@/features/hero/HeroArtStatic";
@@ -224,6 +227,7 @@ const sections = [
   ["brand", "Brand mark"],
   ["navigation", "Navigation"],
   ["hero-art", "Hero artwork"],
+  ["expertise", "Expertise"],
 ] as const;
 
 /** Preview-only sample input — demonstrates filtering. Never real profile data. */
@@ -902,6 +906,25 @@ export default function DesignSystemPreviewPage() {
           <HeroProvider>
             <HeroStageCaption className="max-w-media" />
           </HeroProvider>
+        </Specimen>
+      </PreviewSection>
+      {/* ── Expertise ────────────────────────────────────────────── */}
+      <PreviewSection
+        id="expertise"
+        index="18"
+        title="Expertise components"
+        description="Business objectives as an editorial index (never card grids) and technical disciplines as ledger rows. All content comes from src/content/expertise.ts. Objective sections rotate through three layouts on /expertise: statement, split and ledger."
+      >
+        <Specimen label="ObjectiveIndex · feature (homepage)">
+          <ObjectiveIndex objectives={objectives.slice(0, 3)} />
+        </Specimen>
+        <Specimen label="ObjectiveIndex · contents (/expertise)">
+          <ObjectiveIndex objectives={objectives} variant="contents" />
+        </Specimen>
+        <Specimen label="TechGroupRow · draft technologies show only in development">
+          <ol role="list">
+            <TechGroupRow group={techGroups[0]!} index={0} />
+          </ol>
         </Specimen>
       </PreviewSection>
     </Container>

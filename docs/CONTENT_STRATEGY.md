@@ -43,6 +43,9 @@ Tone shifts by context: Home is confident and spacious; Case studies are precise
 
 ### 3.1 Capability copy pattern
 
+> **Updated by ADR 0005.** Capabilities are written as six business objectives in the client's voice ("Build my product"). Each has a one-sentence promise, problems (from the client's side), offers, approaches (name + one-line meaning), deliverables, and a contact CTA. Technologies are draft until the owner verifies them. Edit everything in `src/content/expertise.ts`.
+
+
 Each capability is described with: **problem it solves (business language) → what I build → proof link**.
 
 > **Workflow automation:** When your team copies the same data between tools every day, I build agents and integrations that do it reliably, with logs you can check. → *See: Pipeline Under Pressure*

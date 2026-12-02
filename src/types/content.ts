@@ -21,8 +21,6 @@ export type Availability = "open" | "limited" | "unavailable";
 
 export type EngagementType = "freelance" | "contract" | "full-time" | "partnership";
 
-export type CapabilityClusterId = "products" | "intelligence" | "foundations";
-
 export type ProfilePlatform =
   | "github"
   | "gitlab"
@@ -59,16 +57,71 @@ export interface EducationEntry {
   year?: number;
 }
 
-export interface Capability {
-  id: string;
-  name: string;
-  cluster: CapabilityClusterId;
+/* ── Expertise (src/content/expertise.ts) ─────────────────────────────── */
+
+/** The six business objectives capabilities are organised around. */
+export type ObjectiveId =
+  | "build-my-product"
+  | "make-it-intelligent"
+  | "automate-my-business"
+  | "grow-my-store"
+  | "improve-my-software"
+  | "scale-my-systems";
+
+export interface Approach {
+  /** Short name of the technique, e.g. "Retrieval with citations". */
+  title: string;
+  /** One sentence on what it means in practice. */
+  detail: string;
 }
 
-export interface CapabilityCluster {
-  id: CapabilityClusterId;
-  name: string;
+export interface BusinessObjective {
+  id: ObjectiveId;
+  /** First-person business goal, e.g. "Build my product". */
+  title: string;
+  /** One or two words for compact lists, e.g. "Product". */
+  shortLabel: string;
+  /** The owner's scope line, e.g. "SaaS platforms, MVPs, web and mobile applications." */
+  scope: string;
+  /** One plain-language sentence a business reader understands immediately. */
   promise: string;
+  /** Business problems it addresses — written from the client's side. */
+  problems: string[];
+  /** What can be delivered. */
+  offers: string[];
+  /** Relevant technical approaches. */
+  approaches: Approach[];
+  /** Typical deliverables a client receives. */
+  deliverables: string[];
+  /** Project slugs (src/content/projects.ts); only verified ones render. */
+  relatedProjects: string[];
+  /** Lab experiment slugs (src/content/lab.ts); only published ones render. */
+  relatedLab: string[];
+  /** Label for the contact call to action. */
+  cta: string;
+}
+
+export type TechGroupId =
+  | "frontend"
+  | "backend"
+  | "ai"
+  | "automation"
+  | "ecommerce"
+  | "data"
+  | "infrastructure"
+  | "quality";
+
+export interface TechGroup {
+  id: TechGroupId;
+  name: string;
+  /** What this discipline covers, in plain language. */
+  focus: string;
+  /** Areas of work within the discipline. */
+  scope: string[];
+  /** Which business objectives it serves. */
+  supports: ObjectiveId[];
+  /** Specific technologies. Owner-verified only — drafts never render in production. */
+  technologies: Field<string[]>;
 }
 
 /** Fidelity Scale stage codes (BRAND_STRATEGY.md §4.1). */
@@ -95,7 +148,8 @@ export interface ProjectMeta {
   role: string | null;
   team: string | null;
   timeline: string | null;
-  capabilities: string[];
+  /** Business objectives this project demonstrates. */
+  objectives: ObjectiveId[];
   stack: string[];
   links: { live?: string; repo?: string };
   confidential: boolean;
