@@ -3,7 +3,7 @@
  * Re-captures project cover screenshots from the RUNNING site (see
  * docs/USER_GUIDE.md → "Replace screenshots").
  *
- *   npm run build && npm run start            # in one terminal
+ *   npm run build:e2e && npm run start        # in one terminal (demo mode even if .env has keys)
  *   npm run capture:covers                    # in another (default http://localhost:3000)
  *   npm run capture:covers -- http://localhost:3210 cortex orbit   # base URL + selected slugs
  *

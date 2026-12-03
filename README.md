@@ -49,11 +49,11 @@ Fonts (Space Grotesk, Inter, JetBrains Mono) are installed as npm packages and s
 
 ## Testing
 
-| Command              | What it runs                                                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `npm test`           | Vitest unit and integration tests (`tests/unit`, `tests/integration`)                                                 |
-| `npm run test:watch` | Vitest in watch mode                                                                                                  |
-| `npm run test:e2e`   | Playwright end-to-end tests against a production build (run `npm run build` first). Uses your installed Google Chrome |
+| Command              | What it runs                                                                                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`           | Vitest unit and integration tests (`tests/unit`, `tests/integration`)                                                                                                                        |
+| `npm run test:watch` | Vitest in watch mode                                                                                                                                                                         |
+| `npm run test:e2e`   | Playwright end-to-end tests against a production build (run `npm run build:e2e` first: it builds with test settings and ignores real keys in your `.env`). Uses your installed Google Chrome |
 
 `npm run verify` runs format check, lint, token guard, typecheck, unit/integration tests and the production build.
 
@@ -99,11 +99,11 @@ npm ci
 npm run lint && npm run format:check && npm run lint:tokens
 npm run typecheck
 npm test
-CONTACT_EMAIL=hello@portfolio.test npm run build
+npm run build:e2e               # production build with test settings (ignores keys in .env)
 CI=true npm run test:e2e        # CI reporters, 2 workers, 1 retry
 ```
 
-On Windows PowerShell, set the variables with `$env:CONTACT_EMAIL="hello@portfolio.test"` and `$env:CI="true"` before the commands, and run `npm test` from PowerShell or cmd (see Testing).
+On Windows PowerShell, set `$env:CI="true"` before `npm run test:e2e`, and run `npm test` from PowerShell or cmd (see Testing).
 
 **Status:** the workflow hasn't run on GitHub yet. This repository has no remote configured, so no remote run exists. The equivalent checks pass locally (see `docs/QA_REPORT.md`). After pushing, consider making the CI job a required status check for `main` in the branch protection settings.
 

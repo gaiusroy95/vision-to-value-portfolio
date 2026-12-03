@@ -16,7 +16,7 @@ Every result below comes from a recorded run on the date above. No test was disa
 | `npm run lint` | ESLint (`eslint-config-next` + Prettier compatibility) |
 | `npm run typecheck` | `next typegen && tsc --noEmit` (strict) |
 | `npm test` | Vitest: `tests/unit` and `tests/integration` |
-| `npm run test:e2e` | Playwright against a production build (`npm run build` first). Two servers: port 3210 with fake delivery credentials, port 3211 without |
+| `npm run test:e2e` | Playwright against a production build (`npm run build:e2e` first; it ignores real keys in a local `.env`). Two servers: port 3210 with fake delivery credentials, port 3211 without |
 | `npm run build` | Production build |
 | `npm run verify` | Format check, lint, token guard, typecheck, unit/integration tests, build |
 

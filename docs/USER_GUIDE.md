@@ -149,7 +149,7 @@ Each project's cover is a real screenshot in `public/work/<slug>/`.
 **Automatic (the built-in demos):**
 
 ```bash
-npm run build && npm run start                     # terminal 1 (http://localhost:3000)
+npm run build:e2e && npm run start                 # terminal 1 (http://localhost:3000); build:e2e keeps demos in demo mode even if .env has keys
 npm run capture:covers                             # terminal 2: all demo covers
 npm run capture:covers -- http://localhost:3000 orbit cortex   # only some
 ```

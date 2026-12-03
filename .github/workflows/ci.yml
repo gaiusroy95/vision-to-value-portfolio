@@ -70,12 +70,10 @@ jobs:
             nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
 
       - name: Build the production application
-        # CONTACT_EMAIL is a public test address, not a secret. It must match
-        # the value the e2e servers use at runtime (playwright.config.ts),
-        # because prerendered pages contain it (see .env.example).
-        env:
-          CONTACT_EMAIL: hello@portfolio.test
-        run: npm run build
+        # Production build with the e2e configuration (scripts/build-e2e.mjs):
+        # provider keys empty and CONTACT_EMAIL set to the public test address
+        # the e2e servers use, because prerendered pages contain these values.
+        run: npm run build:e2e
 
       - name: Install Playwright browser dependencies
         # The tests use the Google Chrome channel. GitHub's Ubuntu runners ship

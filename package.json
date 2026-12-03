@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:e2e": "node scripts/build-e2e.mjs",
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -48,6 +49,6 @@
   },
   "description": "From Vision to Value — portfolio of a Software, AI & Digital Product Engineer.",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=20.9.0 <25"
   }
 }
