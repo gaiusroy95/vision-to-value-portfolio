@@ -46,7 +46,7 @@ export const primaryNav: readonly NavItem[] = [
   {
     label: "Contact",
     href: routes.contact,
-    status: "preview",
+    status: "live",
     description: "Start a project",
   },
 ];

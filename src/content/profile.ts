@@ -72,6 +72,9 @@ export const profile = {
    * Entries with invalid, non-https or placeholder URLs are hidden automatically
    * (src/lib/content/links.ts). Example:
    *   verified({ platform: "github", label: "GitHub", href: "https://github.com/<handle>" }),
+   *   verified({ platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/<handle>" }),
+   *   verified({ platform: "onlinejobs", label: "OnlineJobs.ph", href: "https://www.onlinejobs.ph/jobseekers/info/<id>" }),
+   * The email address is never stored here: it comes from CONTACT_EMAIL.
    */
   links: [] as Field<ProfileLink>[],
   /**

@@ -64,7 +64,7 @@ All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the t
 | Expertise | What I build. | Three areas, one goal: products that keep working after launch. |
 | Approach | *A rough idea* **becomes a running product.** | Four stages, each with clear decisions and deliverables. |
 | About | — | [[DRAFT: short personal narrative]] |
-| Contact | Have something in *low resolution?* | Tell me what you're trying to build. I'll reply within [[DRAFT: response time]]. |
+| Contact | *Have a vision?* **Let's turn it into value.** | Tell me what you're working on: a role, a product, a collaboration or a process to automate. (Response time shown only when verified; ADR 0014.) |
 | Colophon | How this site is built. | The first case study is the one you're reading. |
 
 ---

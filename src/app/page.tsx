@@ -1,4 +1,5 @@
 import { AboutIntro } from "@/components/sections/home/AboutIntro";
+import { ContactSection } from "@/components/sections/home/ContactSection";
 import { ExpertiseSection } from "@/components/sections/home/ExpertiseSection";
 import { Hero } from "@/components/sections/home/Hero";
 import { ProcessSection } from "@/components/sections/home/ProcessSection";
@@ -18,6 +19,7 @@ export default function HomePage() {
     getSelectedWork().length > 0 ? "work" : null,
     "process",
     "expertise",
+    "contact",
   ].filter((id): id is string => id !== null);
   const indexOf = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
 
@@ -28,6 +30,7 @@ export default function HomePage() {
       {sections.includes("work") && <SelectedWork index={indexOf("work")} />}
       <ProcessSection index={indexOf("process")} />
       <ExpertiseSection index={indexOf("expertise")} />
+      <ContactSection index={indexOf("contact")} />
     </>
   );
 }

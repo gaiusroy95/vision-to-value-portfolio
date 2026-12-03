@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BrandLockup } from "@/components/brand/Brand";
 import { Col, Grid } from "@/components/layout/Grid";
 import { Container } from "@/components/layout/Container";
+import { HideOnPaths } from "@/components/layout/HideOnPaths";
 import {
   AvailabilityIndicator,
   EmailLink,
@@ -20,6 +21,9 @@ import { resolveAvailability } from "@/lib/content/availability";
 import { resolveProfessionalLinks, toMailto } from "@/lib/content/links";
 import { getContactEmail } from "@/lib/server/contact";
 
+/** Pages that close with their own contact section (ADR 0014). */
+const STATEMENT_HIDDEN_ON = ["/", routes.contact] as const;
+
 /**
  * Global footer (DESIGN_SYSTEM §7.5) — a closing statement, not a link dump.
  * The Vector runs from the question to the call to action: the page itself
@@ -35,35 +39,42 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border">
       <Container>
-        {/* ── Closing statement ─────────────────────────────── */}
-        <section aria-labelledby="footer-statement" className="py-section-s">
-          <Label as="p">{footerCopy.eyebrow}</Label>
-          <Heading as="h2" id="footer-statement" size="display-l" className="mt-6 max-w-statement">
-            {footerCopy.statement} <span className="text-fg-muted">{footerCopy.resolution}</span>
-          </Heading>
+        {/* ── Closing statement (hidden where the page ends with its own CTA) ── */}
+        <HideOnPaths paths={STATEMENT_HIDDEN_ON}>
+          <section aria-labelledby="footer-statement" className="py-section-s">
+            <Label as="p">{footerCopy.eyebrow}</Label>
+            <Heading
+              as="h2"
+              id="footer-statement"
+              size="display-l"
+              className="mt-6 max-w-statement"
+            >
+              {footerCopy.statement} <span className="text-fg-muted">{footerCopy.resolution}</span>
+            </Heading>
 
-          <Grid className="mt-12 items-center gap-y-8 md:mt-16">
-            <Col area="title" className="hidden sm:block">
-              <Vector />
-            </Col>
-            {contactLinkable && (
-              <Col area="aside" className="md:justify-self-start">
-                <ButtonLink href={routes.contact} size="lg">
-                  {footerCopy.cta}
-                </ButtonLink>
+            <Grid className="mt-12 items-center gap-y-8 md:mt-16">
+              <Col area="title" className="hidden sm:block">
+                <Vector />
               </Col>
+              {contactLinkable && (
+                <Col area="aside" className="md:justify-self-start">
+                  <ButtonLink href={routes.contact} size="lg">
+                    {footerCopy.cta}
+                  </ButtonLink>
+                </Col>
+              )}
+            </Grid>
+
+            {(availability || toMailto(email)) && (
+              <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-12">
+                <AvailabilityIndicator availability={availability} />
+                <EmailLink href={toMailto(email)} email={email} label={footerCopy.emailLabel} />
+              </div>
             )}
-          </Grid>
+          </section>
 
-          {(availability || toMailto(email)) && (
-            <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-12">
-              <AvailabilityIndicator availability={availability} />
-              <EmailLink href={toMailto(email)} email={email} label={footerCopy.emailLabel} />
-            </div>
-          )}
-        </section>
-
-        <Divider />
+          <Divider />
+        </HideOnPaths>
 
         {/* ── Index & elsewhere ─────────────────────────────── */}
         <Grid className="gap-y-12 py-12 md:py-16">

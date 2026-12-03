@@ -40,7 +40,7 @@ Goal: in 10 seconds, communicate *who, what, for whom, and where the proof is.*
 | 3 | How I work (ADR 0012) | five-stage tablist + "Resolution" visualisation | One sentence and the deliverables per stage, linking to `/approach`. |
 | 4 | Expertise | `split-uneven` | Three clusters (Products · Intelligence · Foundations), plain-language, each linking to proof. |
 | 5 | From the Lab | `rail-content` | One featured experiment, embedded and usable in place (lazy-loaded). |
-| 6 | Closing CTA | `offset-hero` | "Have something in low resolution?" + contact button + availability status (draft field). |
+| 6 | Closing contact (ADR 0014) | index + statement + opportunity rows | "Have a vision? Let's turn it into value." + five opportunity links (`/contact?type=…`) + "Start a conversation" + availability (verified only). The footer statement is hidden on this page. |
 
 ### 2.2 Work index `/work`
 - Page title + one-line framing. Filter by capability (URL query param, `?capability=ai`), progressive enhancement (works without JS as links).
@@ -109,9 +109,13 @@ No skill bars, ratings, or logo walls. Technologies appear only as plain text li
 *Original specification:* Short narrative (draft), working principles, location/timezone & languages (draft), education/experience **only from verified fields**, CV download (draft-gated file), profile links. No portrait required. If added, treated as a neutral, ungimmicky photo.
 
 ### 2.8 Contact `/contact`
-- Structured enquiry form: name, email, enquiry type (Project · MVP · Partnership · Employment · Other), budget range (optional, draft options), timeline (optional), message.
-- Server-side validation, honeypot + rate limiting (no third-party CAPTCHA by default), transactional email delivery, success state with expected response time (draft).
-- Direct email fallback shown as text (draft field; never hard-coded in source).
+*Updated by ADR 0014.* Live. h1 is the transformation headline "Have a vision? Let's turn it into value."
+- Form: opportunity type (full-time remote · long-term collaboration · freelance · startup product · AI & automation; preselected from `?type=` or `?intent=`), name, email, company (optional), project or job description, timeline (optional).
+- Mode by configuration at request time: **deliver** (Resend; success only when the provider accepts), **mailto** (visitor's email app; says nothing was sent), **none** (form hidden, honest message).
+- Shared validator (client + server), honeypot, time trap, same-origin and size checks, per-visitor and daily limits; nothing stored.
+- Aside: availability and response time (verified only), email (from `CONTACT_EMAIL`), valid professional links (GitHub, LinkedIn, OnlineJobs.ph…), what happens next.
+
+*Original specification:* Structured enquiry form with enquiry type (Project · MVP · Partnership · Employment · Other), budget range, timeline and message; server-side validation, honeypot + rate limiting, transactional email; direct email fallback.
 
 ### 2.9 Colophon `/colophon`
 The site as case study #0: stack, architecture diagram, design system summary, performance budgets and current measurements, accessibility statement, open-source credits (fonts, libraries), link to repository (if public; draft).

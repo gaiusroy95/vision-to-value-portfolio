@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3210;
+const MAILTO_PORT = 3211;
 
 /**
  * End-to-end tests against a production build. Uses the locally installed
@@ -29,11 +30,30 @@ export default defineConfig({
     },
     { name: "mobile", use: { ...devices["Pixel 7"], channel: "chrome" } },
   ],
-  webServer: {
-    command: `npm run start -- -p ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
-    env: { ANTHROPIC_API_KEY: "" },
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      // Main server. Contact delivery is "configured" with fake credentials so
+      // the form renders in deliver mode; every e2e test mocks /api/contact,
+      // so nothing reaches the email provider.
+      command: `npm run start -- -p ${PORT}`,
+      url: `http://localhost:${PORT}`,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        ANTHROPIC_API_KEY: "",
+        RESEND_API_KEY: "re_e2e_not_a_real_key",
+        CONTACT_EMAIL: "hello@portfolio.test",
+        CONTACT_FROM_EMAIL: "Portfolio <form@portfolio.test>",
+      },
+      timeout: 120_000,
+    },
+    {
+      // Same build without provider credentials: the contact page falls back
+      // to the visitor's email app (mailto mode).
+      command: `npm run start -- -p ${MAILTO_PORT}`,
+      url: `http://localhost:${MAILTO_PORT}`,
+      reuseExistingServer: !process.env.CI,
+      env: { ANTHROPIC_API_KEY: "", RESEND_API_KEY: "", CONTACT_EMAIL: "hello@portfolio.test" },
+      timeout: 120_000,
+    },
+  ],
 });

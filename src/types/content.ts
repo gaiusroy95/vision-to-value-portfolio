@@ -30,6 +30,7 @@ export type ProfilePlatform =
   | "mastodon"
   | "stackoverflow"
   | "upwork"
+  | "onlinejobs"
   | "website"
   | "other";
 

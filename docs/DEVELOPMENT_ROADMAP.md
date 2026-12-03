@@ -74,6 +74,7 @@ Build in this order (highest proof per effort first):
 - **Exit:** each experiment passes a11y and performance budgets on its own route; AI route has cost alerts and abuse tests.
 
 ## Phase 6 — Contact & Integrations
+- [x] **Contact** *(delivered as "Phase 15", ADR 0014)*: `/contact` (live) with deliver / mailto / none modes by configuration, shared validator, honeypot, time trap, rate and daily limits, Resend delivery that never reports a false success, homepage closing section, unit, integration and e2e tests (including axe).
 - Contact form server action: validation (Zod), honeypot, rate limit, transactional email, auto-acknowledgement (optional), error states.
 - Privacy-friendly analytics; conversion events (CTA clicks, form submit) without personal data.
 - **Exit:** end-to-end tested form; privacy notice reflects actual data handling.

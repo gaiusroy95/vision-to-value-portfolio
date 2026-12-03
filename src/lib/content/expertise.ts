@@ -14,7 +14,7 @@ import {
 /** In-page anchor for an objective on /expertise. */
 export const objectiveHref = (id: ObjectiveId) => `${routes.expertise}#${id}`;
 
-/** Contact link carrying the objective as intent (read by the enquiry form in Phase 6). */
+/** Contact link carrying the objective as intent (preselects the opportunity type on /contact). */
 export const objectiveContactHref = (id: ObjectiveId) => `${routes.contact}?intent=${id}`;
 
 export interface RelatedWork {

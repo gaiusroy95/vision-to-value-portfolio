@@ -15,6 +15,20 @@ const serverSchema = z.object({
   CONTACT_EMAIL: z.preprocess(emptyToUndefined, z.email().optional()),
   ANTHROPIC_API_KEY: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
   RESEND_API_KEY: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
+  // Sender for contact emails, on a domain verified with the provider, e.g.
+  // "Portfolio <hello@yourdomain.com>". Required for delivery (ADR 0014).
+  CONTACT_FROM_EMAIL: z.preprocess(
+    emptyToUndefined,
+    z
+      .string()
+      .regex(
+        /^(?:[^<>\r\n]{1,80} <)?[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}>?$/i,
+        "Use name@domain or Name <name@domain>",
+      )
+      .optional(),
+  ),
+  CONTACT_RATE_LIMIT: intInRange(1, 20, 3),
+  CONTACT_DAILY_LIMIT: intInRange(1, 1000, 50),
 
   // Cortex live mode (Lab). Cost controls are bounded even if misconfigured.
   CORTEX_MODEL: z.preprocess(emptyToUndefined, z.string().min(1).default("claude-opus-5-5")),
@@ -40,6 +54,9 @@ const parsed = serverSchema.safeParse({
   CONTACT_EMAIL: process.env.CONTACT_EMAIL,
   ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
   RESEND_API_KEY: process.env.RESEND_API_KEY,
+  CONTACT_FROM_EMAIL: process.env.CONTACT_FROM_EMAIL,
+  CONTACT_RATE_LIMIT: process.env.CONTACT_RATE_LIMIT,
+  CONTACT_DAILY_LIMIT: process.env.CONTACT_DAILY_LIMIT,
   CORTEX_MODEL: process.env.CORTEX_MODEL,
   CORTEX_EFFORT: process.env.CORTEX_EFFORT,
   CORTEX_MAX_TOKENS: process.env.CORTEX_MAX_TOKENS,
@@ -63,6 +80,11 @@ export const serverEnv = {
   contactEmail: parsed.data.CONTACT_EMAIL,
   anthropicApiKey: parsed.data.ANTHROPIC_API_KEY,
   resendApiKey: parsed.data.RESEND_API_KEY,
+  contact: {
+    from: parsed.data.CONTACT_FROM_EMAIL,
+    ratePerTenMinutes: parsed.data.CONTACT_RATE_LIMIT,
+    dailyLimit: parsed.data.CONTACT_DAILY_LIMIT,
+  },
   cortex: {
     model: parsed.data.CORTEX_MODEL,
     effort: parsed.data.CORTEX_EFFORT,
@@ -83,5 +105,7 @@ export const serverEnv = {
 export const serverFeatures = {
   labAi: Boolean(parsed.data.ANTHROPIC_API_KEY),
   assistantAi: Boolean(parsed.data.ANTHROPIC_API_KEY) && parsed.data.ASSISTANT_AI === "on",
-  contactDelivery: Boolean(parsed.data.RESEND_API_KEY && parsed.data.CONTACT_EMAIL),
+  contactDelivery: Boolean(
+    parsed.data.RESEND_API_KEY && parsed.data.CONTACT_EMAIL && parsed.data.CONTACT_FROM_EMAIL,
+  ),
 } as const;

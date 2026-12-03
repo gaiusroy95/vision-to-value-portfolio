@@ -376,6 +376,9 @@ Header text button ("Ask" / "Ask the portfolio") with a small hollow square mark
 ### 7.9c About (ADR 0013)
 `CareerTimeline`: period rail (mono label) + content column whose left hairline is the spine; square markers centred on it (solid = current role, hollow = past; never lime); role in display heading-m, organisation with optional verified external link, kind/location, summary, highlights. Most recent first. About sections use a 4/8 split (header left, content right) and only render with genuine content.
 
+### 7.9d Contact (ADR 0014)
+`ContactForm`: opportunity type as a bordered radio list (square marker, solid when selected; focus ring on the row), then labelled fields (`min-h-11`, `border-border-control`, `bg-bg`), hints and errors below each field (`status-danger` text + `aria-invalid`), and an error summary (`role="alert"`, focused, links to fields). One lime action: the submit button (or "Open in your email app" in mailto mode). Result states: *Sent* (live badge; only after the provider accepts), *Not sent yet* (info badge, mailto), *Not sent* (danger border, form kept, email fallback). `ContactSection` (homepage close): index + statement, opportunity rows with arrow, primary CTA + availability; the footer statement is hidden on `/` and `/contact`.
+
 ### 7.10 Planned components (later phases)
 
 `Breadcrumbs` (Phase 4) · `WorkIndexRow`, `CaseStudyHeader`, `StageSection`, `SpecTable`, `OutcomeStatement`, `EngineeringNote`, `Figure`, `CodeBlock`, `Callout`, `CapabilityCluster`, `ProcessStep` (Phases 3–4) · `LabFrame`, form fields, `ThemeToggle` (Phases 5–6). They must be built from the tokens, variants and primitives above.

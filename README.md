@@ -88,6 +88,8 @@ The homepage's "How I work" section and `/approach` (alias `/process`) present t
 
 `/about` and the homepage introduction read every personal fact from `src/content/profile.ts`. Sections stay hidden in production until their fields are `verified(...)`: name, introduction, location, years of experience, the experience timeline, education, collaboration, career direction and availability. To add a résumé, put the PDF in `/public` and set `cvFile: verified("/resume.pdf")`; to add a photo, place an authentic image in `/public` and set `portrait: verified({ src, alt, width, height })`. Both render only when the file exists. See ADR 0013.
 
+`/contact` picks its mode from configuration at request time. With `RESEND_API_KEY`, `CONTACT_EMAIL` and `CONTACT_FROM_EMAIL` set, the form sends email and reports success only when the provider accepts it. With only `CONTACT_EMAIL`, it prepares the message for the visitor's own email app and says nothing was sent. With neither, the form is hidden. Add GitHub, LinkedIn or OnlineJobs.ph links in `src/content/profile.ts`; only valid URLs appear. See ADR 0014.
+
 ## Design system
 
 - **Preview:** <http://localhost:3000/dev/design-system> (development only; returns 404 in production). It shows every color (with live contrast grades), type size, spacing step, layout pattern, component, interaction state and motion.
@@ -133,13 +135,16 @@ Tailwind's default palette and scales are removed: only design tokens (`bg-bg`, 
 
 Defined and documented in [`.env.example`](.env.example), validated at startup by [`src/config/env.ts`](src/config/env.ts) (public) and [`src/config/env.server.ts`](src/config/env.server.ts) (server-only). Invalid values fail fast with a readable error.
 
-| Variable                     | Scope               | Purpose                                                          |
-| ---------------------------- | ------------------- | ---------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`       | public (build time) | Canonical origin for metadata and sitemap                        |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | public (build time) | `true` only in production; otherwise `noindex` + robots disallow |
-| `CONTACT_EMAIL`              | server              | Public contact address (omitted from UI when empty)              |
-| `ANTHROPIC_API_KEY`          | server              | Lab AI experiment (Phase 5)                                      |
-| `RESEND_API_KEY`             | server              | Contact form delivery (Phase 6)                                  |
+| Variable                     | Scope               | Purpose                                                                 |
+| ---------------------------- | ------------------- | ----------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`       | public (build time) | Canonical origin for metadata and sitemap                               |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | public (build time) | `true` only in production; otherwise `noindex` + robots disallow        |
+| `CONTACT_EMAIL`              | server              | Public contact address (omitted from UI when empty)                     |
+| `ANTHROPIC_API_KEY`          | server              | Lab AI experiment (Phase 5)                                             |
+| `RESEND_API_KEY`             | server              | Contact form delivery (with `CONTACT_EMAIL` + `CONTACT_FROM_EMAIL`)     |
+| `CONTACT_FROM_EMAIL`         | server              | Verified sender for contact email, e.g. `Portfolio <hello@your-domain>` |
+| `CONTACT_RATE_LIMIT`         | server              | Messages per visitor per 10 minutes (default 3)                         |
+| `CONTACT_DAILY_LIMIT`        | server              | Messages per day for the whole site (default 50)                        |
 
 Never commit `.env.local` or any real secret.
 

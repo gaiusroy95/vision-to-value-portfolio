@@ -57,10 +57,4 @@ export const previewPageCopy: Partial<
     title: "How I work.",
     lede: "Working principles, background and the way projects run, published once every detail is verified.",
   },
-  [routes.contact]: {
-    index: "05",
-    eyebrow: "Contact",
-    title: "Have something in low resolution?",
-    lede: "Tell me what you're trying to build. The project enquiry form is being built.",
-  },
 };

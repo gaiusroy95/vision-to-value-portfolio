@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { notFound } from "next/navigation";
 
 import { BrandLockup, BrandMark, Wordmark } from "@/components/brand";
@@ -45,6 +47,8 @@ import {
 } from "@/components/ui";
 import { CareerTimeline } from "@/components/sections/about/CareerTimeline";
 import { ChartSpecimens } from "@/features/design-system-preview/charts";
+import { ContactSection } from "@/components/sections/home/ContactSection";
+import { ContactForm } from "@/features/contact/ContactForm";
 import { MotionLab, ReducedMotionStatus, Swatch } from "@/features/design-system-preview/client";
 import { PreviewSection, Specimen } from "@/features/design-system-preview/Specimen";
 import { linkable, primaryNav } from "@/config/navigation";
@@ -1008,6 +1012,54 @@ export default function DesignSystemPreviewPage() {
               },
             ]}
           />
+        </Specimen>
+      </PreviewSection>
+      {/* ── Contact (Phase 15, ADR 0014) ─────────────────────────── */}
+      <PreviewSection
+        id="contact"
+        index="22"
+        title="Contact"
+        description="ContactForm in each mode and result state, and the homepage closing section. The address shown is a specimen (portfolio.test); the real one comes only from CONTACT_EMAIL."
+      >
+        <Specimen label="ContactForm · deliver mode, idle (submit to see validation errors)">
+          <Suspense fallback={null}>
+            <ContactForm mode="deliver" email="hello@portfolio.test" />
+          </Suspense>
+        </Specimen>
+        <Specimen label="ContactForm · sent (only after the provider accepted the message)">
+          <Suspense fallback={null}>
+            <ContactForm
+              mode="deliver"
+              email={null}
+              initialStatus={{ kind: "sent", email: "alex@company.io" }}
+            />
+          </Suspense>
+        </Specimen>
+        <Specimen label="ContactForm · delivery failed (form kept, email fallback offered)">
+          <Suspense fallback={null}>
+            <ContactForm
+              mode="deliver"
+              email="hello@portfolio.test"
+              initialStatus={{ kind: "failed", message: "The email service didn't accept it." }}
+            />
+          </Suspense>
+        </Specimen>
+        <Specimen label="ContactForm · mailto mode, message prepared (nothing sent)">
+          <Suspense fallback={null}>
+            <ContactForm
+              mode="mailto"
+              email="hello@portfolio.test"
+              initialStatus={{
+                kind: "mailto",
+                href: "mailto:hello@portfolio.test?subject=Portfolio%20enquiry",
+                text: "Specimen message",
+                truncated: true,
+              }}
+            />
+          </Suspense>
+        </Specimen>
+        <Specimen label="ContactSection · homepage closing section">
+          <ContactSection index="05" />
         </Specimen>
       </PreviewSection>
       {/* ── Charts & product frames (ADR 0009) ───────────────────── */}
