@@ -206,7 +206,7 @@ export const processStages: readonly ProcessStage[] = [
       {
         project: "pulse",
         title: "Pulse: within budget, measured",
-        text: "The page's first-load JavaScript was measured at 153 KB against a 180 KB budget, and a check for sideways scrolling now runs on every Lab page after one slipped through on phones.",
+        text: "The page's first-load JavaScript was measured at 164 KB against a 180 KB budget, and a check for sideways scrolling now runs on every Lab page after one slipped through on phones.",
         href: work("pulse", "value"),
       },
     ],

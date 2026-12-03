@@ -17,7 +17,7 @@ export default function ErrorPage({ error, retry }: ErrorPageProps) {
       : undefined;
 
   useEffect(() => {
-    // Replace with an error-tracking service in Phase 8.
+    // Browser console only; connect an error-tracking service here if one is added.
     console.error(error);
   }, [error]);
 

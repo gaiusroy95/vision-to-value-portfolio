@@ -55,8 +55,6 @@ export const profile = {
   responseTime: draft<string | Unset>(null, 'e.g. "two business days"'),
   /** Résumé PDF under /public, e.g. "/resume.pdf". The button shows only when verified AND the file exists. */
   cvFile: draft<string | Unset>(null, "Path to résumé PDF in /public, e.g. /resume.pdf"),
-  typicalStack: draft<string[]>([], "Technologies actually used in delivered work"),
-  budgetRanges: draft<string[]>([], "Contact form budget options"),
   /**
    * Optional authentic photograph under /public, e.g. { src: "/portrait.jpg",
    * alt: "…", width: 1200, height: 1500 }. Shown only when verified AND the

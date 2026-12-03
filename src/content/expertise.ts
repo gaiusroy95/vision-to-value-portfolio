@@ -204,8 +204,8 @@ export const objectives: readonly BusinessObjective[] = [
   {
     id: "improve-my-software",
     title: "Improve my software",
-    shortLabel: "Modernization",
-    scope: "Modernization, performance, reliability, maintenance.",
+    shortLabel: "Modernisation",
+    scope: "Modernisation, performance, reliability, maintenance.",
     promise:
       "Make an existing system faster, safer and easier to change, without stopping the business for a rewrite.",
     problems: [
@@ -214,8 +214,8 @@ export const objectives: readonly BusinessObjective[] = [
       "The people who built it have moved on, and so has the knowledge.",
     ],
     offers: [
-      "Codebase audits with a prioritized improvement plan",
-      "Incremental modernization, one module at a time",
+      "Codebase audits with a prioritised improvement plan",
+      "Incremental modernisation, one module at a time",
       "Performance and reliability improvements",
       "Ongoing maintenance and dependency updates",
     ],
@@ -238,7 +238,7 @@ export const objectives: readonly BusinessObjective[] = [
       },
     ],
     deliverables: [
-      "Audit report with prioritized findings",
+      "Audit report with prioritised findings",
       "Before-and-after measurements",
       "Test suite and automated checks",
       "Maintenance plan",

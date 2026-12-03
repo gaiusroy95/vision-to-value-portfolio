@@ -92,7 +92,7 @@ export const projects: readonly Project[] = [
       {
         decision: "Clear Tailwind's default theme and guard it at build time",
         rationale: "Only design-system tokens should exist, so off-brand values can't creep in.",
-        tradeOff: "Every new size or color must be added to the token file deliberately.",
+        tradeOff: "Every new size or colour must be added to the token file deliberately.",
       },
       {
         decision: "Native <dialog> for the mobile menu",
@@ -111,13 +111,13 @@ export const projects: readonly Project[] = [
       {
         statement: "Desktop homepage performance score",
         metric: "100",
-        source: "Lighthouse 12.8.2, desktop preset, local production build, 2026-12-02 (ADR 0004)",
+        source: "Lighthouse 12.8.2, desktop preset, local production build, 2026-12-03 (ADR 0004)",
       },
       {
         statement: "Homepage accessibility score",
         metric: "100",
         source:
-          "Lighthouse 12.8.2, mobile and desktop, local production build, 2026-12-02 (ADR 0004)",
+          "Lighthouse 12.8.2, mobile and desktop, local production build, 2026-12-03 (ADR 0004)",
       },
     ],
     media: {
@@ -274,7 +274,7 @@ export const projects: readonly Project[] = [
         statement: "held-out questions with the answering passage ranked first",
         metric: "10 / 10",
         source:
-          "Held-out evaluation set (10 questions, written after tuning), Vitest run on 2026-12-02 — tests/unit/cortex/engine.test.ts. Small corpus of 21 passages.",
+          "Held-out evaluation set (10 questions, written after tuning), Vitest run on 2026-12-03 — tests/unit/cortex/engine.test.ts. Small corpus of 21 passages.",
       },
       {
         statement: "development questions with the answering passage ranked first",
@@ -283,10 +283,10 @@ export const projects: readonly Project[] = [
           "Development evaluation set (20 questions) used during tuning, so in-sample; same run. Three out-of-scope questions correctly retrieved nothing.",
       },
       {
-        statement: "automated tests passing: 37 unit and integration tests, 12 end-to-end runs",
-        metric: "49 / 49",
+        statement: "automated tests passing: 33 unit and integration tests, 12 end-to-end runs",
+        metric: "45 / 45",
         source:
-          "Vitest 5.1.2 (37 tests, including the route handler with a mocked SDK) and Playwright (6 scenarios on desktop and mobile Chrome against a production build), 2026-12-02.",
+          "Vitest 5.1.2 (33 tests: engine 16, rate limiter 5, route handler with a mocked SDK 12) and Playwright (6 scenarios on desktop and mobile Chrome against a production build), 2026-12-03.",
       },
     ],
     media: {
@@ -478,19 +478,19 @@ export const projects: readonly Project[] = [
         statement: "demonstration scenarios end in their expected state, identically on every run",
         metric: "14 / 14",
         source:
-          "Vitest 5.1.2, tests/unit/flowpilot/execute.test.ts, 2026-12-02: each scenario of the three workflows is run and compared, and every run is repeated to check determinism.",
+          "Vitest 5.1.2, tests/unit/flowpilot/execute.test.ts, 2026-12-03: each scenario of the three workflows is run and compared, and every run is repeated to check determinism.",
       },
       {
         statement: "FlowPilot tests passing: 55 unit tests and 17 end-to-end runs",
         metric: "72 / 72",
         source:
-          "Vitest 5.1.2 (engine, validation, parser and editor reducer) and Playwright (9 scenarios on desktop and mobile Chrome against a production build; pointer dragging runs on desktop only), 2026-12-02.",
+          "Vitest 5.1.2 (engine, validation, parser and editor reducer) and Playwright (9 scenarios on desktop and mobile Chrome against a production build; pointer dragging runs on desktop only), 2026-12-03.",
       },
       {
-        statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
-        metric: "169 KB",
+        statement: "of JavaScript on first load, at the 180 KB budget for Lab pages",
+        metric: "180 KB",
         source:
-          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout; link prefetching later adds 14 KB for linked pages.",
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-03. Includes the framework and site layout; link prefetching later adds 21 KB for linked pages. Since 2026-12-03 the measurement includes about 0.5 KB of security headers per script.",
       },
     ],
     media: {
@@ -630,20 +630,20 @@ export const projects: readonly Project[] = [
         statement:
           "unit tests passing: catalog data, filters, variants, cart limits, totals and checkout validation",
         metric: "18 / 18",
-        source: "Vitest 5.1.2, tests/unit/maison/shop.test.ts, 2026-12-02.",
+        source: "Vitest 5.1.2, tests/unit/maison/shop.test.ts, 2026-12-03.",
       },
       {
         statement:
           "end-to-end runs passing, with no automatic accessibility violations in four states",
         metric: "10 / 10",
         source:
-          "Playwright, 5 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the catalog, a product, the open cart and checkout errors, 2026-12-02. Automated checks find only part of all accessibility issues.",
+          "Playwright, 5 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the catalog, a product, the open cart and checkout errors, 2026-12-03. Automated checks find only part of all accessibility issues.",
       },
       {
         statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
-        metric: "155 KB",
+        metric: "165 KB",
         source:
-          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-03. Includes the framework and site layout. Since 2026-12-03 the measurement includes about 0.5 KB of security headers per script.",
       },
     ],
     media: {
@@ -771,20 +771,20 @@ export const projects: readonly Project[] = [
         statement:
           "unit tests passing: data consistency, analytics reconciliation, filters and updates",
         metric: "13 / 13",
-        source: "Vitest 5.1.2, tests/unit/orbit/analytics.test.ts, 2026-12-02.",
+        source: "Vitest 5.1.2, tests/unit/orbit/analytics.test.ts, 2026-12-03.",
       },
       {
         statement:
           "end-to-end runs passing, with no automatic accessibility violations in three states",
         metric: "8 / 8",
         source:
-          "Playwright, 4 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the dashboard, a chart's table view and the open account drawer, 2026-12-02.",
+          "Playwright, 4 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the dashboard, a chart's table view and the open account drawer, 2026-12-03.",
       },
       {
         statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
-        metric: "153 KB",
+        metric: "163 KB",
         source:
-          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-03. Includes the framework and site layout. Since 2026-12-03 the measurement includes about 0.5 KB of security headers per script.",
       },
     ],
     media: {
@@ -911,20 +911,20 @@ export const projects: readonly Project[] = [
       {
         statement: "unit tests passing: ledger consistency, budgets, pace, filters and validation",
         metric: "11 / 11",
-        source: "Vitest 5.1.2, tests/unit/finora/finance.test.ts, 2026-12-02.",
+        source: "Vitest 5.1.2, tests/unit/finora/finance.test.ts, 2026-12-03.",
       },
       {
         statement:
           "end-to-end runs passing, with no automatic accessibility violations in two states",
         metric: "8 / 8",
         source:
-          "Playwright, 4 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the overview and a budget validation error, 2026-12-02.",
+          "Playwright, 4 scenarios on desktop and mobile Chrome against a production build; axe-core 4.14.1 (WCAG 2.0–2.2 A/AA rules) on the overview and a budget validation error, 2026-12-03.",
       },
       {
         statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
-        metric: "153 KB",
+        metric: "163 KB",
         source:
-          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-03. Includes the framework and site layout. Since 2026-12-03 the measurement includes about 0.5 KB of security headers per script.",
       },
     ],
     media: {
@@ -1057,19 +1057,19 @@ export const projects: readonly Project[] = [
         statement:
           "unit tests passing: determinism, health, propagation, incident hysteresis and reset",
         metric: "10 / 10",
-        source: "Vitest 5.1.2, tests/unit/pulse/simulation.test.ts, 2026-12-02.",
+        source: "Vitest 5.1.2, tests/unit/pulse/simulation.test.ts, 2026-12-03.",
       },
       {
         statement: "end-to-end runs passing, with no automatic accessibility violations",
         metric: "4 / 4",
         source:
-          "Playwright, 2 scenarios (outage → incidents → recovery; pause, real measurements, reset) on desktop and mobile Chrome against a production build, with axe-core 4.14.1, 2026-12-02.",
+          "Playwright, 2 scenarios (outage → incidents → recovery; pause, real measurements, reset) on desktop and mobile Chrome against a production build, with axe-core 4.14.1, 2026-12-03.",
       },
       {
         statement: "of JavaScript on first load, within the 180 KB budget for Lab pages",
-        metric: "153 KB",
+        metric: "164 KB",
         source:
-          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads, 2026-12-02.",
+          "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-03. Since 2026-12-03 the measurement includes about 0.5 KB of security headers per script.",
       },
     ],
     media: {

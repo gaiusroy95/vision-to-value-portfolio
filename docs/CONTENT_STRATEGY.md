@@ -101,28 +101,29 @@ All copy below is **DRAFT** and is to be refined in Phase 3. Headlines use the t
 
 | Field | Status | Notes |
 |---|---|---|
-| `fullName` | **DRAFT** | Display name, used in title/JSON-LD |
-| `shortBio` | **DRAFT** | 1–2 sentences |
-| `longBio` | **DRAFT** | About page narrative |
-| `location` / `timezone` | **DRAFT** | Shown as "Based in X · works with teams in Y" |
-| `languages` | **DRAFT** | Spoken languages |
-| `availability` | **DRAFT** | e.g. open / limited / booked, plus date |
-| `engagementTypes` | **DRAFT** | Freelance, contract, full-time, partnership |
-| `contactEmail` | **DRAFT** | Never hard-coded in components; never committed if the owner prefers env-based config |
-| `responseTime` | **DRAFT** | |
-| `profiles` | **DRAFT** | GitHub, LinkedIn, etc. |
-| `cvFile` | **DRAFT** | PDF path |
-| `experience[]` | **DRAFT** | Employers, roles, dates: **verified entries only are rendered** |
-| `education[]` | **DRAFT** | Same rule |
-| `typicalStack` | **DRAFT** | Technologies actually used |
-| `budgetRanges` | **DRAFT** | Contact form options |
-| `processDurations` | **DRAFT** | Approach page timings |
-| `portrait` | **DRAFT (optional)** | |
+| `brandName`, `identity`, `philosophy` | **VERIFIED** | Owner-provided |
+| `fullName` | DRAFT | Display name (About heading, assistant). Not used in structured data until verified |
+| `shortBio` | DRAFT | 1–2 sentences (homepage introduction) |
+| `longBio` | DRAFT | About page introduction, 1–3 paragraphs |
+| `yearsOfExperience` | DRAFT | Whole years; shown only when verified |
+| `careerDirection` | DRAFT | What you want to work on next |
+| `collaboration` | DRAFT | 2–4 points on how you work with others |
+| `location` / `timezone` / `languages` | DRAFT | About page facts |
+| `availability` | DRAFT | `open`, `limited` or `unavailable`, plus the date confirmed |
+| `engagementTypes` | DRAFT | Freelance, contract, full-time, partnership |
+| `responseTime` | DRAFT | e.g. "two business days" (contact page, About) |
+| `cvFile` | DRAFT | PDF path in `/public`; the button needs the file too |
+| `portrait` | DRAFT (optional) | Authentic photo only; needs the file too |
+| `links[]` | per entry | GitHub, LinkedIn, OnlineJobs.ph…; valid https URLs only |
+| `experience[]`, `education[]` | per entry | **Only verified entries render** |
+| Contact email | env var | `CONTACT_EMAIL`, never stored in source |
+
+How to edit each field: [USER_GUIDE.md](USER_GUIDE.md).
 
 ### 6.3 Rendering rules for draft content
 
 - **Development/preview:** draft values render wrapped in `DraftMarker` (amber dashed outline + `DRAFT` label).
-- **Production:** draft values are **not rendered**. Components must have a graceful omission path (e.g. no location line rather than a placeholder). The build emits a draft report and **fails** if a page marked `requiresVerified` would render without its required fields.
+- **Production:** draft values are **not rendered**. Components must have a graceful omission path (e.g. no location line rather than a placeholder). Pending drafts are listed on the development-only page `/dev/drafts` (and in `collectDrafts()`); the build does not fail on drafts, because every section has an omission path.
 - In documentation and MDX, unknown facts are written as `[[DRAFT: description]]`; a lint step blocks these from production builds.
 
 ---

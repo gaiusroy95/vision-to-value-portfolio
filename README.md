@@ -2,7 +2,17 @@
 
 Portfolio website of a Software, AI & Digital Product Engineer. It is built to demonstrate engineering through working functionality, not just marketing claims.
 
-> **Status:** Design system and global layout are implemented: brand mark, header, mobile menu and footer. The homepage hero is live: Canvas 2D on desktop, static SVG elsewhere. Other primary pages are honest “in preparation” previews until their content lands. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
+> **Status (2026-12-03):** feature-complete and production-ready pending your configuration. All public pages are live: Home, Work (six case studies), Expertise, Lab (nine working exhibits), Approach, About and Contact, plus the portfolio assistant. Personal information you haven't verified yet stays hidden. The site hasn't been deployed or pushed to GitHub yet. See [docs/FINAL_RELEASE_REPORT.md](docs/FINAL_RELEASE_REPORT.md) for the verified feature checklist and what is left for you to configure.
+
+## Documentation
+
+| Read this                                                                                                                                                      | To                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md)                                                                                                                       | Update your personal information, experience, projects, screenshots, availability; switch on email and AI |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)                                                                                                                       | Deploy (Vercel or your own server), configure environment variables, run post-deploy checks, maintain     |
+| [docs/FINAL_RELEASE_REPORT.md](docs/FINAL_RELEASE_REPORT.md)                                                                                                   | See what is verified, test results and remaining manual tasks                                             |
+| [docs/QA_REPORT.md](docs/QA_REPORT.md) · [docs/PERFORMANCE_REPORT.md](docs/PERFORMANCE_REPORT.md) · [docs/ACCESSIBILITY_AUDIT.md](docs/ACCESSIBILITY_AUDIT.md) | Check test, security, performance and accessibility evidence                                              |
+| [CLAUDE.md](CLAUDE.md) and the rest of [docs/](docs/)                                                                                                          | Change the code or design (rules, design system, architecture, decisions)                                 |
 
 ## Tech stack
 
@@ -33,7 +43,7 @@ cp .env.example .env.local      # then edit values as needed
 npm run dev
 ```
 
-Open <http://localhost:3000>. In development, the temporary homepage lists every personal profile field still marked **draft**.
+Open <http://localhost:3000>. Without any environment variables the site runs fully: AI features use their demo and local modes, and the contact page explains that it isn't set up yet. In development, <http://localhost:3000/dev/drafts> lists every personal field still marked **draft** (hidden in production).
 
 Fonts (Space Grotesk, Inter, JetBrains Mono) are installed as npm packages and self-hosted, so builds work offline.
 
@@ -169,17 +179,19 @@ Tailwind's default palette and scales are removed: only design tokens (`bg-bg`, 
 
 ## Scripts
 
-| Command                           | Purpose                                                                |
-| --------------------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`                     | Development server with hot reload                                     |
-| `npm run build`                   | Production build                                                       |
-| `npm run start`                   | Serve the production build                                             |
-| `npm run lint` / `lint:fix`       | ESLint (check / auto-fix)                                              |
-| `npm run format` / `format:check` | Prettier (write / check), including Tailwind class sorting             |
-| `npm run lint:tokens`             | Fail on Tailwind default-theme utilities that bypass the design tokens |
-| `npm run typecheck`               | Generate route types, then `tsc --noEmit`                              |
-| `npm run check`                   | Format check + lint + token guard + typecheck                          |
-| `npm run verify`                  | `check` + production build. Run before every commit/PR                 |
+| Command                           | Purpose                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`                     | Development server with hot reload                                              |
+| `npm run build`                   | Production build                                                                |
+| `npm run start`                   | Serve the production build                                                      |
+| `npm run lint` / `lint:fix`       | ESLint (check / auto-fix)                                                       |
+| `npm run format` / `format:check` | Prettier (write / check), including Tailwind class sorting                      |
+| `npm run lint:tokens`             | Fail on Tailwind default-theme utilities that bypass the design tokens          |
+| `npm run typecheck`               | Generate route types, then `tsc --noEmit`                                       |
+| `npm run check`                   | Format check + lint + token guard + typecheck                                   |
+| `npm run verify`                  | `check` + unit/integration tests + production build. Run before every commit/PR |
+| `npm test` / `npm run test:e2e`   | Vitest / Playwright (see Testing)                                               |
+| `npm run capture:covers`          | Re-capture project screenshots from a running build (USER_GUIDE §6)             |
 
 ## Environment variables
 
@@ -190,7 +202,7 @@ Defined and documented in [`.env.example`](.env.example), validated at startup b
 | `NEXT_PUBLIC_SITE_URL`       | public (build time) | Canonical origin for metadata and sitemap                                                                       |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | public (build time) | `true` only in production; otherwise `noindex` + robots disallow                                                |
 | `CONTACT_EMAIL`              | server              | Public contact address (omitted from UI when empty). Same value at build and runtime; rebuild after changing it |
-| `ANTHROPIC_API_KEY`          | server              | Lab AI experiment (Phase 5)                                                                                     |
+| `ANTHROPIC_API_KEY`          | server              | Optional AI: Cortex live mode and the assistant's AI mode (tuning: `CORTEX_*`, `ASSISTANT_*`)                   |
 | `RESEND_API_KEY`             | server              | Contact form delivery (with `CONTACT_EMAIL` + `CONTACT_FROM_EMAIL`)                                             |
 | `CONTACT_FROM_EMAIL`         | server              | Verified sender for contact email, e.g. `Portfolio <hello@your-domain>`                                         |
 | `CONTACT_RATE_LIMIT`         | server              | Messages per visitor per 10 minutes (default 3)                                                                 |
@@ -214,8 +226,9 @@ src/
   config/         Site, navigation, environment
   types/          Shared types
   styles/         Tokens (Tailwind @theme), motion, globals, fonts
-public/           Static assets
-tests/            End-to-end / cross-cutting tests
+public/           Static assets, project screenshots (public/work/<slug>/)
+scripts/          Token guard, cover-screenshot capture
+tests/            unit/ and integration/ (Vitest), e2e/ (Playwright)
 docs/             Brand, design system, architecture, content, roadmap, quality, decisions
 ```
 
@@ -238,9 +251,9 @@ Projects live in [`src/content/projects.ts`](src/content/projects.ts) as typed r
 - `status`: `planned` · `in-progress` · `completed`
 - `publication`: `draft` (development only) · `verified` (public)
 
-Only **verified + completed** projects appear in the gallery and on the homepage. Verified unfinished work appears under "In development", clearly labelled. Every result needs a `source`, and links must be real `https://` URLs; the build fails otherwise. Put screenshots under `public/work/<slug>/` and reference them in `media`; until then, a labelled design plate is shown.
+Only **verified + completed** projects appear in the gallery and on the homepage. Verified unfinished work appears under "In development", clearly labelled. Every result needs a `source`, and links must be real `https://` URLs; the build fails otherwise. Put screenshots under `public/work/<slug>/` and reference them in `media`; until then, a labelled design plate is shown. Every published project currently has a real screenshot.
 
-Cortex, FlowPilot, Maison, Orbit and Finora are built. Pulse is still a draft concept. Confirm or rewrite each before building it.
+Six projects are published, all personal demonstrations: Cortex, FlowPilot, Maison, Orbit, Finora and Pulse. A seventh, this site as a case study (Colophon), is an unpublished draft (`publication: "draft"`) and appears only in development. Step-by-step instructions, including screenshots (`npm run capture:covers`): [docs/USER_GUIDE.md](docs/USER_GUIDE.md#5-add-or-edit-portfolio-projects).
 
 ## Editing personal information
 
