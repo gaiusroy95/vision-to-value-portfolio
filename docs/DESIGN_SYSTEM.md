@@ -170,6 +170,8 @@ Allowed steps: **1 2 3 4 5 6 8 10 12 16 24 32 48** (= 4 8 12 16 20 24 32 40 48 6
 | 1024–1439px (desktop) | `md:` | 12 | 24px (`gap-x-6`) |
 | ≥ 1440px (wide) | `lg:` | 12 | 24px, max width 1440px |
 
+`xs:` (360px) exists for one purpose only: below it the header and menu lockups show the monogram alone, with the wordmark kept screen-reader-only (Phase 17). It is not a grid breakpoint.
+
 ### 4.3 Containers (`max-w-*` / `<Container size>`)
 
 | Utility | Max width | Use |
@@ -392,7 +394,10 @@ Header text button ("Ask" / "Ask the portfolio") with a small hollow square mark
 - The Vector scales fluidly (`preserveAspectRatio="xMinYMid meet"`).
 - Hover-only affordances are never required: `is-hover` only applies on `(hover: hover)` devices.
 - No horizontal scroll at ≥ 320px. Touch targets ≥ 44px. Body text ≥ 16px.
-- **Verified** at 360, 390, 768, 1024, 1280 and 1440px (Chrome via Playwright) on every route: no overflow, no console errors. Navigation behaviour (active state, keyboard order, skip link, header tuck, dialog focus trap/Escape/focus return, reduced motion) verified with 25 automated checks in Phase 3.
+- **Verified** at 320, 360, 390, 768, 1024, 1280, 1440 and 1920px (Chrome via Playwright) on every route: no overflow, no console errors (Phase 17, `docs/ACCESSIBILITY_AUDIT.md`). `tests/e2e/accessibility.spec.ts` keeps axe, heading structure and overflow checks on every route, plus 320px reflow, skip link, header-on-focus, mobile menu and reduced-motion checks.
+- `fieldset` has `min-inline-size: 0` in the base layer (browsers default to min-content, which overflows narrow phones).
+- The tucked header reappears whenever keyboard focus is inside it.
+- Charts: `ChartFrame` takes `headingLevel` to fit the page outline. The Table/Chart toggle is named for its chart and the view it switches to. Column-chart focus targets are full-height columns, so zero values stay reachable and visible.
 
 ---
 

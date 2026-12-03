@@ -156,7 +156,7 @@ export function ApiExplorer() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-body-s text-fg">{spec.title}</span>
-                <span className="block truncate font-mono text-label text-fg-subtle">
+                <span className="block font-mono text-label break-all text-fg-subtle">
                   {spec.path}
                 </span>
               </span>

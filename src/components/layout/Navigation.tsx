@@ -32,7 +32,7 @@ export function HeaderFrame({ children }: { children: ReactNode }) {
       id="top"
       data-scrolled={scrolled}
       data-hidden={hidden}
-      className="sticky top-0 z-40 border-b border-transparent bg-bg transition-chrome data-[hidden=true]:-translate-y-full data-[scrolled=true]:border-border"
+      className="sticky top-0 z-40 border-b border-transparent bg-bg transition-chrome data-[hidden=true]:-translate-y-full data-[hidden=true]:focus-within:translate-y-0 data-[scrolled=true]:border-border"
     >
       {children}
     </header>
@@ -43,7 +43,7 @@ export function HeaderFrame({ children }: { children: ReactNode }) {
 
 export function HeaderBrand() {
   const pathname = usePathname();
-  return <BrandLockup current={pathname === routes.home} />;
+  return <BrandLockup compact current={pathname === routes.home} />;
 }
 
 /* ── Desktop navigation (md+) ─────────────────────────────────────────── */
@@ -172,7 +172,7 @@ export function MobileMenu({ items, availability, email, emailHref, links }: Mob
       >
         <div className="flex min-h-full flex-col">
           <Container className="flex h-16 items-center justify-between border-b border-border">
-            <BrandLockup current={pathname === routes.home} />
+            <BrandLockup compact current={pathname === routes.home} />
             <button
               ref={closeRef}
               type="button"

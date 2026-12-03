@@ -292,20 +292,23 @@ function Build({ project }: { project: Project }) {
       )}
       {project.challenges.length > 0 && (
         <Block title={l.challenges}>
-          <dl className="flex flex-col gap-8">
+          {/* One small definition list per challenge: dl > div > dt + dd. */}
+          <ul role="list" className="flex flex-col gap-8">
             {project.challenges.map((item) => (
-              <div key={item.challenge} className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <Label as="dt">{l.challenge}</Label>
-                  <dd className="text-fg">{item.challenge}</dd>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Label as="dt">{l.solutionLabel}</Label>
-                  <dd className="text-fg-muted">{item.solution}</dd>
-                </div>
-              </div>
+              <li key={item.challenge}>
+                <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  <div className="flex flex-col gap-2">
+                    <Label as="dt">{l.challenge}</Label>
+                    <dd className="text-fg">{item.challenge}</dd>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <Label as="dt">{l.solutionLabel}</Label>
+                    <dd className="text-fg-muted">{item.solution}</dd>
+                  </div>
+                </dl>
+              </li>
             ))}
-          </dl>
+          </ul>
         </Block>
       )}
       {project.media.gallery.length > 0 && (

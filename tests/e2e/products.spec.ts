@@ -206,7 +206,10 @@ test.describe("Orbit", () => {
   }) => {
     const app = frame(page, "orbit");
     await expectNoAxeViolations(page, "Orbit dashboard");
-    await app.getByRole("button", { name: "Table" }).first().click();
+    await app
+      .getByRole("button", { name: /as a table$/ })
+      .first()
+      .click();
     await expect(app.getByRole("table", { name: "Deal value by stage" })).toBeVisible();
     await expectNoAxeViolations(page, "Orbit chart as table");
   });
@@ -282,7 +285,10 @@ test.describe("Finora", () => {
     await expect(chart.getByRole("status")).toContainText("1 Nov");
     await page.keyboard.press("ArrowRight");
     await expect(chart.getByRole("status")).toContainText("2 Nov");
-    await app.getByRole("button", { name: "Table" }).first().click();
+    await app
+      .getByRole("button", { name: /as a table$/ })
+      .first()
+      .click();
     await expect(app.getByRole("table", { name: "Spending vs budget pace" })).toBeVisible();
   });
 });

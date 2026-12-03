@@ -241,6 +241,8 @@ export default function HeroCanvas({ replayToken, onStage, onUnsupported }: Hero
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      // Scrolled away: nothing to draw, so don't schedule frames for every move.
+      if (!visible) return;
       const rect = canvas.getBoundingClientRect();
       const nx = Math.max(
         -1,

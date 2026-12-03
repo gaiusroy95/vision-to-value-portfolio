@@ -433,7 +433,7 @@ export function FlowPilotWorkspace() {
               </button>
               <button
                 type="button"
-                aria-label="Fit to width"
+                aria-label={`Fit to width, ${Math.round(scale * 100)}%`}
                 onClick={() => setZoom("fit")}
                 className={smallAction}
               >

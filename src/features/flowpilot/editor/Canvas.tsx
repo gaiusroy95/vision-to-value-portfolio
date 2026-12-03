@@ -294,22 +294,31 @@ export function Canvas({
               const state = runState.get(node.id);
               const issues = issueCount.get(node.id) ?? 0;
               const kind = definition ? KIND_LABEL[definition.kind] : "Unknown";
+              // The visible text (kind, title, status) is the accessible name, so
+              // what sighted and speech-input users see matches what is announced.
+              // Extra context goes into the description.
+              const descriptionId = `${helpId}-${node.id}`;
               const description = [
-                kind,
-                definition?.integration ? `simulated ${definition.integration}` : null,
-                state ? RUN_LABEL[state].label : null,
-                issues ? `${issues} issue${issues > 1 ? "s" : ""}` : null,
+                definition?.integration ? `Simulated ${definition.integration} step.` : null,
+                definition?.title && definition.title !== (node.label || node.id)
+                  ? `Step type: ${definition.title}.`
+                  : null,
               ]
                 .filter(Boolean)
-                .join(", ");
+                .join(" ");
               return (
                 <li key={node.id}>
+                  {description && (
+                    <span id={descriptionId} className="sr-only">
+                      {description}
+                    </span>
+                  )}
                   <div
                     role="button"
                     tabIndex={0}
                     data-node-id={node.id}
                     aria-pressed={selected}
-                    aria-label={`${node.label || node.id}. ${description}`}
+                    aria-describedby={description ? descriptionId : undefined}
                     onPointerDown={(event) => onNodePointerDown(event, node.id)}
                     onPointerMove={onNodePointerMove}
                     onPointerUp={onNodePointerUp}

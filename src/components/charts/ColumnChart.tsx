@@ -51,7 +51,9 @@ export function ColumnChart({ data, unit = "" }: { data: readonly ColumnDatum[];
           {data.map((datum) => {
             const shown = active === datum.id;
             return (
-              <li key={datum.id} className="relative flex h-full flex-1 items-end justify-center">
+              <li key={datum.id} className="relative flex h-full flex-1">
+                {/* Focus/hover target is the full column, so a zero value still
+                    has a visible, reachable target; the bar is the mark inside. */}
                 <span
                   role="img"
                   tabIndex={0}
@@ -60,17 +62,22 @@ export function ColumnChart({ data, unit = "" }: { data: readonly ColumnDatum[];
                   onMouseLeave={() => setActive(null)}
                   onFocus={() => setActive(datum.id)}
                   onBlur={() => setActive(null)}
-                  style={{ height: `${(datum.value / top) * 100}%` }}
-                  className={cn(
-                    "relative w-6 max-w-full rounded-t-2 bg-chart-1 transition-state",
-                    shown && "opacity-80",
-                  )}
+                  className="flex size-full items-end justify-center"
                 >
-                  {(datum.id === last || shown) && datum.value > 0 && (
-                    <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 text-label whitespace-nowrap text-fg tabular-nums">
-                      {datum.display}
-                    </span>
-                  )}
+                  <span
+                    aria-hidden="true"
+                    style={{ height: `${(datum.value / top) * 100}%` }}
+                    className={cn(
+                      "relative w-6 max-w-full rounded-t-2 bg-chart-1 transition-state",
+                      shown && "opacity-80",
+                    )}
+                  >
+                    {(datum.id === last || shown) && datum.value > 0 && (
+                      <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 text-label whitespace-nowrap text-fg tabular-nums">
+                        {datum.display}
+                      </span>
+                    )}
+                  </span>
                 </span>
               </li>
             );

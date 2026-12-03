@@ -11,7 +11,8 @@ const log = (page: Page) => page.getByRole("region", { name: "Execution log" });
 const step = (page: Page, name: string) =>
   page
     .getByRole("list", { name: "Workflow steps" })
-    .getByRole("button", { name: new RegExp(`^${name}`) });
+    // Node names read "<kind> [Sim] <label> <status>", matching the visible text.
+    .getByRole("button", { name: new RegExp(`(^|\\s)${name}(\\s|$)`) });
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/lab/flowpilot");

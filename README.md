@@ -135,16 +135,16 @@ Tailwind's default palette and scales are removed: only design tokens (`bg-bg`, 
 
 Defined and documented in [`.env.example`](.env.example), validated at startup by [`src/config/env.ts`](src/config/env.ts) (public) and [`src/config/env.server.ts`](src/config/env.server.ts) (server-only). Invalid values fail fast with a readable error.
 
-| Variable                     | Scope               | Purpose                                                                 |
-| ---------------------------- | ------------------- | ----------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`       | public (build time) | Canonical origin for metadata and sitemap                               |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | public (build time) | `true` only in production; otherwise `noindex` + robots disallow        |
-| `CONTACT_EMAIL`              | server              | Public contact address (omitted from UI when empty)                     |
-| `ANTHROPIC_API_KEY`          | server              | Lab AI experiment (Phase 5)                                             |
-| `RESEND_API_KEY`             | server              | Contact form delivery (with `CONTACT_EMAIL` + `CONTACT_FROM_EMAIL`)     |
-| `CONTACT_FROM_EMAIL`         | server              | Verified sender for contact email, e.g. `Portfolio <hello@your-domain>` |
-| `CONTACT_RATE_LIMIT`         | server              | Messages per visitor per 10 minutes (default 3)                         |
-| `CONTACT_DAILY_LIMIT`        | server              | Messages per day for the whole site (default 50)                        |
+| Variable                     | Scope               | Purpose                                                                                                         |
+| ---------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`       | public (build time) | Canonical origin for metadata and sitemap                                                                       |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | public (build time) | `true` only in production; otherwise `noindex` + robots disallow                                                |
+| `CONTACT_EMAIL`              | server              | Public contact address (omitted from UI when empty). Same value at build and runtime; rebuild after changing it |
+| `ANTHROPIC_API_KEY`          | server              | Lab AI experiment (Phase 5)                                                                                     |
+| `RESEND_API_KEY`             | server              | Contact form delivery (with `CONTACT_EMAIL` + `CONTACT_FROM_EMAIL`)                                             |
+| `CONTACT_FROM_EMAIL`         | server              | Verified sender for contact email, e.g. `Portfolio <hello@your-domain>`                                         |
+| `CONTACT_RATE_LIMIT`         | server              | Messages per visitor per 10 minutes (default 3)                                                                 |
+| `CONTACT_DAILY_LIMIT`        | server              | Messages per day for the whole site (default 50)                                                                |
 
 Never commit `.env.local` or any real secret.
 

@@ -107,6 +107,7 @@
 
   /* Breakpoints — mobile-first min-width. */
   --breakpoint-*: initial;
+  --breakpoint-xs: 22.5rem; /* 360px  small phones (header lockup only) */
   --breakpoint-sm: 40rem; /* 640px  tablet  → 8 columns  */
   --breakpoint-md: 64rem; /* 1024px desktop → 12 columns */
   --breakpoint-lg: 90rem; /* 1440px wide    → max width  */

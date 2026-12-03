@@ -101,6 +101,24 @@ export const serverEnv = {
   },
 } as const;
 
+/**
+ * CONTACT_EMAIL appears in prerendered chrome (header menu, footer) and in
+ * request-time pages (/contact). Both must see the same value, so it has to be
+ * identical at build and at runtime. Warn once if a deployment changed it
+ * without rebuilding. CONTACT_EMAIL_AT_BUILD is inlined by next.config.ts and
+ * absent outside Next (tests).
+ */
+const atBuild = process.env.CONTACT_EMAIL_AT_BUILD;
+if (
+  atBuild !== undefined &&
+  process.env.NEXT_PHASE !== "phase-production-build" &&
+  (atBuild || undefined) !== parsed.data.CONTACT_EMAIL
+) {
+  console.warn(
+    "[env] CONTACT_EMAIL differs from the value used at build time. Rebuild so prerendered pages and request-time pages show the same address.",
+  );
+}
+
 /** Feature availability derived from configuration — safe to pass to the client. */
 export const serverFeatures = {
   labAi: Boolean(parsed.data.ANTHROPIC_API_KEY),

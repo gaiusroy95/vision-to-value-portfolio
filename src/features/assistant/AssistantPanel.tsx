@@ -80,6 +80,7 @@ export default function AssistantPanel({
   const [question, setQuestion] = useState("");
   const [mode, setMode] = useState<AssistantMode>("local");
   const [announcement, setAnnouncement] = useState("");
+  const started = turns.length > 0;
   const ids = { input: useId(), mode: useId(), title: useId() };
   const busy = turns.some((t) => t.status === "loading" || t.status === "streaming");
 
@@ -247,7 +248,9 @@ export default function AssistantPanel({
               <h2 id={ids.title} className="font-display text-heading-m text-fg">
                 {copy.title}
               </h2>
-              <Text size="body-s" tone="muted">
+              {/* Once a conversation starts, the intro has done its job: collapse it
+                  so the answers get the space on small phones. */}
+              <Text size="body-s" tone="muted" className={cn(started && "hidden sm:block")}>
                 {copy.intro}
               </Text>
             </div>
@@ -288,13 +291,15 @@ export default function AssistantPanel({
                   </label>
                 ))}
               </div>
-              <p className="text-body-s text-fg-subtle">
+              <p className={cn("text-body-s text-fg-subtle", started && "hidden sm:block")}>
                 {copy.modes[mode].description}
                 {mode === "ai" && aiModel ? ` Model: ${aiModel}.` : ""}
               </p>
             </fieldset>
           ) : (
-            <p className="text-body-s text-fg-subtle">{copy.modes.local.description}</p>
+            <p className={cn("text-body-s text-fg-subtle", started && "hidden sm:block")}>
+              {copy.modes.local.description}
+            </p>
           )}
         </header>
 
@@ -317,21 +322,27 @@ export default function AssistantPanel({
               </ul>
             </div>
           ) : (
-            <div role="log" aria-label="Conversation">
-              <ol ref={logRef} role="list" className="flex flex-col gap-8">
-                {turns.map((turn) => (
-                  <TurnView
-                    key={turn.id}
-                    turn={turn}
-                    onNavigate={() => dialogRef.current?.close()}
-                    onRetry={() => {
-                      setTurns((all) => all.filter((t) => t.id !== turn.id));
-                      void ask(turn.question, turn.requested);
-                    }}
-                  />
-                ))}
-              </ol>
-            </div>
+            <>
+              <div role="log" aria-label="Conversation">
+                <ol ref={logRef} role="list" className="flex flex-col gap-8">
+                  {turns.map((turn) => (
+                    <TurnView
+                      key={turn.id}
+                      turn={turn}
+                      onNavigate={() => dialogRef.current?.close()}
+                      onRetry={() => {
+                        setTurns((all) => all.filter((t) => t.id !== turn.id));
+                        void ask(turn.question, turn.requested);
+                      }}
+                    />
+                  ))}
+                </ol>
+              </div>
+              {/* Outside the log region, so it isn't announced as a message. */}
+              <p className="mt-8 border-t border-border pt-4 text-body-s text-fg-subtle sm:hidden">
+                {copy.privacy}
+              </p>
+            </>
           )}
         </div>
 
@@ -383,7 +394,11 @@ export default function AssistantPanel({
               )}
             </div>
           </div>
-          <p className="text-body-s text-fg-subtle">{copy.privacy}</p>
+          {/* The privacy note stays in view before the first question; after
+              that it moves into the scrolling conversation on phones. */}
+          <p className={cn("text-body-s text-fg-subtle", started && "hidden sm:block")}>
+            {copy.privacy}
+          </p>
         </form>
       </div>
     </dialog>

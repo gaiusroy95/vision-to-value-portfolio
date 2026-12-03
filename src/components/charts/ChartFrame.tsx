@@ -20,6 +20,8 @@ interface ChartFrameProps<Row> {
   rowKey: (row: Row) => string;
   children: ReactNode;
   className?: string;
+  /** Heading level for the title, so it fits the page outline. Default h3. */
+  headingLevel?: 2 | 3 | 4;
 }
 
 /**
@@ -36,7 +38,9 @@ export function ChartFrame<Row>({
   rowKey,
   children,
   className,
+  headingLevel = 3,
 }: ChartFrameProps<Row>) {
+  const Heading = `h${headingLevel}` as const;
   const [table, setTable] = useState(false);
   const id = useId();
   return (
@@ -46,14 +50,16 @@ export function ChartFrame<Row>({
     >
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-col gap-1">
-          <h3 id={`${id}-title`} className="text-body-s font-medium text-fg">
+          <Heading id={`${id}-title`} className="text-body-s font-medium text-fg">
             {title}
-          </h3>
+          </Heading>
           {description && <p className="text-body-s text-fg-muted">{description}</p>}
         </div>
         <button
           type="button"
-          aria-pressed={table}
+          // The label names the view you switch TO; no aria-pressed, which
+          // would announce a "pressed Chart" button and read backwards.
+          aria-label={`Show ${title} as a ${table ? "chart" : "table"}`}
           onClick={() => setTable((t) => !t)}
           className="min-h-11 shrink-0 font-mono text-label text-fg-muted uppercase underline decoration-border-strong underline-offset-4 transition-feedback is-hover:text-fg"
         >

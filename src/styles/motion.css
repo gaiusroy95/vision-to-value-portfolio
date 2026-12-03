@@ -46,12 +46,13 @@
 }
 
 /* ── Signature keyframes ──────────────────────────────────────────────── */
-/* Fidelity Reveal — a heading "sharpens" into place. */
+/* Fidelity Reveal — a heading settles into place. Transform + opacity only
+   (compositor-friendly): it also runs scroll-linked, so it must never trigger
+   layout on each frame. */
 @keyframes fidelity-reveal {
   from {
     opacity: 0;
     transform: translateY(12px);
-    letter-spacing: 0.02em;
   }
 }
 
@@ -114,6 +115,17 @@
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+  }
+}
+
+/* ── Print: always the final state (a scroll-linked reveal that never entered
+   the viewport would otherwise print invisible). ───────────────────────── */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

@@ -36,7 +36,7 @@ export function SiteHeader() {
   return (
     <HeaderFrame>
       <Container className="flex h-16 items-center justify-between gap-8 md:h-20">
-        <Suspense fallback={<BrandLockup />}>
+        <Suspense fallback={<BrandLockup compact />}>
           <HeaderBrand />
         </Suspense>
 

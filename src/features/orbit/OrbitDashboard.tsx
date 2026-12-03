@@ -254,6 +254,7 @@ export function OrbitDashboard() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           <ChartFrame
+            headingLevel={2}
             title="Deal value by stage"
             description="All deals in the current filter. Select a stage to filter by it."
             className="rounded-2 border border-border bg-surface-1 p-4"
@@ -280,6 +281,7 @@ export function OrbitDashboard() {
             />
           </ChartFrame>
           <ChartFrame
+            headingLevel={2}
             title="Won revenue by month"
             description="Annual contract value of deals won, by month closed."
             className="rounded-2 border border-border bg-surface-1 p-4 pb-10"

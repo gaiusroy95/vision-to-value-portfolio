@@ -57,6 +57,12 @@
     text-wrap: pretty;
   }
 
+  /* Fieldsets default to min-inline-size: min-content and refuse to shrink,
+     overflowing narrow phones (found at 320px in the API Explorer). */
+  fieldset {
+    min-inline-size: 0;
+  }
+
   ::selection {
     background-color: var(--accent-value);
     color: var(--on-value);
