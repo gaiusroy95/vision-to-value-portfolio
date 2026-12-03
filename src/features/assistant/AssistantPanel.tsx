@@ -16,6 +16,7 @@ import { StatusIndicator } from "@/components/ui/StatusIndicator";
 import { Label, Text } from "@/components/ui/Typography";
 import { assistantCopy as copy, suggestedQuestions } from "@/content/assistant";
 import { cn } from "@/lib/utils/cn";
+import { withInternalLinks } from "@/lib/utils/safe-href";
 
 import { type Recommendation, type SourceLink } from "./engine/answer";
 import { LIMITS } from "./engine/guard";
@@ -43,8 +44,16 @@ const readStored = (): Turn[] => {
   try {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
     const turns = raw ? (JSON.parse(raw) as Turn[]) : [];
+    // Session storage is user-controllable: restore only finished turns, and
+    // only links that point inside this site.
     return Array.isArray(turns)
-      ? turns.filter((t) => t.status === "done" || t.status === "error")
+      ? turns
+          .filter((t) => t && (t.status === "done" || t.status === "error"))
+          .map((t) => ({
+            ...t,
+            recommendations: withInternalLinks<Recommendation>(t.recommendations),
+            sources: withInternalLinks<SourceLink>(t.sources),
+          }))
       : [];
   } catch {
     return [];
@@ -181,8 +190,9 @@ export default function AssistantPanel({
                 mode: event.mode,
                 guarded: event.guarded,
                 model: event.model,
-                recommendations: event.recommendations,
-                sources: event.sources,
+                // Defence in depth: the server only sends site paths.
+                recommendations: withInternalLinks<Recommendation>(event.recommendations),
+                sources: withInternalLinks<SourceLink>(event.sources),
               });
             } else if (event.type === "delta") {
               answer += event.text;

@@ -72,22 +72,26 @@ export class Bm25Index<P extends Indexable> {
   search(query: string, { filter, limit = 4, minScore = 1 }: SearchOptions<P> = {}): Scored<P>[] {
     const terms = [...new Set(tokenize(this.expand(query)))];
     if (terms.length === 0) return [];
-    return this.items
-      .filter((item) => !filter || filter(item.passage))
-      .map((item) => {
-        let score = 0;
-        const matchedTerms: string[] = [];
-        for (const term of terms) {
-          const tf = item.termFrequency.get(term);
-          if (!tf) continue;
-          matchedTerms.push(term);
-          const norm = tf + this.k1 * (1 - this.b + (this.b * item.length) / this.averageLength);
-          score += this.idf(term) * ((tf * (this.k1 + 1)) / norm);
-        }
-        return { ...item.passage, score, matchedTerms };
-      })
-      .filter((result) => result.score >= minScore)
-      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
-      .slice(0, limit);
+    return (
+      this.items
+        .filter((item) => !filter || filter(item.passage))
+        .map((item) => {
+          let score = 0;
+          const matchedTerms: string[] = [];
+          for (const term of terms) {
+            const tf = item.termFrequency.get(term);
+            if (!tf) continue;
+            matchedTerms.push(term);
+            const norm = tf + this.k1 * (1 - this.b + (this.b * item.length) / this.averageLength);
+            score += this.idf(term) * ((tf * (this.k1 + 1)) / norm);
+          }
+          return { ...item.passage, score, matchedTerms };
+        })
+        // A passage that shares no term with the query is never a result, even
+        // with minScore 0 (it previously came back with score 0; QA Phase 19).
+        .filter((result) => result.matchedTerms.length > 0 && result.score >= minScore)
+        .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+        .slice(0, limit)
+    );
   }
 }

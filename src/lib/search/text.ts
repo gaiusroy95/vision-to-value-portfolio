@@ -11,7 +11,10 @@ const STOPWORDS = new Set(
 
 /** Very light stemming: enough to match "approve"/"approval", "days"/"day", "reported"/"report", "require"/"required". */
 export function stem(word: string): string {
-  if (word.length <= 3 || word.endsWith("ss")) return word;
+  // "-ss" and "-us" words aren't plurals: stripping their "s" made "status"
+  // → "statu" while "statuses" → "status", so the two never matched (QA,
+  // Phase 19). Their plurals ("-uses") still reduce to the same stem.
+  if (word.length <= 3 || word.endsWith("ss") || word.endsWith("us")) return word;
   for (const suffix of [
     "ations",
     "ation",

@@ -47,6 +47,10 @@ Fonts (Space Grotesk, Inter, JetBrains Mono) are installed as npm packages and s
 
 `npm run verify` runs format check, lint, token guard, typecheck, unit/integration tests and the production build.
 
+Full QA run: `npm run verify && npm run test:e2e`. Results, the security review and known limitations are in [docs/QA_REPORT.md](docs/QA_REPORT.md); performance and SEO measurements in [docs/PERFORMANCE_REPORT.md](docs/PERFORMANCE_REPORT.md).
+
+On Windows, run Vitest from PowerShell, cmd or CI: under Git Bash it currently fails before running ("Vitest failed to find the runner"; see QA_REPORT §5).
+
 ## Cortex (Lab)
 
 `/lab/cortex` is an AI knowledge workspace over five synthetic documents.

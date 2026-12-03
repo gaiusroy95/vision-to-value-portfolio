@@ -51,6 +51,10 @@ test.describe("every route", () => {
       page,
     }) => {
       await page.goto(route);
+      // Scan the settled page: some demos measure on load (Pulse pings the
+      // server), and a control changing state mid-scan produced a transient
+      // contrast reading under load (reproduced 3/80 runs; QA Phase 19).
+      await page.waitForLoadState("networkidle");
       expect(await axeViolations(page)).toEqual([]);
 
       const levels = await page
