@@ -15,6 +15,7 @@ These documents are binding. Read the ones relevant to the task **before** writi
 | [docs/CONTENT_STRATEGY.md](docs/CONTENT_STRATEGY.md) | Voice, messaging, page copy, case study rules, **draft field config** |
 | [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Phases, scope and exit criteria |
 | [docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) | Definition of done, a11y, performance budgets, security, launch checklist |
+| [docs/DESIGN_REVIEW.md](docs/DESIGN_REVIEW.md) | Latest visual audit: findings, fixes made, open limitations |
 | [docs/decisions/](docs/decisions/) | Accepted decision records. These supersede earlier doc text where they differ |
 
 Current phase: **Phase 3 in progress: global layout & navigation (ADR 0003), homepage hero (ADR 0004) expertise (ADR 0005) the work/case-study architecture (ADR 0006) the Cortex (ADR 0007), FlowPilot (ADR 0008), Maison/Orbit/Finora (ADR 0009) Lab products and the engineering laboratory (`/lab` exhibition, Pulse, API Explorer, Event Stream, Procedural Geometry; ADR 0010) the portfolio assistant (ADR 0011) the five-stage methodology (homepage section + `/approach`, ADR 0012) the About page with homepage introduction (ADR 0013) and the contact page with homepage closing section (ADR 0014) delivered. Next: remaining home sections and the content layer. Phase 2 test tooling + CI still open. Open owner decision: JS budget (ADR 0004).** Update this line when a phase completes.

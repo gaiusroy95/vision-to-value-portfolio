@@ -23,7 +23,9 @@ export function CategoryFilter({ active }: { active?: ProjectCategory }) {
       label: category.label,
       count: counts[category.id] ?? 0,
     })),
-  ];
+    // Empty categories aren't offered (a filter that leads nowhere is noise),
+    // unless the visitor is already on that category's page.
+  ].filter((item) => item.count === undefined || item.count > 0 || item.id === active);
 
   return (
     <nav aria-label={workCopy.page.filterLabel}>
@@ -37,7 +39,7 @@ export function CategoryFilter({ active }: { active?: ProjectCategory }) {
                 aria-current={current ? "page" : undefined}
                 scroll={false}
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-2 rounded-pill border px-4 font-mono text-label uppercase transition-feedback",
+                  "inline-flex min-h-11 items-center gap-2 border px-4 font-mono text-label uppercase transition-feedback",
                   current
                     ? "border-fg bg-fg text-bg"
                     : "border-border-strong text-fg-muted is-hover:border-fg is-hover:text-fg",

@@ -117,18 +117,63 @@ function RelatedAndAction({ objective }: { objective: BusinessObjective }) {
       <div>
         <BlockHeading>{labels.related}</BlockHeading>
         {hasWork ? (
-          <ul role="list" className="flex flex-col gap-3">
-            {related.projects.map((project) => (
-              <li key={project.slug}>
-                <TextLink href={`${routes.work}/${project.slug}`}>{project.name}</TextLink>
-              </li>
-            ))}
-            {related.lab.map((experiment) => (
-              <li key={experiment.slug} className="flex flex-wrap items-center gap-3">
-                <TextLink href={`${routes.lab}/${experiment.slug}`}>{experiment.name}</TextLink>
-                <LabStatus status={experiment.statusLabel} />
-              </li>
-            ))}
+          // One row per piece of work: a project and its Lab demo share a row
+          // instead of appearing twice under the same name.
+          <ul role="list" className="flex flex-col border-t border-border">
+            {related.projects.map((project) => {
+              const demo = related.lab.find((e) => e.slug === project.slug);
+              return (
+                <li
+                  key={project.slug}
+                  className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b border-border py-3"
+                >
+                  <span className="min-w-24 font-display text-body font-medium text-fg">
+                    {project.name}
+                  </span>
+                  <TextLink
+                    href={`${routes.work}/${project.slug}`}
+                    aria-label={`${project.name} ${labels.caseStudy.toLowerCase()}`}
+                    className="text-body-s"
+                  >
+                    {labels.caseStudy}
+                  </TextLink>
+                  {demo && (
+                    <span className="inline-flex flex-wrap items-center gap-3">
+                      <TextLink
+                        href={`${routes.lab}/${demo.slug}`}
+                        aria-label={`${labels.tryDemo}: ${project.name}`}
+                        className="text-body-s"
+                      >
+                        {labels.tryDemo}
+                      </TextLink>
+                      <LabStatus status={demo.statusLabel} />
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+            {related.lab
+              .filter((e) => !related.projects.some((p) => p.slug === e.slug))
+              .map((experiment) => (
+                <li
+                  key={experiment.slug}
+                  className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b border-border py-3"
+                >
+                  <span className="min-w-24 font-display text-body font-medium text-fg">
+                    {experiment.name}
+                  </span>
+                  <span className="inline-flex flex-wrap items-center gap-3">
+                    <TextLink
+                      href={`${routes.lab}/${experiment.slug}`}
+                      aria-label={`${labels.openExperiment}: ${experiment.name}`}
+                      className="text-body-s"
+                    >
+                      {labels.openExperiment}
+                    </TextLink>
+                    <LabStatus status={experiment.statusLabel} />
+                  </span>
+                </li>
+              ))}
           </ul>
         ) : (
           <Text size="body-s" tone="subtle" className="max-w-caption">

@@ -61,7 +61,6 @@ export const workCopy = {
     inDevelopmentLede:
       "Unfinished work, shown for transparency. Nothing here is presented as complete.",
     readCase: "Read the case study",
-    previewNote: "Design plate · screenshots follow",
   },
   caseStudy: {
     back: "All work",

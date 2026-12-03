@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { categoryLabel, workCopy } from "@/content/work";
+import { categoryLabel } from "@/content/work";
 import { cn } from "@/lib/utils/cn";
 import { type Project } from "@/types/content";
 
@@ -26,10 +26,10 @@ function seeded(seed: string) {
 }
 
 /**
- * Design plate: a typographic, procedural preview used until real screenshots
- * exist. It is clearly a plate, not a fake screenshot: the project name set
- * large, its categories, and a grid pattern unique to the slug (the F2 "build"
- * stage of the brand). Completed work carries the lime Value Node.
+ * Design plate: the fallback for work without a screenshot yet. It is
+ * clearly a plate, not a fake screenshot: the project name set large, its
+ * categories, and a quiet grid pattern unique to the slug. No Value Node:
+ * lime stays reserved for the primary action (Design Review, 2026-12-03).
  */
 function ProjectPlate({ project, aspect }: { project: Project; aspect: PreviewAspect }) {
   const { cols, rows } = aspects[aspect];
@@ -44,7 +44,6 @@ function ProjectPlate({ project, aspect }: { project: Project; aspect: PreviewAs
       if (r < bias * 0.22) cells.push({ x, y, tone: r < bias * 0.025 ? "signal" : "fg" });
     }
   }
-  const completed = project.status === "completed";
 
   return (
     <div className="relative size-full overflow-hidden bg-surface-1">
@@ -65,37 +64,31 @@ function ProjectPlate({ project, aspect }: { project: Project; aspect: PreviewAs
             opacity={tone === "signal" ? 0.85 : 0.4}
           />
         ))}
-        {completed && (
-          <rect x={cols - 3} y={rows - 3} width={1.2} height={1.2} fill="var(--accent-value)" />
-        )}
       </svg>
       <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
         <p className="font-mono text-label text-fg-subtle uppercase">
           {project.categories.map(categoryLabel).join(" · ")}
         </p>
-        <div className="flex items-end justify-between gap-4">
-          {/* Ghosted: texture, not a second heading (the card heading names the project). */}
-          <p
-            aria-hidden="true"
-            className={cn(
-              "font-display leading-none font-medium text-border-strong",
-              aspect === "panorama" ? "text-display-xl" : "text-display-m",
-            )}
-          >
-            {project.name}
-          </p>
-          {(aspect === "panorama" || aspect === "wide") && (
-            <p className="hidden shrink-0 font-mono text-label whitespace-nowrap text-fg-subtle uppercase md:block">
-              {workCopy.page.previewNote}
-            </p>
+        {/* Ghosted: texture, not a second heading (the card heading names the project). */}
+        <p
+          aria-hidden="true"
+          className={cn(
+            "font-display leading-none font-medium text-border-strong",
+            aspect === "panorama" ? "text-display-xl" : "text-display-m",
           )}
-        </div>
+        >
+          {project.name}
+        </p>
       </div>
     </div>
   );
 }
 
-/** Cover screenshot when one exists, otherwise the design plate. */
+/**
+ * Cover screenshot of the running work when one exists, otherwise the design
+ * plate. Screenshots anchor to the top (where the interface starts); phone
+ * captures (`fit: "contain"`) sit centred on the surface instead of cropping.
+ */
 export function ProjectPreview({
   project,
   aspect = "wide",
@@ -117,14 +110,20 @@ export function ProjectPreview({
       )}
     >
       {cover && cover.kind === "image" ? (
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          fill
-          priority={priority}
-          sizes="(min-width: 1024px) 66vw, 100vw"
-          className="object-cover"
-        />
+        <div className={cn("absolute inset-0", cover.fit === "contain" && "bg-surface-1 py-6")}>
+          <div className="relative size-full">
+            <Image
+              src={cover.src}
+              alt={cover.alt}
+              fill
+              priority={priority}
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              className={
+                cover.fit === "contain" ? "object-contain" : "object-cover object-left-top"
+              }
+            />
+          </div>
+        </div>
       ) : (
         <ProjectPlate project={project} aspect={aspect} />
       )}

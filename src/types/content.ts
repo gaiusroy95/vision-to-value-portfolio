@@ -169,6 +169,8 @@ export interface ProjectMedia {
   height: number;
   /** Poster frame for videos. */
   poster?: string;
+  /** `contain` for phone-shaped captures shown inside wider frames. Default `cover`. */
+  fit?: "cover" | "contain";
 }
 
 export interface ArchitectureComponent {

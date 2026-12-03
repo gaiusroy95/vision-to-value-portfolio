@@ -310,18 +310,20 @@ export function ContactForm({
         aria-invalid={errors.type ? true : undefined}
       >
         <legend className="mb-3 text-body-s font-medium text-fg">{copy.form.legend}</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div
+          className={cn(
+            "flex flex-col border-t",
+            errors.type ? "border-status-danger" : "border-border",
+          )}
+        >
           {OPPORTUNITIES.map((o, i) => {
             const checked = values.type === o.id;
             return (
               <label
                 key={o.id}
                 className={cn(
-                  "flex min-h-11 cursor-pointer gap-3 border p-3 transition-feedback has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus",
-                  checked
-                    ? "border-fg bg-surface-1"
-                    : "border-border is-hover:border-border-strong",
-                  errors.type && !checked && "border-status-danger",
+                  "flex min-h-11 cursor-pointer gap-3 border-b border-border px-3 py-4 transition-feedback has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:gap-4",
+                  checked ? "bg-surface-1" : "is-hover:bg-surface-1",
                 )}
               >
                 <input
@@ -341,7 +343,7 @@ export function ContactForm({
                   )}
                 />
                 <span className="flex flex-col gap-0.5">
-                  <span className="text-body-s font-medium text-fg">{o.label}</span>
+                  <span className="font-display text-body font-medium text-fg">{o.label}</span>
                   <span className="text-body-s text-fg-muted">{o.description}</span>
                 </span>
               </label>

@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils/cn";
 
 type SectionProps = {
-  /** Vertical rhythm: `section` (96→224px) or `compact` (64→128px). */
+  /** Vertical rhythm: `section` (80→160px) or `compact` (64→128px). */
   spacing?: "section" | "compact" | "none";
   /** Inverse ivory "Paper" surface for long-form reading. */
   surface?: "default" | "paper";

@@ -411,7 +411,7 @@ export default function DesignSystemPreviewPage() {
             <dt>
               <code className="font-mono text-label">py-section</code>
             </dt>
-            <dd className="text-fg-muted">96 → 224px · between major sections</dd>
+            <dd className="text-fg-muted">80 → 160px · between major sections</dd>
             <dt>
               <code className="font-mono text-label">py-section-s</code>
             </dt>

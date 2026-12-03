@@ -339,7 +339,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <header className="pt-12 md:pt-20">
+      <header className="pt-12 pb-16 md:pt-20 md:pb-24">
         <Container>
           <div className="grid grid-cols-4 gap-x-4 gap-y-10 sm:grid-cols-8 sm:gap-x-5 md:grid-cols-12 md:gap-x-6">
             <div className="col-span-full flex flex-col gap-6 md:col-span-7">

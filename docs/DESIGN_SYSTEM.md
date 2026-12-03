@@ -157,7 +157,7 @@ Allowed steps: **1 2 3 4 5 6 8 10 12 16 24 32 48** (= 4 8 12 16 20 24 32 40 48 6
 
 | Rhythm token | Value | Use |
 |---|---|---|
-| `py-section` | 96 → 224px | Between major page sections |
+| `py-section` | 80 → 160px | Between major page sections (reduced from 96 → 224 in the 2026-12-03 design review) |
 | `py-section-s` | 64 → 128px | Compact sections |
 | `px-gutter` | 20 → 48px | Page side margin (built into `Container`) |
 
@@ -359,11 +359,11 @@ Shared rules: block headings are mono labels as `h3`; lists use square markers (
 
 | Component | Notes |
 |---|---|
-| `ProjectPreview` | Cover image (`next/image`) when present; otherwise a **design plate**: ghosted project name (`text-border-strong`), categories, a fine per-slug grid that thickens toward the upper right, and the label "Design plate · screenshots follow". Never presented as a screenshot. Completed work gets the lime Value Node. Aspects: panorama 16:7, wide 16:10, standard 4:3, tall 4:5. |
+| `ProjectPreview` | Cover screenshot of the running work (`next/image`, anchored top-left; phone captures use `fit: "contain"` on `surface-1`). Covers are captured from the production build and the caption says what kind of data is shown. Fallback for work without a screenshot: a **design plate** (ghosted name, categories, per-slug grid), never presented as a screenshot and without a Value Node (Design Review 2026-12-03). Aspects: panorama 16:7, wide 16:10, standard 4:3, tall 4:5. |
 | `ProjectBadges` | Kind (hollow neutral) + status (completed = live, in progress = info, planned = hollow neutral), always together. |
 | `ProjectCard` | Plate + index · categories · year label + name (stretched link, one link per card) + tagline + badges + "Read the case study →". Sizes: feature / large / small. |
 | `WorkGallery` | Rotating rows: feature (panorama) → pair (7+4 cols, small offset down) → shifted single (9 cols) → reversed pair. Never a uniform grid. |
-| `CategoryFilter` | Pill links to prerendered `/work/category/<id>` pages; counts; `aria-current`; `scroll={false}`. |
+| `CategoryFilter` | Square-edged links (the brand shape; pills stay for tags) to prerendered `/work/category/<id>` pages; counts; empty categories are not offered; `aria-current`; `scroll={false}`. |
 | `InDevelopment` | Compact ledger rows (no previews, no results) for verified unfinished work. |
 | `CaseStudy` | Header (badges, `display-xl` name, tagline, status banner for unfinished work, panorama preview, metadata grid, stack, links) → sticky stage index + F0 Context / F1 Approach / F2 Build / F3 Value sections (empty blocks omitted) → related projects, previous/next, CTA. Results show the Value Node and their **source**. |
 

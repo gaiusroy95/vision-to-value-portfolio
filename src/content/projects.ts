@@ -120,7 +120,17 @@ export const projects: readonly Project[] = [
           "Lighthouse 12.8.2, mobile and desktop, local production build, 2026-12-02 (ADR 0004)",
       },
     ],
-    media: { gallery: [] },
+    media: {
+      cover: {
+        kind: "image",
+        src: "/work/colophon/cover.webp",
+        alt: "The homepage of this site: the headline From vision. To real value., the two calls to action and the Fidelity Scale readout from F0 Vision to F3 Value.",
+        caption: "This site, captured from the production build.",
+        width: 1600,
+        height: 1000,
+      },
+      gallery: [],
+    },
     links: {},
     lessons: [],
     note: "Confirm the contribution wording (role and team) before verifying. Add a repository link if the code becomes public.",
@@ -279,7 +289,17 @@ export const projects: readonly Project[] = [
           "Vitest 5.1.2 (37 tests, including the route handler with a mocked SDK) and Playwright (6 scenarios on desktop and mobile Chrome against a production build), 2026-12-02.",
       },
     ],
-    media: { gallery: [] },
+    media: {
+      cover: {
+        kind: "image",
+        src: "/work/cortex/cover.webp",
+        alt: "Cortex in demo mode answering Who can approve a refund of 400 euros? The answer cites passage 1, which is highlighted in the sources column next to lower-scoring passages.",
+        caption: "Demo mode (simulation), captured from the running demonstration.",
+        width: 1356,
+        height: 848,
+      },
+      gallery: [],
+    },
     links: { lab: "/lab/cortex" },
     lessons: [
       "On a small, well-structured corpus, lexical retrieval plus a short synonym list is enough, and it can be tested exactly.",
@@ -473,7 +493,17 @@ export const projects: readonly Project[] = [
           "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout; link prefetching later adds 14 KB for linked pages.",
       },
     ],
-    media: { gallery: [] },
+    media: {
+      cover: {
+        kind: "image",
+        src: "/work/flowpilot/cover.webp",
+        alt: "FlowPilot after running the customer onboarding workflow: every step on the taken branch is marked done and the enterprise branch is marked skipped.",
+        caption: "A completed run with synthetic input, captured from the running demonstration.",
+        width: 1356,
+        height: 848,
+      },
+      gallery: [],
+    },
     links: { lab: "/lab/flowpilot" },
     lessons: [
       "Separating what to run (the engine) from how it is shown (the editor) made the hard parts testable without a browser.",
@@ -616,7 +646,17 @@ export const projects: readonly Project[] = [
           "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
       },
     ],
-    media: { gallery: [] },
+    media: {
+      cover: {
+        kind: "image",
+        src: "/work/maison/cover.webp",
+        alt: "The Maison storefront: category navigation, colour and price filters, and a grid of home-goods products with prices and finish swatches.",
+        caption: "Invented products, captured from the running demonstration.",
+        width: 1356,
+        height: 848,
+      },
+      gallery: [],
+    },
     links: { lab: "/lab/maison" },
     lessons: [
       "Putting every price decision in one tested function made the UI simple: it only displays numbers.",
@@ -747,7 +787,17 @@ export const projects: readonly Project[] = [
           "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
       },
     ],
-    media: { gallery: [] },
+    media: {
+      cover: {
+        kind: "image",
+        src: "/work/orbit/cover.webp",
+        alt: "The Orbit dashboard: open pipeline, weighted forecast, win rate and won revenue, a deal-value-by-stage chart, monthly won revenue and the accounts table.",
+        caption: "Sample data, captured from the running demonstration.",
+        width: 1356,
+        height: 848,
+      },
+      gallery: [],
+    },
     links: { lab: "/lab/orbit" },
     lessons: [
       "Tests that check a demo is useful (every stage populated, months with activity) are as valuable as tests that check it is correct.",
@@ -877,7 +927,18 @@ export const projects: readonly Project[] = [
           "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads traced with the DevTools protocol, 2026-12-02. Includes the framework and site layout.",
       },
     ],
-    media: { gallery: [] },
+    media: {
+      cover: {
+        kind: "image",
+        src: "/work/finora/cover.webp",
+        alt: "Finora on a phone: spending for November against the monthly budget, money in and net, and a chart of spending against an even budget pace.",
+        caption: "Sample data, captured at phone size from the running demonstration.",
+        width: 700,
+        height: 1364,
+        fit: "contain",
+      },
+      gallery: [],
+    },
     links: { lab: "/lab/finora" },
     lessons: [
       "One honest comparison (spending against pace) is more useful than several charts of the same total.",
@@ -1011,7 +1072,18 @@ export const projects: readonly Project[] = [
           "Compressed transfer size of the scripts in the page HTML, local production build, Chrome mobile profile, median of 3 loads, 2026-12-02.",
       },
     ],
-    media: { gallery: [] },
+    media: {
+      cover: {
+        kind: "image",
+        src: "/work/pulse/cover.webp",
+        alt: "The Pulse monitoring console: simulation controls, the failure-injection panel, six services with p95 latency, error rate and request rate, and the panel of real measurements taken in the browser.",
+        caption:
+          "Simulated telemetry with real browser measurements, captured from the running demonstration.",
+        width: 1356,
+        height: 848,
+      },
+      gallery: [],
+    },
     links: { lab: "/lab/pulse" },
     lessons: [
       "Deterministic simulations make monitoring logic testable to the exact tick.",

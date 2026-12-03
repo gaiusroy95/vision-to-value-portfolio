@@ -82,7 +82,11 @@
    * Named rhythm tokens: `section`, `section-s`, `gutter`.
    */
   --spacing: 0.25rem;
-  --spacing-section: clamp(6rem, 3.5rem + 11.1111vw, 14rem); /* 96 → 224 */
+  --spacing-section: clamp(
+    5rem,
+    3.3333rem + 7.4074vw,
+    10rem
+  ); /* 80 → 160 (Design Review 2026-12-03) */
   --spacing-section-s: clamp(4rem, 2.75rem + 5.5556vw, 8rem); /* 64 → 128 */
   --spacing-gutter: clamp(1.25rem, 0.8333rem + 1.8519vw, 3rem); /* 20 → 48 page margin */
 

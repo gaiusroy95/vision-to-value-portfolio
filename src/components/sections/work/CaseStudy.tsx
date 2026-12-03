@@ -125,7 +125,19 @@ function CaseStudyHeader({ project }: { project: Project }) {
           </div>
         )}
 
-        <ProjectPreview project={project} aspect="panorama" priority className="mt-12" />
+        <figure className="mt-12 flex flex-col gap-3">
+          <ProjectPreview project={project} aspect="panorama" priority />
+          {(project.media.cover?.caption || lab) && (
+            <figcaption className="flex flex-col gap-2 text-body-s text-fg-subtle sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <span>{project.media.cover?.caption}</span>
+              {lab && (
+                <TextLink href={lab} className="shrink-0 self-start">
+                  {l.lab} →
+                </TextLink>
+              )}
+            </figcaption>
+          )}
+        </figure>
 
         <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-8 sm:grid-cols-3 md:grid-cols-6">
           {meta.map(({ term, detail }) => (
