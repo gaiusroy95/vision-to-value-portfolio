@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/process", destination: "/approach", permanent: true }];
   },
+  experimental: {
+    // Phase 18: the single Tailwind stylesheet (~13 KB compressed) arrives with
+    // the HTML instead of as a render-blocking request (Lighthouse estimated
+    // ~300 ms on mobile). Most visitors arrive once from a shared link, so
+    // losing a separately cached stylesheet costs little.
+    inlineCss: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

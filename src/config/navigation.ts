@@ -33,8 +33,8 @@ export interface NavItem {
 
 /** Primary navigation, in order (ADR 0003). */
 export const primaryNav: readonly NavItem[] = [
-  { label: "Home", href: routes.home, status: "preview", description: "From vision to value" },
-  { label: "Work", href: routes.work, status: "preview", description: "Selected case studies" },
+  { label: "Home", href: routes.home, status: "live", description: "From vision to value" },
+  { label: "Work", href: routes.work, status: "live", description: "Selected case studies" },
   {
     label: "Expertise",
     href: routes.expertise,

@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 
 import { CaseStudy } from "@/components/sections/work/CaseStudy";
-import { categoryLabel, kindLabels } from "@/content/work";
+import { categoryLabel } from "@/content/work";
 import { routes } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
 import { allProjectSlugs, getProject, isDraft, isRoutable } from "@/lib/content/projects";
 import { createPageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd, JsonLd, projectJsonLd } from "@/lib/seo/jsonld";
 
 /**
  * Fully static, including unknown params: the first request for an unlisted
@@ -33,15 +33,24 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
   const project = await resolve(params);
   if (!project) return {};
   const base = createPageMetadata({
-    title: project.name,
+    title: `${project.name} case study`,
     description: project.tagline,
     path: `${routes.work}/${project.slug}`,
     noIndex: isDraft(project),
   });
+  const card = {
+    url: `${routes.work}/${project.slug}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: `${project.name} case study: ${project.tagline}`,
+  };
   return {
     ...base,
     keywords: [...project.categories.map(categoryLabel), ...project.stack],
-    openGraph: { ...base.openGraph, type: "article" as const },
+    // Config-based images take precedence over the colocated opengraph-image
+    // file, so the project's own card is named explicitly.
+    openGraph: { ...base.openGraph, type: "article" as const, images: [card] },
+    twitter: { ...base.twitter, images: [card] },
   };
 }
 
@@ -49,29 +58,21 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const project = await resolve(params);
   if (!project) notFound();
 
-  // Structured data for verified work only.
+  // Structured data for verified work only (no drafts).
   const jsonLd = isDraft(project)
     ? null
-    : {
-        "@context": "https://schema.org",
-        "@type": "CreativeWork",
-        name: project.name,
-        description: project.tagline,
-        url: `${siteConfig.url}${routes.work}/${project.slug}`,
-        genre: kindLabels[project.kind],
-        keywords: project.stack.join(", "),
-        creativeWorkStatus: project.status,
-        ...(project.year ? { dateCreated: String(project.year) } : {}),
-      };
+    : [
+        projectJsonLd(project),
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Work", path: routes.work },
+          { name: project.name, path: `${routes.work}/${project.slug}` },
+        ]),
+      ];
 
   return (
     <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }}
-        />
-      )}
+      {jsonLd && <JsonLd data={jsonLd} />}
       <CaseStudy project={project} />
     </>
   );

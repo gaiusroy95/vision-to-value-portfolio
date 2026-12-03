@@ -3,6 +3,7 @@ import { routes } from "@/config/navigation";
 import { LabIntro } from "@/features/lab/LabIntro";
 import { OrbitDashboard } from "@/features/orbit/OrbitDashboard";
 import { createPageMetadata } from "@/lib/metadata";
+import { LabJsonLd } from "@/features/lab/LabJsonLd";
 
 export const metadata = createPageMetadata({
   title: "Orbit · Business dashboard demonstration",
@@ -19,6 +20,7 @@ export default function OrbitLabPage() {
         description="A lightweight business dashboard: filter 24 synthetic accounts, read the pipeline and won revenue, open a customer and move their deals. Every figure recalculates as you go."
       />
       <Container>
+        <LabJsonLd slug="orbit" />
         <OrbitDashboard />
       </Container>
     </div>

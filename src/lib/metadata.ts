@@ -38,6 +38,14 @@ export const rootMetadata: Metadata = {
   formatDetection: { email: false, telephone: false, address: false },
 };
 
+/** The site-wide sharing card (src/app/opengraph-image.tsx). */
+const defaultOgImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${siteConfig.name}: ${siteConfig.identity}`,
+};
+
 /** Per-page metadata helper — keeps canonical + OG URLs consistent. */
 export function createPageMetadata({
   title,
@@ -50,8 +58,16 @@ export function createPageMetadata({
     ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
-    openGraph: { title: title ?? siteConfig.name, description, url: path },
-    twitter: { title: title ?? siteConfig.name, description },
+    // A page-level openGraph object replaces the root one, so the default
+    // sharing card is restated here. Routes with their own opengraph-image
+    // file (case studies) override it.
+    openGraph: {
+      title: title ?? siteConfig.name,
+      description,
+      url: path,
+      images: [defaultOgImage],
+    },
+    twitter: { title: title ?? siteConfig.name, description, images: [defaultOgImage] },
     ...(noIndex || !env.allowIndexing ? { robots: { index: false, follow: false } } : {}),
   };
 }

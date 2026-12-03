@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/home/Hero";
 import { ProcessSection } from "@/components/sections/home/ProcessSection";
 import { getSelectedWork, SelectedWork } from "@/components/sections/home/SelectedWork";
 import { createPageMetadata } from "@/lib/metadata";
+import { JsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({ path: "/" });
 
@@ -25,6 +26,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <Hero />
       <AboutIntro index={indexOf("about")} />
       {sections.includes("work") && <SelectedWork index={indexOf("work")} />}

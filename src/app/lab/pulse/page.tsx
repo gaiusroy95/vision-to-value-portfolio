@@ -6,6 +6,7 @@ import { ExperimentNotes } from "@/features/lab/ExperimentNotes";
 import { ExperimentShell } from "@/features/lab/ExperimentShell";
 import { LabIntro } from "@/features/lab/LabIntro";
 import { createPageMetadata } from "@/lib/metadata";
+import { LabJsonLd } from "@/features/lab/LabJsonLd";
 
 export const metadata = createPageMetadata({
   title: "Pulse · Infrastructure monitoring",
@@ -23,6 +24,7 @@ export default function Page() {
         description="Six simulated services report their health. Inject a fault, watch it spread to the services that depend on it, and see incidents open and resolve. Real measurements are kept apart and labelled."
       />
       <Container>
+        <LabJsonLd slug="pulse" />
         <ExperimentShell name="Pulse">
           <PulseDashboard />
         </ExperimentShell>

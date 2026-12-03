@@ -17,7 +17,7 @@ const copy = processCopy.page;
 export const metadata = createPageMetadata({
   title: "Approach · From vision to value",
   description:
-    "The five-stage engineering methodology (Vision, Blueprint, Build, Launch, Value) with deliverables, decisions and examples from the portfolio, plus a business challenge explorer.",
+    "Five engineering stages (Vision, Blueprint, Build, Launch, Value) with deliverables, decisions and real examples, plus a business challenge explorer.",
   path: routes.approach,
 });
 

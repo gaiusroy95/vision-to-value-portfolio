@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 
-import { assistantCopy } from "@/content/assistant";
+import { assistantLauncherCopy as assistantCopy } from "@/content/assistant";
 
 /** The panel (and its code) loads only after the first click. */
 const AssistantPanel = dynamic(() => import("./AssistantPanel"), { ssr: false });

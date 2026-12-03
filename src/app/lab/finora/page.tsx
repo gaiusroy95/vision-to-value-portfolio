@@ -4,6 +4,7 @@ import { routes } from "@/config/navigation";
 import { FinoraApp } from "@/features/finora/FinoraApp";
 import { LabIntro } from "@/features/lab/LabIntro";
 import { createPageMetadata } from "@/lib/metadata";
+import { LabJsonLd } from "@/features/lab/LabJsonLd";
 
 export const metadata = createPageMetadata({
   title: "Finora · Personal finance demonstration",
@@ -27,6 +28,7 @@ export default function FinoraLabPage() {
         description="A mobile-first personal finance app: three months of invented transactions, spending by category, budgets you can edit and charts that show whether the month is on track."
       />
       <Container>
+        <LabJsonLd slug="finora" />
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-center md:gap-16">
           <FinoraApp />
           <aside

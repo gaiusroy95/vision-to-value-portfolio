@@ -6,6 +6,7 @@ import { ExperimentNotes } from "@/features/lab/ExperimentNotes";
 import { ExperimentShell } from "@/features/lab/ExperimentShell";
 import { LabIntro } from "@/features/lab/LabIntro";
 import { createPageMetadata } from "@/lib/metadata";
+import { LabJsonLd } from "@/features/lab/LabJsonLd";
 
 export const metadata = createPageMetadata({
   title: "Event Stream · Real-time visualisation",
@@ -23,6 +24,7 @@ export default function Page() {
         description="A live stream of synthetic product events, aggregated over a rolling minute and drawn as it arrives. Change the rate, trigger a burst, pause or reset."
       />
       <Container>
+        <LabJsonLd slug="event-stream" />
         <ExperimentShell name="Event Stream">
           <LazyStreamLab />
         </ExperimentShell>

@@ -30,5 +30,12 @@ export const jetbrainsMono = localFont({
   variable: "--font-jetbrains-mono",
   display: "swap",
   preload: false,
-  fallback: ["ui-monospace", "Menlo", "monospace"],
+  // Not preloaded (keeps the critical path to two fonts), so the fallback is
+  // visible on first paint. JetBrains Mono advances 0.6em per glyph, like the
+  // system monospace faces below; next/font's default Arial-adjusted fallback
+  // is proportional and made mono labels (e.g. the /work filters) wrap, then
+  // jump when the font arrived (CLS 0.22 measured, Phase 18). A monospace
+  // fallback keeps line widths identical before and after the swap.
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Courier New", "monospace"],
 });

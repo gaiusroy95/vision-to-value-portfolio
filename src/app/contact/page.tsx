@@ -10,7 +10,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Full-time remote roles, long-term collaboration, freelance projects, startup product development, and AI and business automation. Have a vision? Let's turn it into value.",
+    "Remote roles, long-term collaboration, freelance projects, startup products, and AI and business automation. Have a vision? Let's turn it into value.",
   path: routes.contact,
 });
 

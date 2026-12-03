@@ -6,6 +6,7 @@ import { ExperimentNotes } from "@/features/lab/ExperimentNotes";
 import { ExperimentShell } from "@/features/lab/ExperimentShell";
 import { LabIntro } from "@/features/lab/LabIntro";
 import { createPageMetadata } from "@/lib/metadata";
+import { LabJsonLd } from "@/features/lab/LabJsonLd";
 
 export const metadata = createPageMetadata({
   title: "API Explorer · Requests, responses and errors",
@@ -23,6 +24,7 @@ export default function Page() {
         description="Send real requests to safe demo endpoints on this site and inspect what goes out and what comes back: parameters, status codes, timing, validation errors and timeouts."
       />
       <Container>
+        <LabJsonLd slug="api-explorer" />
         <ExperimentShell name="API Explorer">
           <ApiExplorer />
         </ExperimentShell>

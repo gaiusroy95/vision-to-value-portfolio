@@ -6,6 +6,7 @@ import { routes } from "@/config/navigation";
 import { serverEnv, serverFeatures } from "@/config/env.server";
 import { CortexWorkspace } from "@/features/cortex/CortexWorkspace";
 import { createPageMetadata } from "@/lib/metadata";
+import { LabJsonLd } from "@/features/lab/LabJsonLd";
 
 export const metadata = createPageMetadata({
   title: "Cortex · AI knowledge workspace",
@@ -23,6 +24,7 @@ export default function CortexLabPage() {
   return (
     <div className="pt-12 pb-section-s md:pt-16">
       <Container>
+        <LabJsonLd slug="cortex" />
         <div className="mb-10 grid grid-cols-4 gap-x-4 gap-y-6 sm:grid-cols-8 sm:gap-x-5 md:grid-cols-12 md:gap-x-6">
           <div className="col-span-full flex flex-col gap-5 md:col-span-7">
             <div className="flex flex-wrap items-center gap-3">

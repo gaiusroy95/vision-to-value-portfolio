@@ -6,6 +6,7 @@ import { ExperimentNotes } from "@/features/lab/ExperimentNotes";
 import { ExperimentShell } from "@/features/lab/ExperimentShell";
 import { LabIntro } from "@/features/lab/LabIntro";
 import { createPageMetadata } from "@/lib/metadata";
+import { LabJsonLd } from "@/features/lab/LabJsonLd";
 
 export const metadata = createPageMetadata({
   title: "Procedural Geometry · Parametric shapes",
@@ -23,6 +24,7 @@ export default function Page() {
         description="Generate a 3D shape from an equation, then reshape it with a few parameters and rotate it in perspective. No 3D library: just sampling, matrices and a canvas."
       />
       <Container>
+        <LabJsonLd slug="procedural-geometry" />
         <ExperimentShell name="Procedural Geometry">
           <LazyGeometryLab />
         </ExperimentShell>

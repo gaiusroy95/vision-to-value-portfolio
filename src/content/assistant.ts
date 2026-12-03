@@ -6,9 +6,17 @@
  * are statements about this work, not general claims about the owner.
  */
 
-export const assistantCopy = {
+/**
+ * Header launcher labels: their own export so every page's bundle carries
+ * two strings, not the whole panel copy (Phase 18; the panel loads on click).
+ */
+export const assistantLauncherCopy = {
   launcher: "Ask the portfolio",
   launcherShort: "Ask",
+} as const;
+
+export const assistantCopy = {
+  ...assistantLauncherCopy,
   title: "Portfolio assistant",
   intro:
     "Ask about projects, technical capabilities, methods, or a problem you need solved. Answers come only from what this portfolio publishes, with links to the evidence.",
