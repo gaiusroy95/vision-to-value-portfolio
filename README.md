@@ -51,6 +51,52 @@ Full QA run: `npm run verify && npm run test:e2e`. Results, the security review 
 
 On Windows, run Vitest from PowerShell, cmd or CI: under Git Bash it currently fails before running ("Vitest failed to find the runner"; see QA_REPORT §5).
 
+## Continuous integration
+
+GitHub Actions runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on every push to `main` and every pull request targeting `main`. One job, on `ubuntu-latest`, with Node.js from [`.nvmrc`](.nvmrc):
+
+1. `npm ci` (npm cache keyed on `package-lock.json`)
+2. `npm run lint`, then `npm run format:check` and `npm run lint:tokens`
+3. `npm run typecheck`
+4. `npm test` (Vitest unit and integration tests)
+5. `npm run build` (Next.js build cache restored between runs)
+6. Playwright browser dependencies (system libraries; Google Chrome is preinstalled on the runner and installed only if missing)
+7. `npm run test:e2e` (desktop and Pixel 7 profiles, axe accessibility checks, two production servers)
+
+**Artifacts** (kept 14 days):
+
+| Artifact              | When                   | Contents                                                                     |
+| --------------------- | ---------------------- | ---------------------------------------------------------------------------- |
+| `playwright-report`   | Every completed run    | HTML report and `junit.xml`                                                  |
+| `playwright-failures` | Only when a step fails | Screenshots, traces and error context for each failed test (`test-results/`) |
+
+Failed end-to-end tests also appear as annotations on the pull request.
+
+**Secrets**
+
+| Secret                                                  | Required for CI        | Notes                                                                                                                                                                |
+| ------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| _(none)_                                                | —                      | The pipeline needs no secrets: AI features run in their demo and local modes, and the contact form is tested with fake values while `/api/contact` is mocked         |
+| `ANTHROPIC_API_KEY`                                     | No: don't add it to CI | Deployment only (live AI in Cortex and the assistant). The workflow sets it to an empty string, so no paid call can run in CI even if a secret with this name exists |
+| `RESEND_API_KEY`, `CONTACT_EMAIL`, `CONTACT_FROM_EMAIL` | No                     | Deployment only (email delivery). CI uses the public test address `hello@portfolio.test`                                                                             |
+
+Configure deployment variables in your hosting provider, not in the workflow. Never commit real values (see [Environment variables](#environment-variables)). The workflow has read-only repository permissions (`contents: read`).
+
+**Run the same checks locally**
+
+```bash
+npm ci
+npm run lint && npm run format:check && npm run lint:tokens
+npm run typecheck
+npm test
+CONTACT_EMAIL=hello@portfolio.test npm run build
+CI=true npm run test:e2e        # CI reporters, 2 workers, 1 retry
+```
+
+On Windows PowerShell, set the variables with `$env:CONTACT_EMAIL="hello@portfolio.test"` and `$env:CI="true"` before the commands, and run `npm test` from PowerShell or cmd (see Testing).
+
+**Status:** the workflow hasn't run on GitHub yet. This repository has no remote configured, so no remote run exists. The equivalent checks pass locally (see `docs/QA_REPORT.md`). After pushing, consider making the CI job a required status check for `main` in the branch protection settings.
+
 ## Cortex (Lab)
 
 `/lab/cortex` is an AI knowledge workspace over five synthetic documents.

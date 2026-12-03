@@ -13,11 +13,24 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
-  reporter: [["list"]],
+  // CI runners have 2 vCPUs; two workers keep both servers responsive.
+  workers: process.env.CI ? 2 : undefined,
+  // CI (Phase 20): an HTML report and JUnit XML for the uploaded artifacts,
+  // plus inline annotations on pull requests. Locally: the console list only.
+  reporter: process.env.CI
+    ? [
+        ["list"],
+        ["github"],
+        ["html", { outputFolder: "playwright-report", open: "never" }],
+        ["junit", { outputFile: "playwright-report/junit.xml" }],
+      ]
+    : [["list"]],
+  outputDir: "test-results",
   use: {
     baseURL: `http://localhost:${PORT}`,
     channel: "chrome",
     trace: "retain-on-failure",
+    screenshot: "only-on-failure",
   },
   projects: [
     {

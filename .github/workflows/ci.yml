@@ -1,0 +1,111 @@
+# Continuous integration (Phase 20). See README → "Continuous integration".
+#
+# No repository secrets are needed: AI features run in their documented
+# demo/local modes, and the contact form is exercised with fake, non-secret
+# test values (the e2e tests mock /api/contact). Never add real keys here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Least privilege: the workflow only reads the repository.
+permissions:
+  contents: read
+
+# A newer push to the same branch or PR cancels the older run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: true
+  NEXT_TELEMETRY_DISABLED: 1
+  # Explicitly empty: no paid API is ever called from CI, even if a secret
+  # with this name exists in the repository.
+  ANTHROPIC_API_KEY: ""
+  RESEND_API_KEY: ""
+
+jobs:
+  quality:
+    name: Lint, types, unit, build, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting and design tokens
+        run: |
+          npm run format:check
+          npm run lint:tokens
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Unit and integration tests
+        run: npm test
+
+      - name: Restore Next.js build cache
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts', 'tsconfig.json') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Build the production application
+        # CONTACT_EMAIL is a public test address, not a secret. It must match
+        # the value the e2e servers use at runtime (playwright.config.ts),
+        # because prerendered pages contain it (see .env.example).
+        env:
+          CONTACT_EMAIL: hello@portfolio.test
+        run: npm run build
+
+      - name: Install Playwright browser dependencies
+        # The tests use the Google Chrome channel. GitHub's Ubuntu runners ship
+        # Chrome, so only the system libraries are installed; Chrome itself is
+        # installed only if a runner image lacks it.
+        run: |
+          npx playwright install-deps chromium
+          if command -v google-chrome >/dev/null 2>&1; then
+            google-chrome --version
+          else
+            npx playwright install --with-deps chrome
+          fi
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload failure screenshots and traces
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-failures
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
